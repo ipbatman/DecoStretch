@@ -6,8 +6,6 @@ Version 1.15.5 · Ilya Starkov (Старков Илья)
 
 [Русский](../README.md) · [English](README.en.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
-[Projekt unterstützen](https://boosty.to/ipbatman/donate) · [Kontakt](mailto:ipbatman69@gmail.com)
-
 DecoStretch ist eine Anwendung für Archäologen, Felskunstforscher, Restauratoren und Heimatforscher. Die Dekorrelationsstreckung verstärkt feine Farbunterschiede in Fotos und hilft, Pigmentspuren, verblasste Zeichnungen und Unterschiede in Gesteinsoberflächen sichtbar zu machen.
 
 <img src="../image/DecoStretch.webp" alt="Beispiel für die Anwendung des ASTER-Algorithmus" width="100%">

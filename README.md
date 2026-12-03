@@ -6,8 +6,6 @@
 
 **Русский** · [English](docs/README.en.md) · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Português (Brasil)](docs/README.pt-BR.md) · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
 
-[Поддержать проект](https://boosty.to/ipbatman/donate) · [Связь](mailto:ipbatman69@gmail.com)
-
 DecoStretch — программа для археологов, исследователей наскального искусства, реставраторов и краеведов. Метод декорреляционного растяжения усиливает слабые цветовые различия на фотографиях и помогает выявлять следы пигментов, выцветшие рисунки и неоднородности каменных поверхностей.
 
 <img src="image/DecoStretch.webp" alt="Пример работы алгоритма ASTER" width="100%">

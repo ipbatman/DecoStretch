@@ -6,8 +6,6 @@ Versão 1.15.5 · Ilya Starkov (Старков Илья)
 
 [Русский](../README.md) · [English](README.en.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · **Português (Brasil)** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
-[Apoiar o projeto](https://boosty.to/ipbatman/donate) · [Contato](mailto:ipbatman69@gmail.com)
-
 DecoStretch é um aplicativo para arqueólogos, pesquisadores de arte rupestre, conservadores e historiadores locais. A técnica de realce por decorrelação amplifica diferenças sutis de cor nas fotografias e ajuda a revelar vestígios de pigmentos, desenhos desbotados e variações das superfícies rochosas.
 
 <img src="../image/DecoStretch.webp" alt="Exemplo de funcionamento do algoritmo ASTER" width="100%">

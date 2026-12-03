@@ -6,8 +6,6 @@
 
 [Русский](../README.md) · [English](README.en.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [हिन्दी](README.hi.md)
 
-[프로젝트 후원](https://boosty.to/ipbatman/donate) · [연락처](mailto:ipbatman69@gmail.com)
-
 DecoStretch는 고고학자, 암각화 연구자, 보존 전문가 및 지역사 연구자를 위한 프로그램입니다. 비상관 스트레칭은 사진의 미세한 색상 차이를 증폭하여 안료 흔적, 퇴색한 그림과 암석 표면의 불균일성을 드러내는 데 도움을 줍니다.
 
 <img src="../image/DecoStretch.webp" alt="ASTER 알고리즘 처리 예시" width="100%">

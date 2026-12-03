@@ -6,8 +6,6 @@
 
 [Русский](../README.md) · [English](README.en.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
-[支持项目](https://boosty.to/ipbatman/donate) · [联系方式](mailto:ipbatman69@gmail.com)
-
 DecoStretch 是一款面向考古学家、岩画研究人员、文物保护人员和地方史研究者的图像处理软件。去相关拉伸能够增强照片中的细微色彩差异，帮助揭示颜料痕迹、褪色图案和岩石表面的不均匀性。
 
 <img src="../image/DecoStretch.webp" alt="ASTER 算法处理效果示例" width="100%">

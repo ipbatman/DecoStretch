@@ -6,8 +6,6 @@
 
 [Русский](../README.md) · [English](README.en.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **हिन्दी**
 
-[परियोजना का समर्थन करें](https://boosty.to/ipbatman/donate) · [संपर्क](mailto:ipbatman69@gmail.com)
-
 DecoStretch पुरातत्वविदों, शैलचित्र शोधकर्ताओं, संरक्षण विशेषज्ञों और स्थानीय इतिहासकारों के लिए एक प्रोग्राम है। डिकॉरिलेशन स्ट्रेच तस्वीरों में सूक्ष्म रंग-अंतर बढ़ाकर वर्णकों के निशान, फीके चित्र और पत्थर की सतह की असमानताएँ देखने में सहायता करता है।
 
 <img src="../image/DecoStretch.webp" alt="ASTER एल्गोरिदम का उदाहरण" width="100%">

@@ -6,8 +6,6 @@
 
 [Русский](../README.md) · [English](README.en.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
-[プロジェクトを支援](https://boosty.to/ipbatman/donate) · [連絡先](mailto:ipbatman69@gmail.com)
-
 DecoStretch は考古学者、岩絵研究者、保存修復専門家、地域史研究者向けのソフトウェアです。無相関化ストレッチは写真の微細な色彩差を増幅し、顔料の痕跡、退色した図像、岩石表面の不均一性を明らかにするのに役立ちます。
 
 <img src="../image/DecoStretch.webp" alt="ASTER アルゴリズムの処理例" width="100%">
