@@ -1,0 +1,168 @@
+﻿field,value
+schema,decostretch.validation.v1
+application_version,2.0.0
+kind,dataset
+created_utc,2026-12-04T15:13:12.962648+00:00
+platform,Linux-6.18.64-x86_64-with-glibc2.41
+python,3.12.16
+libraries.numpy,2.3.5
+libraries.scipy,1.17.0
+libraries.Pillow,13.0.0
+libraries.tifffile,
+libraries.threadpoolctl,3.6.0
+libraries.cupy-cuda12x,
+methods.ssim,"Mean RGB local SSIM, Gaussian 11x11 sigma 1.5, valid interior, L=255, K1=.01 K2=.03"
+methods.delta_e,"CIEDE2000 (D65 CIELAB, kL=kC=kH=1); mean and maximum"
+methods.cnr,Absolute difference of foreground and background luminance means / sqrt(sum of sample variances)
+methods.cnr_lab,"Same contrast-to-noise formula individually in L*, a*, b*; combined a*b* uses the Euclidean mean difference / sqrt(sum of variances in a*, b*)"
+methods.snr,Foreground luminance mean / background sample standard deviation
+methods.mask,Luminance > 127; masks must have matching dimensions and independent annotation
+methods.entropy,"Shannon entropy of 256-bin grayscale luminance distribution, bits"
+methods.colorfulness,sqrt(var(R-G)+var((R+G)/2-B))+0.3*sqrt(mean(R-G)^2+mean((R+G)/2-B)^2)
+methods.clipping,Fraction of channel values equal to 0 or 255
+methods.memory,Sampled process resident memory; CUDA memory-pool reservation is not total device use
+limitation,Technical validation is not independent archaeological validation.
+manifest,manifest.json
+dataset_description,"Synthetic software-check fixture, not an archaeological sample. Reference: independent SVD RGB implementation; prediction mask deliberately shifted."
+cases[0].id,synthetic-svd-rgb
+cases[0].status,measured
+cases[0].report.schema,decostretch.validation.v1
+cases[0].report.application_version,2.0.0
+cases[0].report.kind,image
+cases[0].report.created_utc,2026-12-04T15:13:12.677710+00:00
+cases[0].report.platform,Linux-6.18.64-x86_64-with-glibc2.41
+cases[0].report.python,3.12.16
+cases[0].report.libraries.numpy,2.3.5
+cases[0].report.libraries.scipy,1.17.0
+cases[0].report.libraries.Pillow,13.0.0
+cases[0].report.libraries.tifffile,
+cases[0].report.libraries.threadpoolctl,3.6.0
+cases[0].report.libraries.cupy-cuda12x,
+cases[0].report.methods.ssim,"Mean RGB local SSIM, Gaussian 11x11 sigma 1.5, valid interior, L=255, K1=.01 K2=.03"
+cases[0].report.methods.delta_e,"CIEDE2000 (D65 CIELAB, kL=kC=kH=1); mean and maximum"
+cases[0].report.methods.cnr,Absolute difference of foreground and background luminance means / sqrt(sum of sample variances)
+cases[0].report.methods.cnr_lab,"Same contrast-to-noise formula individually in L*, a*, b*; combined a*b* uses the Euclidean mean difference / sqrt(sum of variances in a*, b*)"
+cases[0].report.methods.snr,Foreground luminance mean / background sample standard deviation
+cases[0].report.methods.mask,Luminance > 127; masks must have matching dimensions and independent annotation
+cases[0].report.methods.entropy,"Shannon entropy of 256-bin grayscale luminance distribution, bits"
+cases[0].report.methods.colorfulness,sqrt(var(R-G)+var((R+G)/2-B))+0.3*sqrt(mean(R-G)^2+mean((R+G)/2-B)^2)
+cases[0].report.methods.clipping,Fraction of channel values equal to 0 or 255
+cases[0].report.methods.memory,Sampled process resident memory; CUDA memory-pool reservation is not total device use
+cases[0].report.limitation,Technical validation is not independent archaeological validation.
+cases[0].report.source.filename,source.png
+cases[0].report.source.size[0],128
+cases[0].report.source.size[1],96
+cases[0].report.source.pixel_sha256,118ba06c3ab186018f24becaf8c59780c2e15844b707263b32e787404a7868cd
+cases[0].report.settings.space,rgb
+cases[0].report.settings.strength,0.8
+cases[0].report.settings.std,45.0
+cases[0].report.settings.noise,-4.0
+cases[0].report.settings.correlation,False
+cases[0].report.settings.use_cuda,False
+cases[0].report.settings.preprocessing.flatten,off
+cases[0].report.settings.preprocessing.radius,8.0
+cases[0].report.settings.preprocessing.contrast,False
+cases[0].report.settings.preprocessing.clip,0.5
+cases[0].report.settings.preprocessing.balance,off
+cases[0].report.settings.preprocessing.amount,100.0
+cases[0].report.settings.preprocessing.temperature,0.0
+cases[0].report.settings.preprocessing.tint,0.0
+cases[0].report.settings.preprocessing.invert,off
+cases[0].report.settings.preprocessing.hue,0.0
+cases[0].report.settings.preprocessing.quick_fix,False
+cases[0].report.settings.roi,
+cases[0].report.original_quality.entropy_luminance_bits,5.480433050514747
+cases[0].report.original_quality.colorfulness,8.104558507780386
+cases[0].report.original_quality.clip_low_rgb[0],0.0
+cases[0].report.original_quality.clip_low_rgb[1],0.0
+cases[0].report.original_quality.clip_low_rgb[2],0.0
+cases[0].report.original_quality.clip_high_rgb[0],0.0
+cases[0].report.original_quality.clip_high_rgb[1],0.0
+cases[0].report.original_quality.clip_high_rgb[2],0.0
+cases[0].report.original_quality.foreground_pixels,1941
+cases[0].report.original_quality.background_pixels,9079
+cases[0].report.original_quality.foreground_mean,135.00257599175683
+cases[0].report.original_quality.background_mean,134.7596651613614
+cases[0].report.original_quality.cnr,0.017242998066097314
+cases[0].report.original_quality.snr,11.544060849776661
+cases[0].report.original_quality.cnr_lab_axes[0],0.01612959906926175
+cases[0].report.original_quality.cnr_lab_axes[1],1.9035549677355186
+cases[0].report.original_quality.cnr_lab_axes[2],1.1107805704096914
+cases[0].report.original_quality.cnr_ab,1.5729956123996653
+cases[0].report.mask_sha256.foreground,9b793c98ab547fac965aff0fde57cfb172dc1b027847336b3c5b4c7d56dd137c
+cases[0].report.mask_sha256.background,93c0011a21adf264519068a1b05a2e882289f835135dac72c0d9f5354c29998b
+cases[0].report.mask_sha256.truth,9b793c98ab547fac965aff0fde57cfb172dc1b027847336b3c5b4c7d56dd137c
+cases[0].report.mask_sha256.prediction,d7ea63c3c8a67ca8b0bbe1ef6f0696974d4201baab3adb1464417296928fdb0c
+cases[0].report.execution.backend,CPU
+cases[0].report.execution.backend_kind,CPU
+cases[0].report.execution.seconds,0.008522984999899563
+cases[0].report.execution.megapixels_per_second,1.4417484015453277
+cases[0].report.execution.resident_before_bytes,43069440
+cases[0].report.execution.resident_peak_sampled_bytes,44240896
+cases[0].report.execution.cuda_pool_reserved_peak_sampled_bytes,
+cases[0].report.result_sha256,0a681415b17f0305605f2b1f897b848cf55aefe2825f066e60a3f2f5acd225ed
+cases[0].report.enhanced_quality.entropy_luminance_bits,6.6349838603261535
+cases[0].report.enhanced_quality.colorfulness,71.77592847733867
+cases[0].report.enhanced_quality.clip_low_rgb[0],0.0
+cases[0].report.enhanced_quality.clip_low_rgb[1],0.000244140625
+cases[0].report.enhanced_quality.clip_low_rgb[2],0.00016276041666666666
+cases[0].report.enhanced_quality.clip_high_rgb[0],0.0009765625
+cases[0].report.enhanced_quality.clip_high_rgb[1],0.0005696614583333334
+cases[0].report.enhanced_quality.clip_high_rgb[2],0.0
+cases[0].report.enhanced_quality.foreground_pixels,1941
+cases[0].report.enhanced_quality.background_pixels,9079
+cases[0].report.enhanced_quality.foreground_mean,134.73209685729006
+cases[0].report.enhanced_quality.background_mean,134.76352021147704
+cases[0].report.enhanced_quality.cnr,0.0009145948817911814
+cases[0].report.enhanced_quality.snr,4.888938125331456
+cases[0].report.enhanced_quality.cnr_lab_axes[0],0.010764137400314604
+cases[0].report.enhanced_quality.cnr_lab_axes[1],1.2702815983455178
+cases[0].report.enhanced_quality.cnr_lab_axes[2],0.7741126330446579
+cases[0].report.enhanced_quality.cnr_ab,1.0348446356951742
+cases[0].report.original_vs_enhanced.pixels,12288
+cases[0].report.original_vs_enhanced.mse_rgb,924.9937337239584
+cases[0].report.original_vs_enhanced.mae_rgb,24.03095160590278
+cases[0].report.original_vs_enhanced.max_abs_rgb,114
+cases[0].report.original_vs_enhanced.exact_pixel_fraction,0.0
+cases[0].report.original_vs_enhanced.psnr_db,18.469415702027426
+cases[0].report.original_vs_enhanced.ssim_rgb,0.38295388234640343
+cases[0].report.original_vs_enhanced.delta_e00_mean,18.261386094588005
+cases[0].report.original_vs_enhanced.delta_e00_max,34.07053228388789
+cases[0].report.reference_sha256,0a681415b17f0305605f2b1f897b848cf55aefe2825f066e60a3f2f5acd225ed
+cases[0].report.reference_vs_enhanced.pixels,12288
+cases[0].report.reference_vs_enhanced.mse_rgb,0.0
+cases[0].report.reference_vs_enhanced.mae_rgb,0.0
+cases[0].report.reference_vs_enhanced.max_abs_rgb,0
+cases[0].report.reference_vs_enhanced.exact_pixel_fraction,1.0
+cases[0].report.reference_vs_enhanced.psnr_db,
+cases[0].report.reference_vs_enhanced.ssim_rgb,1.0
+cases[0].report.reference_vs_enhanced.delta_e00_mean,0.0
+cases[0].report.reference_vs_enhanced.delta_e00_max,0.0
+cases[0].report.segmentation.tp,1664
+cases[0].report.segmentation.fp,125
+cases[0].report.segmentation.fn,277
+cases[0].report.segmentation.tn,10222
+cases[0].report.segmentation.precision,0.9301285634432644
+cases[0].report.segmentation.recall,0.8572900566718187
+cases[0].report.segmentation.iou,0.8054211035818006
+cases[0].report.segmentation.f1,0.892225201072386
+cases[0].report.input_filenames.reference,reference-svd.png
+cases[0].report.input_filenames.foreground,pigment-mask.png
+cases[0].report.input_filenames.background,background-mask.png
+cases[0].report.input_filenames.truth,pigment-mask.png
+cases[0].report.input_filenames.prediction,prediction-mask.png
+summary.total,1
+summary.measured,1
+summary.failed,0
+aggregate.seconds.n,1
+aggregate.seconds.median,0.008522984999899563
+aggregate.seconds.p95,0.008522984999899563
+aggregate.megapixels_per_second.n,1
+aggregate.megapixels_per_second.median,1.4417484015453277
+aggregate.megapixels_per_second.p95,1.4417484015453277
+aggregate.reference_ssim.n,1
+aggregate.reference_ssim.median,1.0
+aggregate.reference_ssim.p95,1.0
+aggregate.reference_delta_e00_mean.n,1
+aggregate.reference_delta_e00_mean.median,0.0
+aggregate.reference_delta_e00_mean.p95,0.0

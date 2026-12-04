@@ -2,11 +2,11 @@
 
 **Étirement par décorrélation pour l’étude de l’art rupestre · Windows 11 x64**
 
-Version 1.15.5 · Ilya Starkov (Старков Илья)
+Version 2.0.0 · Ilya Starkov (Старков Илья)
 
-[Русский](../README.md) · [English](README.en.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Français** · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
+[Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Français** · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
-DecoStretch est une application destinée aux archéologues, chercheurs en art rupestre, restaurateurs et historiens locaux. L’étirement par décorrélation amplifie les différences chromatiques discrètes des photographies et aide à révéler les traces de pigments, les dessins effacés et les variations des surfaces rocheuses.
+DecoStretch est un logiciel gratuit pour l’étude numérique de l’art rupestre par étirement par décorrélation (Decorrelation Stretch). Il s’adresse aux archéologues, restaurateurs, historiens locaux et chercheurs du patrimoine culturel. Il permet de rehausser les faibles différences chromatiques et de révéler les traces de pigments, les images délavées et les particularités des surfaces rocheuses.
 
 <img src="../image/DecoStretch.webp" alt="Exemple de fonctionnement de l’algorithme ASTER" width="100%">
 
@@ -21,6 +21,28 @@ Fonctionnalités:
 - Comparaison synchronisée, zoom à la molette, déplacement avec le bouton gauche et ajustement à la fenêtre avec le bouton droit.
 - Aperçu rapide et analyse en pleine résolution, export PNG, JPEG et TIFF aux dimensions originales.
 - Traitement par blocs des grandes images sur CPU et CUDA : matrice globale unique, tableaux intermédiaires limités et réduction automatique des blocs si la mémoire vidéo manque.
+- Traitement par lots.
+- Memory Mapping pour le traitement des grandes images.
+- Export de rapports scientifiques en HTML, CSV et JSON. Enregistrement et restauration des paramètres de traitement depuis JSON.
+- Optimisation des calculs sur CPU et accélération de la conversion sRGB (LUT).
+- Neuf préréglages de traitement pour étudier différents pigments.
+- Prise en charge de TIFF et BigTIFF.
+- Interface multilingue.
+- Validation mathématique et technique automatisée.
+- Comparaison des résultats de traitement CPU et CUDA.
+- Comparaison des images avec des références indépendantes.
+- Métriques quantitatives de qualité d’image.
+- Évaluation de la précision des annotations de pigments.
+
+Pour les très grandes images, TIFF ou BigTIFF et un SSD ayant suffisamment d’espace libre sont recommandés. Le décodage de certains formats et l’export JPEG peuvent nécessiter davantage de mémoire vive.
+
+## Installation
+
+Téléchargez la version actuelle dans Releases sur GitHub et lancez l’installateur DecoStretch-Setup-2.0.0.exe.
+
+Le logiciel ne nécessite pas d’installation séparée de Python. Avec une carte graphique NVIDIA compatible, vous pouvez installer en option les composants CUDA.
+
+[Télécharger DecoStretch](https://github.com/ipbatman/DecoStretch/releases/latest)
 
 ## Principe de fonctionnement
 
@@ -61,7 +83,7 @@ Les paramètres de correction s’appliquent automatiquement lorsque les valeurs
 | Balance manuelle | Réglage de la température, de la teinte et de la force de correction. |
 | Contraste automatique | Extension de la plage de luminosité avec écrêtage réglable des valeurs extrêmes. |
 | Inversion | Négatif RGB, inversion de la clarté LAB ou de canaux individuels. |
-| Hue Shift | Décalage cyclique de teinte de −180° à +180°. |
+| Hue Shift | Décalage cyclique de teinte de -180° à +180°. |
 | Quick Fix | Rehaussement local du contraste CLAHE sur la clarté LAB, suivi d’une augmentation de saturation. |
 
 Séquence : uniformisation de l’éclairage → balance des couleurs → contraste automatique → inversion → étirement par décorrélation → Quick Fix → décalage de teinte. Si les corrections sont désactivées, le programme exécute uniquement le mode d’étirement choisi.
@@ -79,7 +101,7 @@ Les outils statistiques analysent l’image RGB affichée. Activez la pleine ré
 
 DecoStretch utilise un traitement par blocs en deux passages. Au premier, le programme calcule des statistiques globales uniques ; au second, il applique la matrice obtenue par blocs de 262 144 pixels. La matrice unique évite les raccords visibles entre blocs.
 
-Avec une carte NVIDIA compatible et CuPy, le calcul sur GPU est disponible. Si la mémoire vidéo manque, le programme réduit la taille des blocs et, si le calcul CUDA ne peut continuer, bascule sur CPU. Les images originale et finale restent en mémoire vive, dont la capacité détermine la résolution maximale.
+Avec une carte NVIDIA compatible et CuPy, le calcul sur GPU est disponible. Si la mémoire vidéo manque, le programme réduit la taille des blocs et, si le calcul CUDA ne peut continuer, bascule sur CPU. À partir de 40 mégapixels, DecoStretch utilise automatiquement Memory Mapping. Les données originales, tableaux intermédiaires et résultat sont placés dans des fichiers temporaires sur disque, réduisant la consommation de mémoire vive.
 
 ## Utilisation pratique
 
@@ -97,7 +119,7 @@ Le programme prend en charge 24 modes, dont l’étirement dynamique par décorr
 | Mode | Caractéristiques et applications |
 |---|---|
 | **RGB** | Le traitement s’effectue directement dans l’espace RGB, composé des canaux rouge, vert et bleu. Ce mode amplifie les différences entre canaux et convient à l’analyse initiale de photographies, d’inclusions minérales, d’irrégularités de la pierre et de traces de pigments d’origine inconnue. |
-| **LAB** | Utilise l’espace CIE Lab*, composé de trois éléments : L* clarté, a* axe vert-rouge et b* axe bleu-jaune. La séparation de la clarté et des caractéristiques chromatiques permet d’analyser efficacement les faibles différences de couleur. LAB convient à la plupart des photographies d’art rupestre et constitue le mode par défaut de DecoStretch. |
+| **LAB** | Utilise l’espace CIE L*a*b*, composé de trois éléments : L* clarté, a* axe vert-rouge et b* axe bleu-jaune. La séparation de la clarté et des caractéristiques chromatiques permet d’analyser efficacement les faibles différences de couleur. LAB convient à la plupart des photographies d’art rupestre et constitue le mode par défaut de DecoStretch. |
 | **YDS** | Espace YUV modifié destiné au rehaussement général des différences chromatiques et à la détection des pigments jaunes discrets. Applications : ocre jaune, images rupestres peu visibles, traces de colorants délavés et analyse initiale des surfaces rocheuses. |
 | **YBR** | Espace YUV modifié orienté vers la révélation des tons rouges et brun-rouge. Applications : ocre rouge, pigments ferrugineux, traces d’hématite et dessins anciens rouges. |
 | **YBK** | Espace YUV modifié qui souligne certaines différences entre tons foncés, bleus et jaunes. Applications : traces de charbon de bois, pigments noirs et bleus, ocre jaune et dessins foncés sur des surfaces hétérogènes. |
@@ -132,7 +154,7 @@ CRGB, RGB0 et LABI utilisent l’échelle de la matrice fixe (15 par défaut) au
 | Mémoire vive | 8 Go | 16–32 Go ou plus |
 | Espace libre | 1 Go | 5 Go ou plus, SSD |
 | Écran | 1280 × 900 | 1920 × 1080 ou supérieur |
-| Carte graphique | Facultative | NVIDIA, à partir de 4 Go de VRAM |
+| Carte graphique | Facultative | NVIDIA avec pilote compatible CUDA 12, au moins 4 Go de VRAM recommandés. |
 | Internet | Pour la première installation de CUDA | Pour rechercher les mises à jour et installer CUDA |
 
 ## Journaux en cas de panne
@@ -143,6 +165,41 @@ CRGB, RGB0 et LABI utilisent l’échelle de la matrice fixe (15 par défaut) au
 | Désinstallation | `%ProgramData%\DecoStretch\logs\uninstall-*` |
 | Installation de CUDA | `%ProgramData%\DecoStretch\logs\cuda-install-*.log` |
 | Application | `%LOCALAPPDATA%\DecoStretch\logs\application.log` |
+
+## Validation des résultats
+
+DecoStretch 2.0.0 a passé une validation mathématique et technique interne comprenant 230 vérifications automatisées, des tests de 24 modes de traitement, l’analyse de 200 images synthétiques et la comparaison avec des références mathématiques indépendantes. Le programme propose des outils pour la recherche reproductible et une validation scientifique indépendante ultérieure.
+
+- [Protocole de validation scientifique](VALIDATION.md)
+- [Résultats des vérifications automatisées](validation-results/DecoStretch-2.0.0-suite.html)
+
+## Reproductibilité des recherches
+
+DecoStretch enregistre les paramètres de traitement en JSON et exporte les indicateurs statistiques et les résultats d’analyse en JSON, CSV et HTML. Les empreintes SHA-256 permettent de vérifier l’identité des pixels RGB décodés de l’original et du résultat lors de nouveaux calculs.
+
+## Limites de la méthode
+
+L’étirement par décorrélation peut amplifier le bruit, les dépôts naturels, les inclusions minérales et les artefacts de compression. Les résultats du traitement seuls ne confirment ni la composition chimique, ni l’origine, ni l’âge d’un pigment.
+
+## Citation
+
+Lorsque vous utilisez DecoStretch dans des travaux scientifiques, indiquez l’auteur, le nom du logiciel, sa version et les paramètres de traitement. Les informations bibliographiques figurent dans [CITATION.cff](../CITATION.cff).
+
+Exemple :
+> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+
+## Licences
+
+Les informations sur les bibliothèques tierces, les sources des transformations mathématiques et les licences applicables figurent dans [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+
+[Licence](../LICENSE.md)
+
+## Retours et contact
+
+Signalez une erreur, proposez une fonctionnalité ou partagez des résultats de recherche dans la section Issues sur GitHub.
+
+Auteur : Ilya Starkov
+Courriel : [ipbatman69@gmail.com](mailto:ipbatman69@gmail.com)
 
 ## Références
 

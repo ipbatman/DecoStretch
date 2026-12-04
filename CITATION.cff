@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use DecoStretch in research, please cite the software and report the version and processing parameters."
+title: "DecoStretch"
+type: software
+authors:
+  - family-names: Starkov
+    given-names: Ilya
+version: "2.0.0"
+abstract: "Decorrelation stretch for rock art research, with statistical analysis, reproducible processing settings and scientific validation tools."

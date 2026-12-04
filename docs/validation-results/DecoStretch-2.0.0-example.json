@@ -1,0 +1,231 @@
+{
+  "schema": "decostretch.validation.v1",
+  "application_version": "2.0.0",
+  "kind": "dataset",
+  "created_utc": "2026-12-04T15:13:12.962648+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "Pillow": "13.0.0",
+    "tifffile": null,
+    "threadpoolctl": "3.6.0",
+    "cupy-cuda12x": null
+  },
+  "methods": {
+    "ssim": "Mean RGB local SSIM, Gaussian 11x11 sigma 1.5, valid interior, L=255, K1=.01 K2=.03",
+    "delta_e": "CIEDE2000 (D65 CIELAB, kL=kC=kH=1); mean and maximum",
+    "cnr": "Absolute difference of foreground and background luminance means / sqrt(sum of sample variances)",
+    "cnr_lab": "Same contrast-to-noise formula individually in L*, a*, b*; combined a*b* uses the Euclidean mean difference / sqrt(sum of variances in a*, b*)",
+    "snr": "Foreground luminance mean / background sample standard deviation",
+    "mask": "Luminance > 127; masks must have matching dimensions and independent annotation",
+    "entropy": "Shannon entropy of 256-bin grayscale luminance distribution, bits",
+    "colorfulness": "sqrt(var(R-G)+var((R+G)/2-B))+0.3*sqrt(mean(R-G)^2+mean((R+G)/2-B)^2)",
+    "clipping": "Fraction of channel values equal to 0 or 255",
+    "memory": "Sampled process resident memory; CUDA memory-pool reservation is not total device use"
+  },
+  "limitation": "Technical validation is not independent archaeological validation.",
+  "manifest": "manifest.json",
+  "dataset_description": "Synthetic software-check fixture, not an archaeological sample. Reference: independent SVD RGB implementation; prediction mask deliberately shifted.",
+  "cases": [
+    {
+      "id": "synthetic-svd-rgb",
+      "status": "measured",
+      "report": {
+        "schema": "decostretch.validation.v1",
+        "application_version": "2.0.0",
+        "kind": "image",
+        "created_utc": "2026-12-04T15:13:12.677710+00:00",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "python": "3.12.16",
+        "libraries": {
+          "numpy": "2.3.5",
+          "scipy": "1.17.0",
+          "Pillow": "13.0.0",
+          "tifffile": null,
+          "threadpoolctl": "3.6.0",
+          "cupy-cuda12x": null
+        },
+        "methods": {
+          "ssim": "Mean RGB local SSIM, Gaussian 11x11 sigma 1.5, valid interior, L=255, K1=.01 K2=.03",
+          "delta_e": "CIEDE2000 (D65 CIELAB, kL=kC=kH=1); mean and maximum",
+          "cnr": "Absolute difference of foreground and background luminance means / sqrt(sum of sample variances)",
+          "cnr_lab": "Same contrast-to-noise formula individually in L*, a*, b*; combined a*b* uses the Euclidean mean difference / sqrt(sum of variances in a*, b*)",
+          "snr": "Foreground luminance mean / background sample standard deviation",
+          "mask": "Luminance > 127; masks must have matching dimensions and independent annotation",
+          "entropy": "Shannon entropy of 256-bin grayscale luminance distribution, bits",
+          "colorfulness": "sqrt(var(R-G)+var((R+G)/2-B))+0.3*sqrt(mean(R-G)^2+mean((R+G)/2-B)^2)",
+          "clipping": "Fraction of channel values equal to 0 or 255",
+          "memory": "Sampled process resident memory; CUDA memory-pool reservation is not total device use"
+        },
+        "limitation": "Technical validation is not independent archaeological validation.",
+        "source": {
+          "filename": "source.png",
+          "size": [
+            128,
+            96
+          ],
+          "pixel_sha256": "118ba06c3ab186018f24becaf8c59780c2e15844b707263b32e787404a7868cd"
+        },
+        "settings": {
+          "space": "rgb",
+          "strength": 0.8,
+          "std": 45.0,
+          "noise": -4.0,
+          "correlation": false,
+          "use_cuda": false,
+          "preprocessing": {
+            "flatten": "off",
+            "radius": 8.0,
+            "contrast": false,
+            "clip": 0.5,
+            "balance": "off",
+            "amount": 100.0,
+            "temperature": 0.0,
+            "tint": 0.0,
+            "invert": "off",
+            "hue": 0.0,
+            "quick_fix": false
+          },
+          "roi": null
+        },
+        "original_quality": {
+          "entropy_luminance_bits": 5.480433050514747,
+          "colorfulness": 8.104558507780386,
+          "clip_low_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "clip_high_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "foreground_pixels": 1941,
+          "background_pixels": 9079,
+          "foreground_mean": 135.00257599175683,
+          "background_mean": 134.7596651613614,
+          "cnr": 0.017242998066097314,
+          "snr": 11.544060849776661,
+          "cnr_lab_axes": [
+            0.01612959906926175,
+            1.9035549677355186,
+            1.1107805704096914
+          ],
+          "cnr_ab": 1.5729956123996653
+        },
+        "mask_sha256": {
+          "foreground": "9b793c98ab547fac965aff0fde57cfb172dc1b027847336b3c5b4c7d56dd137c",
+          "background": "93c0011a21adf264519068a1b05a2e882289f835135dac72c0d9f5354c29998b",
+          "truth": "9b793c98ab547fac965aff0fde57cfb172dc1b027847336b3c5b4c7d56dd137c",
+          "prediction": "d7ea63c3c8a67ca8b0bbe1ef6f0696974d4201baab3adb1464417296928fdb0c"
+        },
+        "execution": {
+          "backend": "CPU",
+          "backend_kind": "CPU",
+          "seconds": 0.008522984999899563,
+          "megapixels_per_second": 1.4417484015453277,
+          "resident_before_bytes": 43069440,
+          "resident_peak_sampled_bytes": 44240896,
+          "cuda_pool_reserved_peak_sampled_bytes": null
+        },
+        "result_sha256": "0a681415b17f0305605f2b1f897b848cf55aefe2825f066e60a3f2f5acd225ed",
+        "enhanced_quality": {
+          "entropy_luminance_bits": 6.6349838603261535,
+          "colorfulness": 71.77592847733867,
+          "clip_low_rgb": [
+            0.0,
+            0.000244140625,
+            0.00016276041666666666
+          ],
+          "clip_high_rgb": [
+            0.0009765625,
+            0.0005696614583333334,
+            0.0
+          ],
+          "foreground_pixels": 1941,
+          "background_pixels": 9079,
+          "foreground_mean": 134.73209685729006,
+          "background_mean": 134.76352021147704,
+          "cnr": 0.0009145948817911814,
+          "snr": 4.888938125331456,
+          "cnr_lab_axes": [
+            0.010764137400314604,
+            1.2702815983455178,
+            0.7741126330446579
+          ],
+          "cnr_ab": 1.0348446356951742
+        },
+        "original_vs_enhanced": {
+          "pixels": 12288,
+          "mse_rgb": 924.9937337239584,
+          "mae_rgb": 24.03095160590278,
+          "max_abs_rgb": 114,
+          "exact_pixel_fraction": 0.0,
+          "psnr_db": 18.469415702027426,
+          "ssim_rgb": 0.38295388234640343,
+          "delta_e00_mean": 18.261386094588005,
+          "delta_e00_max": 34.07053228388789
+        },
+        "reference_sha256": "0a681415b17f0305605f2b1f897b848cf55aefe2825f066e60a3f2f5acd225ed",
+        "reference_vs_enhanced": {
+          "pixels": 12288,
+          "mse_rgb": 0.0,
+          "mae_rgb": 0.0,
+          "max_abs_rgb": 0,
+          "exact_pixel_fraction": 1.0,
+          "psnr_db": null,
+          "ssim_rgb": 1.0,
+          "delta_e00_mean": 0.0,
+          "delta_e00_max": 0.0
+        },
+        "segmentation": {
+          "tp": 1664,
+          "fp": 125,
+          "fn": 277,
+          "tn": 10222,
+          "precision": 0.9301285634432644,
+          "recall": 0.8572900566718187,
+          "iou": 0.8054211035818006,
+          "f1": 0.892225201072386
+        },
+        "input_filenames": {
+          "reference": "reference-svd.png",
+          "foreground": "pigment-mask.png",
+          "background": "background-mask.png",
+          "truth": "pigment-mask.png",
+          "prediction": "prediction-mask.png"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "measured": 1,
+    "failed": 0
+  },
+  "aggregate": {
+    "seconds": {
+      "n": 1,
+      "median": 0.008522984999899563,
+      "p95": 0.008522984999899563
+    },
+    "megapixels_per_second": {
+      "n": 1,
+      "median": 1.4417484015453277,
+      "p95": 1.4417484015453277
+    },
+    "reference_ssim": {
+      "n": 1,
+      "median": 1.0,
+      "p95": 1.0
+    },
+    "reference_delta_e00_mean": {
+      "n": 1,
+      "median": 0.0,
+      "p95": 0.0
+    }
+  }
+}

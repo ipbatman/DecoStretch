@@ -2,11 +2,11 @@
 
 **用于岩画研究的去相关拉伸 · Windows 11 x64**
 
-版本 1.15.5 · Ilya Starkov (Старков Илья)
+版本 2.0.0 · Ilya Starkov (Старков Илья)
 
-[Русский](../README.md) · [English](README.en.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
+[Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
-DecoStretch 是一款面向考古学家、岩画研究人员、文物保护人员和地方史研究者的图像处理软件。去相关拉伸能够增强照片中的细微色彩差异，帮助揭示颜料痕迹、褪色图案和岩石表面的不均匀性。
+DecoStretch 是一款利用去相关拉伸（Decorrelation Stretch）进行岩画数字化研究的免费软件，面向考古学家、修复人员、地方史研究者及文化遗产研究人员。它可以增强微弱色差，揭示颜料痕迹、褪色图像和岩石表面特征。
 
 <img src="../image/DecoStretch.webp" alt="ASTER 算法处理效果示例" width="100%">
 
@@ -21,6 +21,28 @@ DecoStretch 是一款面向考古学家、岩画研究人员、文物保护人�
 - 原图与增强图同步对比；滚轮缩放，左键平移，右键适应窗口。
 - 快速预览和全分辨率分析，按原始尺寸导出 PNG、JPEG 和 TIFF。
 - CPU 和 CUDA 大图像分块处理：统一的全局矩阵、受限的中间数组，以及显存不足时自动缩小分块。
+- 批量处理。
+- 实现了用于大图像处理的 Memory Mapping（内存映射）。
+- 导出 HTML、CSV 和 JSON 科学报告；通过 JSON 保存和恢复处理参数。
+- CPU 计算优化及 sRGB 转换加速（LUT）。
+- 九种处理预设，适用于不同颜料的研究。
+- 支持 TIFF 和 BigTIFF。
+- 多语言界面。
+- 自动化数学与技术验证。
+- 比较 CPU 和 CUDA 的处理结果。
+- 将图像与独立参考结果进行比较。
+- 定量图像质量指标。
+- 评估颜料标注的准确性。
+
+对于超大图像，建议使用 TIFF 或 BigTIFF，并配备具有足够可用空间的 SSD。解码某些格式和导出 JPEG 可能需要额外内存。
+
+## 安装
+
+从 GitHub 的 Releases 下载最新版本并运行 DecoStretch-Setup-2.0.0.exe 安装程序。
+
+该软件无需单独安装 Python。拥有兼容 NVIDIA 显卡时，可选择安装 CUDA 组件。
+
+[下载 DecoStretch](https://github.com/ipbatman/DecoStretch/releases/latest)
 
 ## 工作原理
 
@@ -61,7 +83,7 @@ DecoStretch 是一款面向考古学家、岩画研究人员、文物保护人�
 | 手动平衡 | 调整色温、色调和校正强度。 |
 | 自动对比度 | 扩展亮度范围，可调节对极端值的裁剪。 |
 | 反相 | RGB 负片、LAB 明度反相或单独通道反相。 |
-| Hue Shift | 在 −180° 至 +180° 范围内循环改变色相。 |
+| Hue Shift | 在 -180° 至 +180° 范围内循环改变色相。 |
 | Quick Fix | 对 LAB 明度进行 CLAHE 局部对比度增强，然后提高饱和度。 |
 
 处理顺序：光照均衡 → 色彩平衡 → 自动对比度 → 反相 → 去相关拉伸 → Quick Fix → 色相偏移。关闭校正时，程序仅执行所选拉伸模式。
@@ -79,7 +101,7 @@ DecoStretch 是一款面向考古学家、岩画研究人员、文物保护人�
 
 DecoStretch 使用两遍分块处理。第一遍计算统一的全局统计量，第二遍按每块 262 144 个像素应用所得矩阵。统一矩阵可避免分块边界出现接缝。
 
-配备兼容的 NVIDIA 显卡和 CuPy 时可使用 GPU 计算。显存不足时程序缩小分块；无法继续 CUDA 计算时切换至 CPU。原图和结果均保留在内存中，因此最大分辨率取决于内存容量。
+配备兼容的 NVIDIA 显卡和 CuPy 时可使用 GPU 计算。显存不足时程序缩小分块；无法继续 CUDA 计算时切换至 CPU。对于 4000 万像素及以上图像，DecoStretch 自动使用 Memory Mapping。源数据、中间数组和结果存储在磁盘临时文件中，从而降低内存消耗。
 
 ## 实际操作
 
@@ -97,7 +119,7 @@ DecoStretch 使用两遍分块处理。第一遍计算统一的全局统计量�
 | 模式 | 特点与应用 |
 |---|---|
 | **RGB** | 直接在由红、绿、蓝通道组成的 RGB 色彩空间中处理。该模式增强通道间差异，适用于照片初步分析、矿物包裹体、岩石不均匀性及未知来源颜料痕迹的研究。 |
-| **LAB** | 使用由三个分量组成的 CIE Lab* 色彩空间：L* 为明度，a* 为绿—红轴，b* 为蓝—黄轴。将明度与颜色特征分离，可有效分析微弱色差。LAB 适用于大多数岩画照片，并作为 DecoStretch 的默认模式。 |
+| **LAB** | 使用由三个分量组成的 CIE L*a*b* 色彩空间：L* 为明度，a* 为绿—红轴，b* 为蓝—黄轴。将明度与颜色特征分离，可有效分析微弱色差。LAB 适用于大多数岩画照片，并作为 DecoStretch 的默认模式。 |
 | **YDS** | 修改的 YUV 色彩空间，用于普遍增强色差并识别微弱的黄色颜料。应用：黄赭石、难以辨认的岩画、褪色染料痕迹和岩石表面的初步分析。 |
 | **YBR** | 修改的 YUV 空间，旨在揭示红色及红棕色调。应用：红赭石、含铁颜料、赤铁矿痕迹及古代红色图画。 |
 | **YBK** | 修改的 YUV 空间，可突出深色、蓝色与黄色之间的某些差异。应用：木炭痕迹、黑色和蓝色颜料、黄赭石及不均匀表面上的深色图画。 |
@@ -132,7 +154,7 @@ CRGB、RGB0 和 LABI 模式使用固定矩阵缩放系数（默认 15）代替�
 | 内存 | 8 GB | 16–32 GB 或更多 |
 | 可用空间 | 1 GB | 5 GB 或更多, SSD |
 | 屏幕 | 1280 × 900 | 1920 × 1080 或更高 |
-| 显卡 | 可选 | NVIDIA, 显存至少 4 GB |
+| 显卡 | 可选 | NVIDIA，驱动兼容 CUDA 12，建议至少 4 GB 显存。 |
 | 网络 | 首次安装 CUDA 时需要 | 用于检查更新及安装 CUDA |
 
 ## 故障日志
@@ -143,6 +165,41 @@ CRGB、RGB0 和 LABI 模式使用固定矩阵缩放系数（默认 15）代替�
 | 卸载 | `%ProgramData%\DecoStretch\logs\uninstall-*` |
 | CUDA 安装 | `%ProgramData%\DecoStretch\logs\cuda-install-*.log` |
 | 应用运行 | `%LOCALAPPDATA%\DecoStretch\logs\application.log` |
+
+## 结果验证
+
+DecoStretch 2.0.0 已通过内部数学与技术验证，包括 230 项自动化检查、24 种处理模式测试、200 张合成图像分析，以及与独立数学参考结果的比较。该程序提供用于可复现研究和后续独立科学验证的工具。
+
+- [科学验证协议](VALIDATION.md)
+- [自动化检查结果](validation-results/DecoStretch-2.0.0-suite.html)
+
+## 研究可复现性
+
+DecoStretch 可将处理参数保存为 JSON，并将统计指标和分析结果导出为 JSON、CSV 与 HTML。SHA-256 哈希可在重复计算时验证原图和处理图像的解码 RGB 像素是否一致。
+
+## 方法的局限性
+
+去相关拉伸可能增强噪声、天然沉积物、矿物包裹体和压缩伪影。仅凭处理结果无法确认颜料的化学成分、来源或年代。
+
+## 引用
+
+在科学研究中使用 DecoStretch 时，请注明作者、软件名称、版本及处理参数。书目信息见 [CITATION.cff](../CITATION.cff)。
+
+示例：
+> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+
+## 许可证
+
+第三方库、数学变换来源和适用许可证的信息见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
+
+[许可证](../LICENSE.md)
+
+## 反馈
+
+可在 GitHub Issues 中报告错误、建议新功能或分享研究结果。
+
+作者：Ilya Starkov
+电子邮箱：[ipbatman69@gmail.com](mailto:ipbatman69@gmail.com)
 
 ## 参考资料
 

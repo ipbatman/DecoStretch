@@ -1,0 +1,142 @@
+{
+  "schema": "decostretch.validation.v1",
+  "application_version": "2.0.0",
+  "kind": "image",
+  "created_utc": "2026-12-04T15:14:40.487682+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "Pillow": "13.0.0",
+    "tifffile": null,
+    "threadpoolctl": "3.6.0",
+    "cupy-cuda12x": null
+  },
+  "methods": {
+    "ssim": "Mean RGB local SSIM, Gaussian 11x11 sigma 1.5, valid interior, L=255, K1=.01 K2=.03",
+    "delta_e": "CIEDE2000 (D65 CIELAB, kL=kC=kH=1); mean and maximum",
+    "cnr": "Absolute difference of foreground and background luminance means / sqrt(sum of sample variances)",
+    "cnr_lab": "Same contrast-to-noise formula individually in L*, a*, b*; combined a*b* uses the Euclidean mean difference / sqrt(sum of variances in a*, b*)",
+    "snr": "Foreground luminance mean / background sample standard deviation",
+    "mask": "Luminance > 127; masks must have matching dimensions and independent annotation",
+    "entropy": "Shannon entropy of 256-bin grayscale luminance distribution, bits",
+    "colorfulness": "sqrt(var(R-G)+var((R+G)/2-B))+0.3*sqrt(mean(R-G)^2+mean((R+G)/2-B)^2)",
+    "clipping": "Fraction of channel values equal to 0 or 255",
+    "memory": "Sampled process resident memory; CUDA memory-pool reservation is not total device use"
+  },
+  "limitation": "Technical validation is not independent archaeological validation.",
+  "source": {
+    "filename": "source.png",
+    "size": [
+      128,
+      96
+    ],
+    "pixel_sha256": "118ba06c3ab186018f24becaf8c59780c2e15844b707263b32e787404a7868cd"
+  },
+  "settings": {
+    "space": "lab",
+    "strength": 0.8,
+    "std": 14.0,
+    "noise": -4.0,
+    "correlation": false,
+    "use_cuda": false,
+    "preprocessing": {
+      "flatten": "off",
+      "radius": 8.0,
+      "contrast": false,
+      "clip": 0.5,
+      "balance": "off",
+      "amount": 100.0,
+      "temperature": 0.0,
+      "tint": 0.0,
+      "invert": "off",
+      "hue": 0.0,
+      "quick_fix": false
+    },
+    "roi": null
+  },
+  "original_quality": {
+    "entropy_luminance_bits": 5.480433050514747,
+    "colorfulness": 8.104558507780386,
+    "clip_low_rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "clip_high_rgb": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "mask_sha256": {},
+  "execution": {
+    "backend": "CPU",
+    "backend_kind": "CPU",
+    "seconds": 0.012180746000012732,
+    "megapixels_per_second": 1.008805207824476,
+    "resident_before_bytes": 42274816,
+    "resident_peak_sampled_bytes": 43315200,
+    "cuda_pool_reserved_peak_sampled_bytes": null
+  },
+  "result_sha256": "3258a7d84214bac831dcf6537e599a236a8fab2eee9efba022b9dc5f7ac0ef5b",
+  "enhanced_quality": {
+    "entropy_luminance_bits": 6.981506775841092,
+    "colorfulness": 39.42834293730758,
+    "clip_low_rgb": [
+      0.000244140625,
+      0.0,
+      0.00016276041666666666
+    ],
+    "clip_high_rgb": [
+      8.138020833333333e-05,
+      0.0,
+      0.000244140625
+    ]
+  },
+  "original_vs_enhanced": {
+    "pixels": 12288,
+    "mse_rgb": 631.2783745659722,
+    "mae_rgb": 20.24631076388889,
+    "max_abs_rgb": 113,
+    "exact_pixel_fraction": 0.0,
+    "psnr_db": 20.12859448726571,
+    "ssim_rgb": 0.5653999043277226,
+    "delta_e00_mean": 12.19636180283515,
+    "delta_e00_max": 25.878293297935983
+  },
+  "reference_sha256": "0a681415b17f0305605f2b1f897b848cf55aefe2825f066e60a3f2f5acd225ed",
+  "reference_vs_enhanced": {
+    "pixels": 12288,
+    "mse_rgb": 320.68568250868054,
+    "mae_rgb": 13.66012912326389,
+    "max_abs_rgb": 84,
+    "exact_pixel_fraction": 0.0,
+    "psnr_db": 23.070007902325127,
+    "ssim_rgb": 0.8330789312994675,
+    "delta_e00_mean": 9.963122401426517,
+    "delta_e00_max": 30.163685305866352
+  },
+  "cpu_cuda": {
+    "cpu": {
+      "backend": "CPU",
+      "backend_kind": "CPU",
+      "seconds": 0.003692323999985092,
+      "megapixels_per_second": 3.327985301411689,
+      "resident_before_bytes": 58953728,
+      "resident_peak_sampled_bytes": 58957824,
+      "cuda_pool_reserved_peak_sampled_bytes": null
+    },
+    "gpu": {
+      "backend": "CPU · CUDA unavailable: CuPy is not installed",
+      "backend_kind": "CPU",
+      "seconds": 0.003690931999926761,
+      "megapixels_per_second": 3.329240419559025,
+      "resident_before_bytes": 58957824,
+      "resident_peak_sampled_bytes": 58974208,
+      "cuda_pool_reserved_peak_sampled_bytes": null
+    },
+    "status": "cuda_unavailable_or_fallback"
+  }
+}

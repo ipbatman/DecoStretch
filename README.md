@@ -1,161 +1,218 @@
 # DecoStretch
 
-**Декорреляционное растяжение для исследования наскального искусства · Windows 11 x64**
+**Decorrelation stretch for rock art research · Windows 11 x64**
 
-Версия 1.15.5 · Ilya Starkov (Старков Илья)
+Version 2.0.0 · Ilya Starkov (Старков Илья)
 
-**Русский** · [English](docs/README.en.md) · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Português (Brasil)](docs/README.pt-BR.md) · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
+[Русский](docs/README.ru.md) · **English** · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Português (Brasil)](docs/README.pt-BR.md) · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [हिन्दी](docs/README.hi.md)
 
-DecoStretch — программа для археологов, исследователей наскального искусства, реставраторов и краеведов. Метод декорреляционного растяжения усиливает слабые цветовые различия на фотографиях и помогает выявлять следы пигментов, выцветшие рисунки и неоднородности каменных поверхностей.
+DecoStretch is a free application for the digital study of rock art using decorrelation stretch. It is intended for archaeologists, conservators, local historians and cultural heritage researchers. It amplifies subtle color differences, revealing traces of pigments, faded images and features of stone surfaces.
 
-<img src="image/DecoStretch.webp" alt="Пример работы алгоритма ASTER" width="100%">
+<img src="image/DecoStretch.webp" alt="Example of the ASTER algorithm in action" width="100%">
 
-Откройте фотографию или перетащите её на панель "оригинал". Выберите цветовое пространство, настройте обработку, сравните изображения и сохраните отдельную копию. Цвета результата помогают интерпретировать снимок.
+Open a photograph or drag it onto the “Original” panel. Choose a color space, configure processing, compare the images and save a separate copy. The resulting colors help interpret the photograph.
 
-Функционал:
-- 24 режима обработки.
-- Предварительная обработка: выравнивание освещения (гауссов фон, полосовой фильтр, скользящий параболоид, катящийся шар), автоконтраст с настраиваемым отсечением, цветовой баланс (серый мир, белая точка, ручные температура и оттенок).
-- Дополнительная обработка: инверсия RGB, яркости LAB или отдельного канала; сдвиг цветового тона (±180°); Quick Fix (локальный контраст CLAHE и усиление насыщенности).
-- Боковая панель с разделами настроек, коррекции и анализа; ROI для расчёта декорреляции по выбранной области, гистограммы RGB, статистика каналов, матрицы ковариации и корреляции, инспектор пикселей.
-- Настройка интенсивности, целевого стандартного отклонения, подавления шума и нормализации каналов.
-- Синхронный просмотр оригинала и результата, масштабирование колесом, перемещение левой кнопкой, масштаб в окно правой кнопкой.
-- Быстрое превью и анализ в полном разрешении, экспорт PNG, JPEG и TIFF с размерами исходного кадра.
-- Блочная обработка крупных изображений на CPU и CUDA: единая глобальная матрица, ограниченные промежуточные массивы, автоматическое уменьшение блоков при нехватке видеопамяти.
+Features:
+- 24 processing modes.
+- Preprocessing: illumination flattening (Gaussian background, bandpass filter, sliding paraboloid, rolling ball), auto contrast with adjustable clipping and color balance (gray world, white patch or manual temperature and tint).
+- Additional processing: RGB, LAB lightness or single-channel inversion; hue shift (±180°); Quick Fix (CLAHE local contrast and saturation boost).
+- Sidebar with settings, correction and analysis sections; ROI for calculating decorrelation from the selected area, RGB histograms, channel statistics, covariance and correlation matrices, pixel inspector.
+- Adjustable strength, target standard deviation, noise control and channel normalization.
+- Synchronized before-and-after views with mouse-wheel zoom, left-button panning and right-click fit to window.
+- Fast preview and analysis at full resolution; PNG, JPEG and TIFF export at the original frame dimensions.
+- Block processing of large images on CPU and CUDA: a single global matrix, bounded intermediate arrays, automatic reduction of block size when video memory is insufficient.
+- Batch processing.
+- Memory Mapping for processing large images.
+- Export research reports in HTML, CSV and JSON. Save and restore processing settings from JSON.
+- CPU optimization and accelerated sRGB conversion (LUT).
+- Nine processing presets for investigating different pigments.
+- TIFF and BigTIFF support.
+- Multilingual interface.
+- Automated mathematical and technical validation.
+- Comparison of CPU and CUDA processing results.
+- Comparison of images with independent references.
+- Quantitative image quality metrics.
+- Assessment of pigment annotation accuracy.
 
-## Принцип работы
+For very large images, TIFF or BigTIFF and an SSD with sufficient free space are recommended. Decoding some formats and exporting JPEG may require additional RAM.
 
-В обычной фотографии цветовые каналы часто коррелируют: изменение освещённости или оттенка вызывает сходное изменение нескольких компонентов цвета. Декорреляционное растяжение использует статистику пикселей, чтобы разделить эти взаимосвязанные изменения и усилить различия, которые трудно заметить на оригинале.
+## Installation
 
-1. Программа преобразует RGB в выбранное рабочее цветовое пространство.
-2. Рассчитывает средние значения каналов и матрицу ковариации или корреляции.
-3. Методом анализа главных компонент (PCA) определяет направления максимального и минимального разброса.
-4. Масштабирует компоненты с учётом целевого стандартного отклонения и подавления шума.
-5. Смешивает результат растяжения с исходными значениями в рабочем цветовом пространстве согласно выбранной интенсивности и выполняет обратное преобразование в RGB.
+Download the latest version from Releases on GitHub and run the DecoStretch-Setup-2.0.0.exe installer.
 
-Для режимов с фиксированными матрицами программа использует заранее заданные коэффициенты вместо вычисления PCA.
+The application does not require a separate Python installation. With a compatible NVIDIA graphics card, CUDA components can be installed optionally.
 
-## Настройки обработки
+[Download DecoStretch](https://github.com/ipbatman/DecoStretch/releases/latest)
 
-| Параметр | Назначение |
+## Principle of operation
+
+In a typical photograph, color channels are often correlated: a change in illumination or hue produces similar changes in several color components. Decorrelation stretch uses pixel statistics to separate these interrelated changes and amplify differences that are difficult to see in the original.
+
+1. The application converts RGB to the selected working color space.
+2. It calculates channel means and the covariance or correlation matrix.
+3. It uses principal component analysis (PCA) to identify the directions of maximum and minimum spread.
+4. It scales the components according to the target standard deviation and noise suppression.
+5. It blends the stretch result with the original values in the working color space according to the selected strength and converts back to RGB.
+
+For fixed-matrix modes, the application uses predefined coefficients instead of calculating PCA.
+
+## Processing settings
+
+| Parameter | Purpose |
 |---|---|
-| Цветовое пространство | Выбирает математическое представление цвета и профиль усиления. |
-| Интенсивность | Определяет степень смешивания результата декорреляции с изображением до декорреляции. 0% отключает само растяжение; 100% применяет его полностью. |
-| Целевое стандартное отклонение | Определяет желаемый разброс значений главных компонент в рабочем пространстве. Увеличение значения обычно усиливает цветовой контраст и риск насыщения. |
-| Подавление шума | Ограничивает усиление направлений с очень малой дисперсией, в которых может преобладать шум камеры или компрессии. |
-| Нормализация каналов | Учитывает относительный разброс каналов при построении матрицы корреляции. В ASTER обязательна. |
-| Полное разрешение | Выполняет анализ и обработку исходного кадра без уменьшения для предпросмотра. |
+| Color space | Selects the mathematical representation of color and the enhancement profile. |
+| Strength | Determines how much the decorrelation result is blended with the image before decorrelation. 0% disables the stretch itself; 100% applies it fully. |
+| Target standard deviation | Determines the desired spread of principal-component values in the working space. Increasing it generally increases color contrast and the risk of saturation. |
+| Noise suppression | Limits amplification of directions with very low variance, where camera or compression noise may dominate. |
+| Channel normalization | Accounts for relative channel spread when constructing the correlation matrix. Mandatory in ASTER. |
+| Full resolution | Analyzes and processes the original frame without reducing it for preview. |
 
-Целевое стандартное отклонение не следует трактовать как гарантированную дисперсию итоговых восьмибитных RGB-каналов: на неё влияют регуляризация, интенсивность, обратное преобразование и ограничение цветового охвата.
+The target standard deviation should not be interpreted as a guaranteed variance of the final eight-bit RGB channels: regularization, strength, inverse transformation and gamut clipping affect it.
 
-## Коррекция изображения
+## Image correction
 
-Параметры коррекции применяются автоматически при изменении допустимых значений.
+Correction parameters are applied automatically when valid values change.
 
-| Инструмент | Назначение |
+| Tool | Purpose |
 |---|---|
-| Гауссов фон | Компенсация плавных перепадов освещённости. |
-| Полосовой фильтр | Ослабление крупномасштабного фона и мелких шумовых вариаций. |
-| Скользящий параболоид / катящийся шар | Приближённая оценка неравномерного фона с помощью морфологического открытия. |
-| Серый мир | Баланс каналов на основе их средних значений. |
-| Белая точка | Баланс по верхним процентилям распределения каналов. |
-| Ручной баланс | Регулировка температуры, оттенка и силы коррекции. |
-| Автоконтраст | Расширение диапазона яркости с регулируемым отсечением крайних значений. |
-| Инверсия | Негатив RGB, инверсия светлоты LAB или отдельных каналов. |
-| Hue Shift | Циклический сдвиг цветового тона от −180° до +180°. |
-| Quick Fix | Локальное усиление контраста CLAHE по светлоте LAB с последующим усилением насыщенности. |
+| Gaussian background | Compensates for gradual illumination variations. |
+| Bandpass filter | Reduces large-scale background and fine noise variations. |
+| Sliding paraboloid / rolling ball | Approximates uneven background using morphological opening. |
+| Gray world | Balances channels based on their means. |
+| White point | Balances using the upper percentiles of channel distributions. |
+| Manual balance | Adjusts temperature, tint and correction strength. |
+| Auto contrast | Expands the brightness range with adjustable clipping of extreme values. |
+| Inversion | RGB negative, LAB lightness inversion or individual channel inversion. |
+| Hue Shift | Cyclic hue rotation from -180° to +180°. |
+| Quick Fix | Local CLAHE contrast enhancement on LAB lightness followed by saturation enhancement. |
 
-Последовательность: выравнивание освещения → цветовой баланс → автоконтраст → инверсия → декорреляционное растяжение → Quick Fix → сдвиг цветового тона. Если коррекции отключены, программа выполняет только выбранный режим растяжения.
+Sequence: illumination leveling → color balance → auto contrast → inversion → decorrelation stretch → Quick Fix → hue shift. If corrections are disabled, the application performs only the selected stretch mode.
 
-## Инструменты анализа
+## Analysis tools
 
-- **ROI (Region of Interest).** Выделите прямоугольник на оригинале, чтобы рассчитать статистику преобразования по интересующей области. Программа применит рассчитанное преобразование ко всему кадру. Это полезно, когда окружающие породы или неоднородные участки влияют на глобальную статистику.
-- **Гистограммы RGB.** Показывают распределение уровней красного, зелёного и синего каналов оригинала и результата.
-- **Статистика каналов.** Позволяет сравнивать средние значения, стандартные отклонения, ковариацию и корреляцию.
-- **Инспектор пикселей.** Отображает координаты и значения RGB в области указателя на исходном и обработанном изображениях.
+- **ROI (Region of Interest).** Select a rectangle on the original to calculate transformation statistics for the area of interest. The application applies the calculated transformation to the entire frame. This is useful when surrounding rock or uneven areas affect global statistics.
+- **RGB histograms.** Show the distribution of red, green and blue channel levels in the original and result.
+- **Channel statistics.** Allow comparison of means, standard deviations, covariance and correlation.
+- **Pixel inspector.** Displays coordinates and RGB values under the pointer in the original and processed images.
 
-Статистические инструменты анализируют отображаемое RGB-изображение. Для точного анализа всех исходных пикселей включите полное разрешение.
+Statistical tools analyze the displayed RGB image. Enable full resolution for accurate analysis of all original pixels.
 
-## Производительность и CUDA
+## Performance and CUDA
 
-DecoStretch использует двухпроходную блочную обработку. В первом проходе программа рассчитывает единую глобальную статистику, во втором применяет полученную матрицу блоками по 262 144 пикселя. Единая матрица предотвращает появление швов на границах блоков.
+DecoStretch uses two-pass block processing. In the first pass, the program calculates a single set of global statistics; in the second, it applies the resulting matrix in blocks of 262,144 pixels. The single matrix prevents seams at block boundaries.
 
-При наличии совместимой видеокарты NVIDIA и CuPy доступны вычисления на GPU. При нехватке видеопамяти программа уменьшает размер блока, а при невозможности продолжения вычислений на CUDA переходит на CPU. Исходное и итоговое изображения остаются в оперативной памяти, поэтому максимально доступное разрешение зависит от её объёма.
+With a compatible NVIDIA graphics card and CuPy, GPU computation is available. If video memory is insufficient, the application reduces the block size; if CUDA computation cannot continue, it switches to CPU. For images of 40 megapixels or more, DecoStretch automatically uses Memory Mapping. It stores source data, intermediate arrays and the result in temporary disk files, reducing RAM consumption.
 
-## Практическая работа
+## Practical workflow
 
-1. Откройте исходную фотографию.
-2. Начните с LAB или RGB, затем сравните специализированные профили предполагаемого оттенка пигмента.
-3. Подберите интенсивность, целевое отклонение и подавление шума. При необходимости используйте коррекцию освещения.
-4. Сравните результат с оригиналом
+1. Open the original photograph.
+2. Start with LAB or RGB, then compare specialized profiles for the suspected pigment hue.
+3. Adjust strength, target deviation and noise suppression. Use illumination correction if necessary.
+4. Compare the result with the original
 
-Синхронное масштабирование позволяет сопоставлять одни и те же участки. Колесо мыши увеличивает или уменьшает изображение, перетаскивание перемещает его, правая кнопка возвращает масштаб, вписывая в окно.
+Synchronized zoom makes it possible to compare the same areas. The mouse wheel zooms in or out, dragging pans the image, and the right mouse button resets the scale to fit the window.
 
-### Режимы обработки DecoStretch
+### DecoStretch processing modes
 
-Программа поддерживает 24 режима, включая динамическое декорреляционное растяжение и фиксированные матрицы.
+The application supports 24 modes, including dynamic decorrelation stretch and fixed matrices.
 
-| Режим | Особенности и применение |
+| Mode | Characteristics and applications |
 |---|---|
-| **RGB** | Обработка выполняется непосредственно в цветовом пространстве RGB, состоящем из красного, зелёного и синего каналов. Режим усиливает различия между цветовыми каналами и подходит для первичного анализа фотографий, изучения минеральных включений, неоднородностей камня и следов пигментов неизвестного происхождения. |
-| **LAB** | Использует цветовое пространство CIE Lab*, состоящее из трёх компонентов: L* — яркость, a* — зелёно-красная ось, b* — сине-жёлтая ось. Разделение яркости и цветовых характеристик позволяет эффективно анализировать слабые цветовые различия. LAB подходит для большинства фотографий наскального искусства и выбран в DecoStretch режимом по умолчанию. |
-| **YDS** | Модифицированное цветовое пространство YUV, предназначенное для общего усиления цветовых различий и выявления слабозаметных жёлтых пигментов. Применение: жёлтая охра, слаборазличимые наскальные изображения, следы выцветших красителей, первичный анализ каменных поверхностей. |
-| **YBR** | Модифицированное пространство YUV, ориентированное на выявление красных и красно-коричневых оттенков. Применение: красная охра, железосодержащие пигменты, следы гематита, древние рисунки красного цвета. |
-| **YBK** | Модифицированное пространство YUV, позволяющее подчеркнуть некоторые различия между тёмными, синими и жёлтыми оттенками. Применение:следы древесного угля,чёрные и синие пигменты, жёлтая охра, тёмные рисунки на неоднородной поверхности. |
-| **LDS** | Модифицированное цветовое пространство LAB. Подходит для общего анализа фотографий и выявления слабых жёлтых оттенков. LDS особенно полезен при исследовании выцветших рисунков и пигментов, близких по цвету к окружающей породе. |
-| **LRE** | Модифицированное пространство LAB, ориентированное на усиление красных оттенков. Режим предназначен для исследования красной охры, гематита, красно-коричневых рисунков и плохо сохранившихся следов древней живописи. |
-| **ASTER** | Режим основан на методике декорреляционного растяжения, разработанной для обработки мультиспектральных данных дистанционного зондирования Земли. Метод описан в документе NASA/JPL Algorithm Theoretical Basis Document for Decorrelation Stretch, версия 2.2 от 15 августа 1996 года. |
-| **YRE** | Интенсивный профиль красных оттенков на основе модифицированного YUV. Предназначен для поиска слабых красных следов на камне; при чрезмерном усилении возможны насыщение и усиление шума. |
-| **YRD** | Профиль красных пигментов в модифицированном YUV. Альтернатива YRE для красной охры, красно-коричневых линий и пятен; использует другие коэффициенты преобразования. |
-| **LRD** | Профиль красных пигментов в модифицированном LAB. Изменяет связь светлоты с цветными компонентами; полезен для сравнения красных следов с неоднородным фоном породы. |
-| **YYE** | Профиль жёлтых и жёлто-коричневых оттенков в модифицированном YUV. Используется для проверки слабых следов жёлтой охры и буроватых рисунков. |
-| **LYE** | Профиль жёлтых и жёлто-коричневых оттенков в модифицированном LAB. Изменяет масштаб цветовых компонентов и их связь со светлотой, предлагая альтернативное представление жёлтых пигментов. |
-| **YWE** | Профиль белых и светлых пигментов в модифицированном YUV. Помогает сравнивать слабые цветовые различия светлых мазков и окружающей поверхности. |
-| **LWE** | Профиль белых пигментов в модифицированном LAB. Использует связь светлоты с цветностью для поиска светлых следов на неоднородном камне; полезен как дополнение к YWE. |
-| **YBL** | Профиль чёрных и зелёных оттенков в модифицированном YUV. Применяется для проверки тёмных линий, слабых зеленоватых следов и их границ на фоне породы. |
-| **YBG** | Профиль зелёных оттенков в модифицированном YUV. Альтернативное преобразование для поиска слабых зеленоватых различий; может также усиливать природные налёты. |
-| **LBK** | Профиль чёрных и тёмных пигментов в модифицированном LAB. Используется для сравнения тёмных следов и фона с различной освещённостью. |
-| **LBL** | Альтернативный профиль чёрных пигментов в модифицированном LAB. Отличается коэффициентами связи светлоты и цветности от LBK; полезен для сравнительного анализа малоконтрастных тёмных деталей. |
-| **YUV** | Универсальное декорреляционное растяжение в варианте пространства яркости и цветоразностных компонентов. Подходит для первичного исследования неизвестных оттенков и сопоставления с RGB и LAB. |
-| **LAX** | Универсальный вариант LAB с уменьшенным масштабом цветовых компонентов в рабочем пространстве. Позволяет получить альтернативное распределение усиления света и цвета относительно обычного LAB. |
-| **CRGB** | Фиксированная матрица RGB для слабых красных оттенков. Использует заранее заданные коэффициенты смешивания каналов; подходит для сравнения выцветшей красной живописи на разных снимках. |
-| **RGB0** | Фиксированная матрица RGB для усиления красных оттенков. Альтернатива CRGB с другими коэффициентами; полезна при сравнении проявления красных деталей. |
-| **LABI** | Специальная фиксированная матрица в LAB, ориентированная на инвертоподобное представление цвета. Используется для дополнительного визуального анализа и выявления различий между участками; не эквивалентна обычному RGB-негативу. |
+| **RGB** | Processing takes place directly in the RGB color space, consisting of red, green and blue channels. This mode amplifies differences between color channels and is suitable for initial photographic analysis, examining mineral inclusions, stone irregularities and traces of pigments of unknown origin. |
+| **LAB** | Uses the CIE L*a*b* color space, consisting of three components: L* is lightness, a* is the green–red axis, and b* is the blue–yellow axis. Separating lightness and color characteristics allows effective analysis of subtle color differences. LAB is suitable for most rock art photographs and is the default mode in DecoStretch. |
+| **YDS** | A modified YUV color space designed for general enhancement of color differences and detection of faint yellow pigments. Applications: yellow ochre, faint rock art images, traces of faded colorants, and initial analysis of stone surfaces. |
+| **YBR** | A modified YUV space aimed at revealing red and reddish-brown tones. Applications: red ochre, iron-containing pigments, traces of hematite and ancient red drawings. |
+| **YBK** | A modified YUV space that highlights certain differences among dark, blue and yellow tones. Applications: traces of charcoal, black and blue pigments, yellow ochre and dark drawings on uneven surfaces. |
+| **LDS** | A modified LAB color space. Suitable for general photographic analysis and detection of faint yellow tones. LDS is especially useful for examining faded drawings and pigments close in color to the surrounding rock. |
+| **LRE** | A modified LAB space aimed at enhancing red tones. Intended for studying red ochre, hematite, reddish-brown drawings and poorly preserved traces of ancient painting. |
+| **ASTER** | Based on the decorrelation stretch method developed for processing multispectral Earth remote-sensing data. The method is described in the NASA/JPL Algorithm Theoretical Basis Document for Decorrelation Stretch, version 2.2, August 15, 1996. |
+| **YRE** | An intensive red enhancement profile based on modified YUV. Intended for finding faint red traces on stone; excessive enhancement may cause saturation and amplify noise. |
+| **YRD** | A red pigment profile in modified YUV. An alternative to YRE for red ochre, reddish-brown lines and patches; uses different transformation coefficients. |
+| **LRD** | A red pigment profile in modified LAB. Changes the relationship between lightness and color components; useful for comparing red traces against uneven rock backgrounds. |
+| **YYE** | A yellow and yellow-brown profile in modified YUV. Used to examine faint traces of yellow ochre and brownish drawings. |
+| **LYE** | A yellow and yellow-brown profile in modified LAB. Changes the scale of color components and their relationship with lightness, offering an alternative representation of yellow pigments. |
+| **YWE** | A white and light pigment profile in modified YUV. Helps compare subtle color differences between pale strokes and the surrounding surface. |
+| **LWE** | A white pigment profile in modified LAB. Uses the relationship between lightness and chroma to find light traces on uneven stone; useful as a complement to YWE. |
+| **YBL** | A black and green tone profile in modified YUV. Used to examine dark lines, faint greenish traces and their boundaries against rock. |
+| **YBG** | A green tone profile in modified YUV. An alternative transformation for detecting faint greenish differences; may also enhance natural deposits. |
+| **LBK** | A black and dark pigment profile in modified LAB. Used to compare dark traces and backgrounds with varying illumination. |
+| **LBL** | An alternative black pigment profile in modified LAB. Differs from LBK in its lightness–chroma relationship coefficients; useful for comparative analysis of low-contrast dark details. |
+| **YUV** | General-purpose decorrelation stretch in a variant of the luminance and color-difference component space. Suitable for initial investigation of unknown hues and comparison with RGB and LAB. |
+| **LAX** | A general-purpose LAB variant with reduced color component scale in the working space. Provides an alternative distribution of lightness and color enhancement compared with standard LAB. |
+| **CRGB** | A fixed RGB matrix for faint red tones. Uses predefined channel mixing coefficients; suitable for comparing faded red paintings in different photographs. |
+| **RGB0** | A fixed RGB matrix for enhancing red tones. An alternative to CRGB with different coefficients; useful for comparing visibility of red details. |
+| **LABI** | A special fixed matrix in LAB aimed at inversion-like color representation. Used for additional visual analysis and identifying differences between regions; not equivalent to a conventional RGB negative. |
 
-В режимах CRGB, RGB0 и LABI вместо целевого отклонения используется масштаб фиксированной матрицы (15 по умолчанию); нормализация и подавление шума не применяются.
+CRGB, RGB0 and LABI use fixed-matrix scale (15 by default) instead of target deviation; normalization and noise suppression do not apply.
 
-## Технические требования
+## Technical requirements
 
-| Компонент | Минимальная рекомендуемая конфигурация | Рекомендуемая конфигурация |
+| Component | Minimum recommended configuration | Recommended configuration |
 |---|---|---|
-| ОС | Windows 11 x64 | Windows 11 x64 |
-| Процессор | Intel / AMD, 2 ядра | 4–8 ядер и более |
-| Оперативная память | 8 ГБ | 16–32 ГБ и более |
-| Свободное место | 1 ГБ | 5 ГБ и более, SSD |
-| Экран | 1280 × 900 | 1920 × 1080 и выше |
-| Видеокарта | Необязательна | NVIDIA, от 4 ГБ VRAM |
-| Интернет | Для первой установки CUDA | Для проверки обновлений и установки CUDA |
+| Operating system | Windows 11 x64 | Windows 11 x64 |
+| Processor | Intel / AMD, 2 cores | 4–8 cores or more |
+| RAM | 8 GB | 16–32 GB or more |
+| Free space | 1 GB | 5 GB or more, SSD |
+| Display | 1280 × 900 | 1920 × 1080 or higher |
+| Graphics card | Optional | NVIDIA with a CUDA 12-compatible driver, at least 4 GB VRAM recommended. |
+| Internet | For initial CUDA installation | For update checks and CUDA installation |
 
-## Логирование на случай сбоев
+## Logging in case of errors
 
-| Журнал | Расположение |
+| Log | Location |
 |---|---|
-| Установка | `%ProgramData%\DecoStretch\logs\setup-*` |
-| Удаление | `%ProgramData%\DecoStretch\logs\uninstall-*` |
-| Установка CUDA | `%ProgramData%\DecoStretch\logs\cuda-install-*.log` |
-| Работа приложения | `%LOCALAPPDATA%\DecoStretch\logs\application.log` |
+| Installation | `%ProgramData%\DecoStretch\logs\setup-*` |
+| Uninstallation | `%ProgramData%\DecoStretch\logs\uninstall-*` |
+| CUDA installation | `%ProgramData%\DecoStretch\logs\cuda-install-*.log` |
+| Application | `%LOCALAPPDATA%\DecoStretch\logs\application.log` |
 
-## Источники
+## Validation of results
+
+DecoStretch 2.0.0 has undergone internal mathematical and technical validation, including 230 automated checks, testing of 24 processing modes, analysis of 200 synthetic images, and comparison with independent mathematical references. The application provides tools for reproducible research and further independent scientific validation.
+
+- [Scientific validation protocol](docs/VALIDATION.md)
+- [Automated check results](docs/validation-results/DecoStretch-2.0.0-suite.html)
+
+## Research reproducibility
+
+DecoStretch saves processing settings in JSON and exports statistical indicators and analysis results in JSON, CSV and HTML. SHA-256 hashes make it possible to verify the identity of decoded RGB pixels in the original and processed images when repeating the computations.
+
+## Limitations of the method
+
+Decorrelation stretch can amplify noise, natural deposits, mineral inclusions and compression artifacts. Processing results alone do not establish the chemical composition, origin or age of a pigment.
+
+## Citation
+
+When using DecoStretch in scientific work, specify the author, application name, version and processing settings. Bibliographic information is provided in [CITATION.cff](CITATION.cff).
+
+Example:
+> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+
+## Licenses
+
+Information on third-party libraries, sources of mathematical transformations and applicable licenses is provided in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+[License](LICENSE.md)
+
+## Feedback
+
+You can report a bug, suggest a new feature or share research results in the Issues section on GitHub.
+
+Author: Ilya Starkov
+Email: [ipbatman69@gmail.com](mailto:ipbatman69@gmail.com)
+
+## References
 
 - Ronald E. Alley, *Algorithm Theoretical Basis Document for Decorrelation Stretch*, version 2.2, NASA/JPL, 1996.
 - Jon Harman, [DStretch algorithm description](https://dstretch.com/AlgorithmDescription.html).
 - Víctor Méndez, [PyDecorrelation Stretch](https://github.com/arqueomendez/pydecorrelation-stretch), color-space transformation parameters (CC BY-NC 4.0).
-- NASA, [ASTER Validation Plan](https://eospso.gsfc.nasa.gov/sites/default/files/atbd/val-ast-full.pdf), методические принципы проверки алгоритмов.
+- NASA, [ASTER Validation Plan](https://eospso.gsfc.nasa.gov/sites/default/files/atbd/val-ast-full.pdf), methodological principles of algorithm validation.
 - G. Sharma, W. Wu, E. N. Dalal, [The CIEDE2000 color-difference formula: Implementation notes and supplementary test data](https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/).
 
-## ❤️ Поддержать проект
-Этот проект бесплатный и развивается в свободное время.
+## ❤️ Support the project
+This project is free and is developed in spare time.
 
-Если он оказался полезен, вы можете поддержать дальнейшую разработку:
-[❤️ Поддержать на Boosty](https://boosty.to/ipbatman/donate)
+If you have found it useful, you can support its further development:
+[❤️ Support on Boosty](https://boosty.to/ipbatman/donate)
 
-Спасибо за поддержку!
+Thank you for your support!

@@ -2,11 +2,11 @@
 
 **암각화 연구를 위한 비상관 스트레칭 · Windows 11 x64**
 
-버전 1.15.5 · Ilya Starkov (Старков Илья)
+버전 2.0.0 · Ilya Starkov (Старков Илья)
 
-[Русский](../README.md) · [English](README.en.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [हिन्दी](README.hi.md)
+[Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [हिन्दी](README.hi.md)
 
-DecoStretch는 고고학자, 암각화 연구자, 보존 전문가 및 지역사 연구자를 위한 프로그램입니다. 비상관 스트레칭은 사진의 미세한 색상 차이를 증폭하여 안료 흔적, 퇴색한 그림과 암석 표면의 불균일성을 드러내는 데 도움을 줍니다.
+DecoStretch는 비상관 스트레치(Decorrelation Stretch)를 이용한 암벽화 디지털 연구용 무료 프로그램입니다. 고고학자, 복원 전문가, 지역사 연구자 및 문화유산 연구자를 대상으로 합니다. 미세한 색상 차이를 강화하여 안료 흔적, 퇴색한 이미지와 암석 표면의 특징을 드러낼 수 있습니다.
 
 <img src="../image/DecoStretch.webp" alt="ASTER 알고리즘 처리 예시" width="100%">
 
@@ -21,6 +21,28 @@ DecoStretch는 고고학자, 암각화 연구자, 보존 전문가 및 지역사
 - 원본과 결과를 동기화하여 비교하며, 휠 확대/축소, 왼쪽 버튼 이동, 오른쪽 버튼 창 맞춤을 지원합니다.
 - 빠른 미리보기와 전체 해상도 분석 및 원래 크기의 PNG, JPEG, TIFF 내보내기.
 - CPU 및 CUDA 대용량 이미지 블록 처리: 단일 전역 행렬, 중간 배열 크기 제한, GPU 메모리 부족 시 블록 크기 자동 축소.
+- 일괄 처리.
+- 대형 이미지 처리를 위한 Memory Mapping(메모리 매핑).
+- HTML, CSV 및 JSON으로 연구 보고서 내보내기. JSON에서 처리 설정 저장 및 복원.
+- CPU 계산 최적화 및 sRGB 변환 가속(LUT).
+- 다양한 안료 연구를 위한 9가지 처리 프리셋.
+- TIFF 및 BigTIFF 지원.
+- 다국어 인터페이스.
+- 자동화된 수학적·기술적 검증.
+- CPU 및 CUDA 처리 결과 비교.
+- 독립 참조 이미지와 비교.
+- 정량적 이미지 품질 지표.
+- 안료 주석의 정확도 평가.
+
+초대형 이미지에는 TIFF 또는 BigTIFF와 충분한 여유 공간의 SSD를 권장합니다. 일부 형식의 디코딩과 JPEG 내보내기에는 추가 RAM이 필요할 수 있습니다.
+
+## 설치
+
+GitHub의 Releases에서 최신 버전을 다운로드하고 DecoStretch-Setup-2.0.0.exe 설치 프로그램을 실행합니다.
+
+별도의 Python 설치가 필요하지 않습니다. 호환되는 NVIDIA 그래픽 카드가 있으면 CUDA 구성 요소를 선택적으로 설치할 수 있습니다.
+
+[DecoStretch 다운로드](https://github.com/ipbatman/DecoStretch/releases/latest)
 
 ## 작동 원리
 
@@ -61,7 +83,7 @@ DecoStretch는 고고학자, 암각화 연구자, 보존 전문가 및 지역사
 | 수동 균형 | 색온도, 색조 및 보정 강도를 조정합니다. |
 | 자동 대비 | 극단값의 클리핑을 조절하면서 밝기 범위를 확장합니다. |
 | 반전 | RGB 네거티브, LAB 명도 또는 개별 채널 반전. |
-| Hue Shift | −180°부터 +180°까지 색조를 순환 이동합니다. |
+| Hue Shift | -180°부터 +180°까지 색조를 순환 이동합니다. |
 | Quick Fix | LAB 명도에 CLAHE 국소 대비 강화를 적용한 뒤 채도를 높입니다. |
 
 순서: 조명 균일화 → 색상 균형 → 자동 대비 → 반전 → 비상관 스트레치 → Quick Fix → 색조 이동. 보정을 끄면 선택한 스트레치 모드만 실행합니다.
@@ -79,7 +101,7 @@ DecoStretch는 고고학자, 암각화 연구자, 보존 전문가 및 지역사
 
 DecoStretch는 두 번의 블록 처리를 사용합니다. 첫 번째 단계에서는 단일 전역 통계를 계산하고, 두 번째 단계에서는 얻어진 행렬을 262 144픽셀씩 블록 단위로 적용합니다. 단일 행렬을 사용하여 블록 경계의 이음새를 방지합니다.
 
-호환되는 NVIDIA 그래픽 카드와 CuPy가 있으면 GPU 계산이 가능합니다. 비디오 메모리가 부족하면 블록 크기를 줄이고, CUDA 계산을 계속할 수 없으면 CPU로 전환합니다. 원본과 결과 이미지는 RAM에 유지되므로 최대 해상도는 메모리 용량에 따라 달라집니다.
+호환되는 NVIDIA 그래픽 카드와 CuPy가 있으면 GPU 계산이 가능합니다. 비디오 메모리가 부족하면 블록 크기를 줄이고, CUDA 계산을 계속할 수 없으면 CPU로 전환합니다. 4천만 픽셀 이상의 이미지에 DecoStretch는 Memory Mapping을 자동으로 사용합니다. 원본 데이터, 중간 배열 및 결과를 디스크 임시 파일에 저장하여 RAM 소비를 줄입니다.
 
 ## 실제 사용
 
@@ -97,7 +119,7 @@ DecoStretch는 두 번의 블록 처리를 사용합니다. 첫 번째 단계에
 | 모드 | 특징 및 용도 |
 |---|---|
 | **RGB** | 빨강, 초록 및 파랑 채널로 구성된 RGB 색 공간에서 직접 처리합니다. 채널 간 차이를 강화하며 사진의 초기 분석, 광물 포유물, 암석 불균일성 및 기원이 알려지지 않은 안료 흔적 연구에 적합합니다. |
-| **LAB** | 세 성분으로 구성된 CIE Lab* 색 공간을 사용합니다. L*는 명도, a*는 초록–빨강 축, b*는 파랑–노랑 축입니다. 명도와 색상 특성을 분리해 미세한 색상 차이를 효과적으로 분석할 수 있습니다. 대부분의 암벽화 사진에 적합하며 DecoStretch의 기본 모드입니다. |
+| **LAB** | 세 성분으로 구성된 CIE L*a*b* 색 공간을 사용합니다. L*는 명도, a*는 초록–빨강 축, b*는 파랑–노랑 축입니다. 명도와 색상 특성을 분리해 미세한 색상 차이를 효과적으로 분석할 수 있습니다. 대부분의 암벽화 사진에 적합하며 DecoStretch의 기본 모드입니다. |
 | **YDS** | 색상 차이의 전반적 강화와 희미한 노란색 안료 검출을 위한 수정 YUV 공간입니다. 용도: 황색 황토, 알아보기 어려운 암벽화, 퇴색한 색소 흔적 및 암석 표면의 초기 분석. |
 | **YBR** | 빨간색과 적갈색 색조를 드러내는 수정 YUV 공간입니다. 용도: 적색 황토, 철 함유 안료, 적철석 흔적 및 고대 붉은 그림. |
 | **YBK** | 어두운색, 파란색 및 노란색 사이의 특정 차이를 강조하는 수정 YUV 공간입니다. 용도: 숯 흔적, 검은색과 파란색 안료, 황색 황토 및 불균일 표면의 어두운 그림. |
@@ -132,7 +154,7 @@ CRGB, RGB0, LABI는 목표 편차 대신 고정 행렬 배율(기본값 15)을 �
 | RAM | 8 GB | 16–32 GB 이상 |
 | 여유 공간 | 1 GB | 5 GB 이상, SSD |
 | 화면 | 1280 × 900 | 1920 × 1080 이상 |
-| 그래픽 카드 | 선택 사항 | NVIDIA, VRAM 4 GB 이상 |
+| 그래픽 카드 | 선택 사항 | CUDA 12 호환 드라이버가 있는 NVIDIA, VRAM 4 GB 이상 권장. |
 | 인터넷 | 최초 CUDA 설치 시 | 업데이트 확인 및 CUDA 설치 시 |
 
 ## 오류 발생 시 로그
@@ -143,6 +165,41 @@ CRGB, RGB0, LABI는 목표 편차 대신 고정 행렬 배율(기본값 15)을 �
 | 제거 | `%ProgramData%\DecoStretch\logs\uninstall-*` |
 | CUDA 설치 | `%ProgramData%\DecoStretch\logs\cuda-install-*.log` |
 | 애플리케이션 | `%LOCALAPPDATA%\DecoStretch\logs\application.log` |
+
+## 결과 검증
+
+DecoStretch 2.0.0은 230개의 자동 검사, 24개 처리 모드 테스트, 200개의 합성 이미지 분석 및 독립적인 수학적 참조 결과와의 비교를 포함하는 내부 수학적·기술적 검증을 통과했습니다. 재현 가능한 연구와 향후 독립적인 과학적 검증을 위한 도구를 제공합니다.
+
+- [과학적 검증 프로토콜](VALIDATION.md)
+- [자동 검사 결과](validation-results/DecoStretch-2.0.0-suite.html)
+
+## 연구 재현성
+
+DecoStretch는 처리 설정을 JSON으로 저장하고 통계 지표와 분석 결과를 JSON, CSV 및 HTML로 내보낼 수 있습니다. SHA-256 해시로 계산을 반복할 때 원본과 처리 이미지의 디코딩된 RGB 픽셀이 동일한지 확인할 수 있습니다.
+
+## 방법의 한계
+
+비상관 스트레치는 노이즈, 자연 침착물, 광물 포유물 및 압축 아티팩트도 강화할 수 있습니다. 처리 결과만으로 안료의 화학적 구성, 기원 또는 연대를 확인할 수 없습니다.
+
+## 인용
+
+과학 연구에서 DecoStretch를 사용하면 저자, 프로그램 이름, 버전 및 처리 설정을 명시하세요. 서지 정보는 [CITATION.cff](../CITATION.cff)에 있습니다.
+
+예:
+> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+
+## 라이선스
+
+타사 라이브러리, 수학적 변환의 출처 및 적용 라이선스 정보는 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)에 있습니다.
+
+[라이선스](../LICENSE.md)
+
+## 피드백
+
+GitHub Issues에서 오류를 신고하고 새로운 기능을 제안하거나 연구 결과를 공유할 수 있습니다.
+
+저자: Ilya Starkov
+이메일: [ipbatman69@gmail.com](mailto:ipbatman69@gmail.com)
 
 ## 참고 문헌
 
