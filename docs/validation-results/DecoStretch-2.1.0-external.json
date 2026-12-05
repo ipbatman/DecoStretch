@@ -1,0 +1,1744 @@
+{
+  "schema": "decostretch.validation.v1",
+  "application_version": "2.1.0",
+  "kind": "external_comparison",
+  "created_utc": "2026-12-05T03:54:50.251316+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "Pillow": "13.0.0",
+    "tifffile": null,
+    "threadpoolctl": "3.6.0",
+    "cupy-cuda12x": null
+  },
+  "methods": {
+    "ssim": "Mean RGB local SSIM, Gaussian 11x11 sigma 1.5, valid interior, L=255, K1=.01 K2=.03",
+    "delta_e": "CIEDE2000 (D65 CIELAB, kL=kC=kH=1); mean and maximum",
+    "cnr": "Absolute difference of foreground and background luminance means / sqrt(sum of sample variances)",
+    "cnr_lab": "Same contrast-to-noise formula individually in L*, a*, b*; combined a*b* uses the Euclidean mean difference / sqrt(sum of variances in a*, b*)",
+    "snr": "Foreground luminance mean / background sample standard deviation",
+    "mask": "Luminance > 127; masks must have matching dimensions and independent annotation",
+    "entropy": "Shannon entropy of 256-bin grayscale luminance distribution, bits",
+    "colorfulness": "sqrt(var(R-G)+var((R+G)/2-B))+0.3*sqrt(mean(R-G)^2+mean((R+G)/2-B)^2)",
+    "clipping": "Fraction of channel values equal to 0 or 255",
+    "memory": "Sampled process resident memory; CUDA memory-pool reservation is not total device use"
+  },
+  "limitation": "Technical validation is not independent archaeological validation.",
+  "manifest": "manifest.json",
+  "source": {
+    "filename": "source.png",
+    "size": [
+      128,
+      96
+    ],
+    "pixel_sha256": "118ba06c3ab186018f24becaf8c59780c2e15844b707263b32e787404a7868cd"
+  },
+  "engines": {
+    "imagej": {
+      "version": "",
+      "provenance": ""
+    },
+    "pydecorrelation": {
+      "version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "environment": {
+        "python": "3.12.16",
+        "numpy": "2.2.6",
+        "opencv": "4.12.0",
+        "numba": "0.68.1"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "imagej-LAB",
+      "engine": "imagej",
+      "profile": "LAB",
+      "reference": "references/imagej/LAB.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-RGB",
+      "engine": "imagej",
+      "profile": "RGB",
+      "reference": "references/imagej/RGB.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-YDS",
+      "engine": "imagej",
+      "profile": "YDS",
+      "reference": "references/imagej/YDS.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-YBR",
+      "engine": "imagej",
+      "profile": "YBR",
+      "reference": "references/imagej/YBR.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-YBK",
+      "engine": "imagej",
+      "profile": "YBK",
+      "reference": "references/imagej/YBK.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-YRE",
+      "engine": "imagej",
+      "profile": "YRE",
+      "reference": "references/imagej/YRE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-YRD",
+      "engine": "imagej",
+      "profile": "YRD",
+      "reference": "references/imagej/YRD.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-YWE",
+      "engine": "imagej",
+      "profile": "YWE",
+      "reference": "references/imagej/YWE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-YBL",
+      "engine": "imagej",
+      "profile": "YBL",
+      "reference": "references/imagej/YBL.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-YBG",
+      "engine": "imagej",
+      "profile": "YBG",
+      "reference": "references/imagej/YBG.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-YUV",
+      "engine": "imagej",
+      "profile": "YUV",
+      "reference": "references/imagej/YUV.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-YYE",
+      "engine": "imagej",
+      "profile": "YYE",
+      "reference": "references/imagej/YYE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-LAX",
+      "engine": "imagej",
+      "profile": "LAX",
+      "reference": "references/imagej/LAX.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-LDS",
+      "engine": "imagej",
+      "profile": "LDS",
+      "reference": "references/imagej/LDS.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-LRE",
+      "engine": "imagej",
+      "profile": "LRE",
+      "reference": "references/imagej/LRE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-LRD",
+      "engine": "imagej",
+      "profile": "LRD",
+      "reference": "references/imagej/LRD.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-LBK",
+      "engine": "imagej",
+      "profile": "LBK",
+      "reference": "references/imagej/LBK.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-LBL",
+      "engine": "imagej",
+      "profile": "LBL",
+      "reference": "references/imagej/LBL.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-LWE",
+      "engine": "imagej",
+      "profile": "LWE",
+      "reference": "references/imagej/LWE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-LYE",
+      "engine": "imagej",
+      "profile": "LYE",
+      "reference": "references/imagej/LYE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-CRGB",
+      "engine": "imagej",
+      "profile": "CRGB",
+      "reference": "references/imagej/CRGB.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-RGB0",
+      "engine": "imagej",
+      "profile": "RGB0",
+      "reference": "references/imagej/RGB0.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "imagej-LABI",
+      "engine": "imagej",
+      "profile": "LABI",
+      "reference": "references/imagej/LABI.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off"
+      },
+      "status": "skipped",
+      "reason": "reference_missing"
+    },
+    {
+      "id": "pydecorrelation-LAB",
+      "engine": "pydecorrelation",
+      "profile": "LAB",
+      "reference": "references/pydecorrelation/LAB.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.5
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.5, DecoStretch expected std/scale=22.5; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "lab",
+        "strength": 1.0,
+        "std": 22.5,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.011432749999983116,
+        "megapixels_per_second": 1.0748070236835536,
+        "resident_before_bytes": 43626496,
+        "resident_peak_sampled_bytes": 45166592,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "ed0598551e123cf073037227b540db8db01cf287d57a038eb0823d8da942a70a",
+      "result_pixel_sha256": "92c3962d2b55187948a3c80eeab48fb271fcf57edd3c3bb2693a6c5ebe1224a8",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 11.607964409722221,
+        "mae_rgb": 2.293240017361111,
+        "max_abs_rgb": 48,
+        "exact_pixel_fraction": 0.020751953125,
+        "psnr_db": 37.48324292992757,
+        "ssim_rgb": 0.9971084499602654,
+        "delta_e00_mean": 1.7987604444378746,
+        "delta_e00_max": 9.276148867542998
+      }
+    },
+    {
+      "id": "pydecorrelation-RGB",
+      "engine": "pydecorrelation",
+      "profile": "RGB",
+      "reference": "references/pydecorrelation/RGB.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "rgb",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0027680520000217257,
+        "megapixels_per_second": 4.43922296253956,
+        "resident_before_bytes": 59772928,
+        "resident_peak_sampled_bytes": 59777024,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "1e1891231bc51c1e9b31c087590e66257ae01fd5b9fbb11dc8d4537fc2d83f4c",
+      "result_pixel_sha256": "c1ab700ff1b6ded8f35eb5049ca51b96c5ece52a6bb477d21b09b06888ffa2c5",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4962836371527778,
+        "mae_rgb": 0.4962836371527778,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.128173828125,
+        "psnr_db": 51.17350404452384,
+        "ssim_rgb": 0.9998660478565928,
+        "delta_e00_mean": 0.31216905675318946,
+        "delta_e00_max": 0.9856926004304775
+      }
+    },
+    {
+      "id": "pydecorrelation-YDS",
+      "engine": "pydecorrelation",
+      "profile": "YDS",
+      "reference": "references/pydecorrelation/YDS.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "yds",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0020119229999977506,
+        "megapixels_per_second": 6.107589604579171,
+        "resident_before_bytes": 59777024,
+        "resident_peak_sampled_bytes": 59777024,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "0aae4cce0a87476ac211aabc88e42e35f54b54d30d3f8bc4e2b2b6651de3513f",
+      "result_pixel_sha256": "51ac1a2e1e727d5f9b58002f52aeff91a899f149f34fcd4fb7101bbbee2a4e8e",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4828287760416667,
+        "mae_rgb": 0.4828287760416667,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.13419596354166666,
+        "psnr_db": 51.29287215217893,
+        "ssim_rgb": 0.9999051838434305,
+        "delta_e00_mean": 0.3031606213947961,
+        "delta_e00_max": 1.0801399498720892
+      }
+    },
+    {
+      "id": "pydecorrelation-YBR",
+      "engine": "pydecorrelation",
+      "profile": "YBR",
+      "reference": "references/pydecorrelation/YBR.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "ybr",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0017329319999817017,
+        "megapixels_per_second": 7.09087257903354,
+        "resident_before_bytes": 59777024,
+        "resident_peak_sampled_bytes": 59781120,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "e09eae2b4189281d5af30bc52a6aaad96565c8be3252a1fe513bdd0329b71a72",
+      "result_pixel_sha256": "c304c22b625ba69c5d99d5dfcff414af1f18de5e8a0c5ba702321cf29506fde3",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4851888020833333,
+        "mae_rgb": 0.4851888020833333,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.13623046875,
+        "psnr_db": 51.27169591858735,
+        "ssim_rgb": 0.9998963555038398,
+        "delta_e00_mean": 0.2921159302159873,
+        "delta_e00_max": 0.959635822279312
+      }
+    },
+    {
+      "id": "pydecorrelation-YBK",
+      "engine": "pydecorrelation",
+      "profile": "YBK",
+      "reference": "references/pydecorrelation/YBK.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "ybk",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0014883430000054432,
+        "megapixels_per_second": 8.256161382124322,
+        "resident_before_bytes": 59781120,
+        "resident_peak_sampled_bytes": 59781120,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "2502c1c475e181a818d893d759c7bbd5525020be426bb0bd28ec0bf839f690ee",
+      "result_pixel_sha256": "cc123001a8b98186043d58d63a28b893d365f9328be892e4441302d7c15008fc",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4685329861111111,
+        "mae_rgb": 0.4685329861111111,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.147705078125,
+        "psnr_db": 51.42340188948835,
+        "ssim_rgb": 0.9998569444662764,
+        "delta_e00_mean": 0.33450305073027486,
+        "delta_e00_max": 1.0707649691329568
+      }
+    },
+    {
+      "id": "pydecorrelation-YRE",
+      "engine": "pydecorrelation",
+      "profile": "YRE",
+      "reference": "references/pydecorrelation/YRE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "yre",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.001538009000000784,
+        "megapixels_per_second": 7.989550126165541,
+        "resident_before_bytes": 59781120,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "d9753cefd468c02774db181b70ec1be23582b4b461e78f1d2eafc133a9341297",
+      "result_pixel_sha256": "9b75e32279c10385498d7ca7427694277954f7aff277146364c1bbef3f7ea397",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4864095052083333,
+        "mae_rgb": 0.4864095052083333,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.135986328125,
+        "psnr_db": 51.26078307721666,
+        "ssim_rgb": 0.9997215652840813,
+        "delta_e00_mean": 0.3916619777696408,
+        "delta_e00_max": 0.9780723765753657
+      }
+    },
+    {
+      "id": "pydecorrelation-YRD",
+      "engine": "pydecorrelation",
+      "profile": "YRD",
+      "reference": "references/pydecorrelation/YRD.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "yrd",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0015582179999569234,
+        "megapixels_per_second": 7.885931237053929,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "21a9f66cf0fc536707ef6ba16276d0ba8491f4e713948e2f5f44fef15aa67734",
+      "result_pixel_sha256": "63e12e444a11fa8d4cea07c7b8005ea2ab156f34b9a7c5f8a84668aa9629853a",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4924858940972222,
+        "mae_rgb": 0.4924858940972222,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.13248697916666666,
+        "psnr_db": 51.20686565026099,
+        "ssim_rgb": 0.9998011846215824,
+        "delta_e00_mean": 0.35429529439561264,
+        "delta_e00_max": 0.98436347905279
+      }
+    },
+    {
+      "id": "pydecorrelation-YWE",
+      "engine": "pydecorrelation",
+      "profile": "YWE",
+      "reference": "references/pydecorrelation/YWE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "ywe",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.001484457999993083,
+        "megapixels_per_second": 8.277768721012826,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "a5738d90c8a6c09a6cba22f192506b0268ec8b6b336b05f7c8b34aa5c9f7c4c5",
+      "result_pixel_sha256": "8f35030904446116af24bfeb1a7ce0ce2cba6f4fb6abb56415b48e80c08ecf92",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4610460069444444,
+        "mae_rgb": 0.4610460069444444,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.15641276041666666,
+        "psnr_db": 51.49336095857532,
+        "ssim_rgb": 0.9998514285432679,
+        "delta_e00_mean": 0.3215953271951424,
+        "delta_e00_max": 0.9557381746458083
+      }
+    },
+    {
+      "id": "pydecorrelation-YBL",
+      "engine": "pydecorrelation",
+      "profile": "YBL",
+      "reference": "references/pydecorrelation/YBL.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "ybl",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0014536510000198177,
+        "megapixels_per_second": 8.453198188445835,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "67ef35cd147d1884453f9042c2378d52b2470ec059c506778a272abb87c477a9",
+      "result_pixel_sha256": "1cefb09dd13c0b2a057c29b63dae955f845da99dd11add4e200bf16dae19e011",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4684244791666667,
+        "mae_rgb": 0.4684244791666667,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.14990234375,
+        "psnr_db": 51.42440778290779,
+        "ssim_rgb": 0.9998355753095818,
+        "delta_e00_mean": 0.33581393833892886,
+        "delta_e00_max": 0.9475926125486461
+      }
+    },
+    {
+      "id": "pydecorrelation-YBG",
+      "engine": "pydecorrelation",
+      "profile": "YBG",
+      "reference": "references/pydecorrelation/YBG.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "ybg",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0014228939999725299,
+        "megapixels_per_second": 8.635920876915097,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "62ef249819c8ecfb294cef7a4cb1a552165fc7cb24b4da6441f70e931ea4a42b",
+      "result_pixel_sha256": "ab24f21882a8a2285e039c32061fc54197c7a1698f88c050582011f52b31ff52",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4691569010416667,
+        "mae_rgb": 0.4691569010416667,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.15169270833333334,
+        "psnr_db": 51.417622519246294,
+        "ssim_rgb": 0.9998457804381075,
+        "delta_e00_mean": 0.34977171893426307,
+        "delta_e00_max": 0.9884863058232051
+      }
+    },
+    {
+      "id": "pydecorrelation-YUV",
+      "engine": "pydecorrelation",
+      "profile": "YUV",
+      "reference": "references/pydecorrelation/YUV.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "yuv",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0014608019999968747,
+        "megapixels_per_second": 8.411817618011401,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "bda398c074b6ee4f9d7c301eeef50e57d7817385f637497531e3b65132f73de7",
+      "result_pixel_sha256": "ad0e445e3b09f60817b7840d5bc3f792bd59ad7a1422f89aee1b0923f3a42f3a",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4614800347222222,
+        "mae_rgb": 0.4614800347222222,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.15958658854166666,
+        "psnr_db": 51.48927444233024,
+        "ssim_rgb": 0.9999318327489078,
+        "delta_e00_mean": 0.26879860096796243,
+        "delta_e00_max": 0.9942984907881175
+      }
+    },
+    {
+      "id": "pydecorrelation-YYE",
+      "engine": "pydecorrelation",
+      "profile": "YYE",
+      "reference": "references/pydecorrelation/YYE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 3.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=3.0, DecoStretch expected std/scale=45.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "yye",
+        "strength": 1.0,
+        "std": 45.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.001481562999970265,
+        "megapixels_per_second": 8.293943625918452,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "3d8e5474281a645b37647f50f0f3ea5d287c72a8f7866a362a4d7a2f189d2212",
+      "result_pixel_sha256": "73491c52ced99c40542aa8344518a7f64061deaacf768e13a4420344da01ba3b",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.4080946180555556,
+        "mae_rgb": 0.4080946180555556,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.21476236979166666,
+        "psnr_db": 52.02319493524648,
+        "ssim_rgb": 0.999913385582159,
+        "delta_e00_mean": 0.3169074210328336,
+        "delta_e00_max": 0.9678928920006361
+      }
+    },
+    {
+      "id": "pydecorrelation-LAX",
+      "engine": "pydecorrelation",
+      "profile": "LAX",
+      "reference": "references/pydecorrelation/LAX.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.5
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.5, DecoStretch expected std/scale=22.5; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "lax",
+        "strength": 1.0,
+        "std": 22.5,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.00343085100001872,
+        "megapixels_per_second": 3.5816186712663862,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "f44b352411788731a809f08013d8026c2ac62c225050da88db13efeb095a4a2f",
+      "result_pixel_sha256": "7d9892332a446efd2efb9e0dc6342992240b869efaf5f2856ab2917f925216d9",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 55.20054796006944,
+        "mae_rgb": 4.086669921875,
+        "max_abs_rgb": 90,
+        "exact_pixel_fraction": 0.026692708333333332,
+        "psnr_db": 30.711369720000647,
+        "ssim_rgb": 0.9922786881764526,
+        "delta_e00_mean": 2.318908765815703,
+        "delta_e00_max": 17.075136960003764
+      }
+    },
+    {
+      "id": "pydecorrelation-LDS",
+      "engine": "pydecorrelation",
+      "profile": "LDS",
+      "reference": "references/pydecorrelation/LDS.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.5
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.5, DecoStretch expected std/scale=22.5; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "lds",
+        "strength": 1.0,
+        "std": 22.5,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0036088889999632556,
+        "megapixels_per_second": 3.4049260035775863,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "3a34d2e31051f4bd45d445ecd382b9f8903fc85acc22d5a4f9951d074af1614f",
+      "result_pixel_sha256": "8900a0ed262c139cd182f3295fc9be2f74863baf69d93bbd9f04bd2c9295d943",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 14.644883897569445,
+        "mae_rgb": 2.5907389322916665,
+        "max_abs_rgb": 42,
+        "exact_pixel_fraction": 0.007731119791666667,
+        "psnr_db": 36.473944278577896,
+        "ssim_rgb": 0.9969459154482934,
+        "delta_e00_mean": 2.115025395052953,
+        "delta_e00_max": 11.372935136868694
+      }
+    },
+    {
+      "id": "pydecorrelation-LRE",
+      "engine": "pydecorrelation",
+      "profile": "LRE",
+      "reference": "references/pydecorrelation/LRE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 0.75
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=0.75, DecoStretch expected std/scale=11.25; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "lre",
+        "strength": 1.0,
+        "std": 11.25,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0033938049999733266,
+        "megapixels_per_second": 3.620714802440499,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "ec71a874aff7e9a244917eba61c5e1ea3f3114644d38aefa0afe1c9689266572",
+      "result_pixel_sha256": "5a375ff0b7b807c564267d6768856bda60d92f853088b71643ad8f87c19dc908",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 16.20928276909722,
+        "mae_rgb": 2.819580078125,
+        "max_abs_rgb": 52,
+        "exact_pixel_fraction": 0.0033365885416666665,
+        "psnr_db": 36.03316562325049,
+        "ssim_rgb": 0.9883094163793833,
+        "delta_e00_mean": 2.1139463008297312,
+        "delta_e00_max": 11.586692683600173
+      }
+    },
+    {
+      "id": "pydecorrelation-LRD",
+      "engine": "pydecorrelation",
+      "profile": "LRD",
+      "reference": "references/pydecorrelation/LRD.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.5
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.5, DecoStretch expected std/scale=22.5; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "lrd",
+        "strength": 1.0,
+        "std": 22.5,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.003451121000011881,
+        "megapixels_per_second": 3.560582199220977,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "7d80b0bb734ae7116631352889414a9d316ed7244d85d63f6bc0633034ceabdf",
+      "result_pixel_sha256": "fe07d1f560eb4065c333acac7c7d355654831bfc3880c009fa5939afa9aa9827",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 22.83002387152778,
+        "mae_rgb": 3.241482204861111,
+        "max_abs_rgb": 61,
+        "exact_pixel_fraction": 0.021565755208333332,
+        "psnr_db": 34.54573995270475,
+        "ssim_rgb": 0.9929856444587813,
+        "delta_e00_mean": 2.1750084305629978,
+        "delta_e00_max": 12.292220048736322
+      }
+    },
+    {
+      "id": "pydecorrelation-LBK",
+      "engine": "pydecorrelation",
+      "profile": "LBK",
+      "reference": "references/pydecorrelation/LBK.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.5
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.5, DecoStretch expected std/scale=22.5; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "lbk",
+        "strength": 1.0,
+        "std": 22.5,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.003328807000002598,
+        "megapixels_per_second": 3.6914125691247373,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "f2d103baabd32ff3df7e49865b65686205346067d4a4b2e9c0db4b67d8851eef",
+      "result_pixel_sha256": "97b697a851a1c1ef536b80bc7c1069466195f02680c69fd777a75528e1049621",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 19.52370876736111,
+        "mae_rgb": 2.6207682291666665,
+        "max_abs_rgb": 56,
+        "exact_pixel_fraction": 0.010498046875,
+        "psnr_db": 35.22518040149733,
+        "ssim_rgb": 0.9959754642291544,
+        "delta_e00_mean": 1.8534087670746981,
+        "delta_e00_max": 9.842770200619483
+      }
+    },
+    {
+      "id": "pydecorrelation-LBL",
+      "engine": "pydecorrelation",
+      "profile": "LBL",
+      "reference": "references/pydecorrelation/LBL.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.5
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.5, DecoStretch expected std/scale=22.5; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "lbl",
+        "strength": 1.0,
+        "std": 22.5,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0033501400000091053,
+        "megapixels_per_second": 3.667906415841309,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "534ed0ae33050564f3ab6b956e3d2e1e60e8ddabe50ed806153761bd7a300734",
+      "result_pixel_sha256": "7d492607cd1c2df42c0d8e76c1db16887ee0cc0fc8f77c95a17a393611a39cec",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 39.090657552083336,
+        "mae_rgb": 3.8462456597222223,
+        "max_abs_rgb": 50,
+        "exact_pixel_fraction": 0.023193359375,
+        "psnr_db": 32.210073850163866,
+        "ssim_rgb": 0.9934041877117836,
+        "delta_e00_mean": 2.1269574881220734,
+        "delta_e00_max": 12.30279594778558
+      }
+    },
+    {
+      "id": "pydecorrelation-LWE",
+      "engine": "pydecorrelation",
+      "profile": "LWE",
+      "reference": "references/pydecorrelation/LWE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.5
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.5, DecoStretch expected std/scale=22.5; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "lwe",
+        "strength": 1.0,
+        "std": 22.5,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.003436179000004813,
+        "megapixels_per_second": 3.5760651584165983,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "14930c1df6954ed40794ad9ea5dbed4f5418ddd0b3b7df7b153a92d4177bb718",
+      "result_pixel_sha256": "991d43f34d3bc510289876a7048fcec45276543b28dd6d9feb97ea7be15cbdad",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 17.379638671875,
+        "mae_rgb": 2.8666178385416665,
+        "max_abs_rgb": 48,
+        "exact_pixel_fraction": 0.019938151041666668,
+        "psnr_db": 35.73039617779548,
+        "ssim_rgb": 0.9962695225476854,
+        "delta_e00_mean": 1.8708016813748571,
+        "delta_e00_max": 11.24711001530858
+      }
+    },
+    {
+      "id": "pydecorrelation-LYE",
+      "engine": "pydecorrelation",
+      "profile": "LYE",
+      "reference": "references/pydecorrelation/LYE.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.5
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.5, DecoStretch expected std/scale=22.5; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "lye",
+        "strength": 1.0,
+        "std": 22.5,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0034563390000244,
+        "megapixels_per_second": 3.5552068243055017,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "1c845969043bc9c46f8c185aee565a9aa8e5e990e5f90f190f2c4d5a123bc76b",
+      "result_pixel_sha256": "b346bb636dec0afa4e6bc413260e97e3660bb1aa9973dabca16d7cf4291f0949",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 20.096354166666668,
+        "mae_rgb": 3.0496961805555554,
+        "max_abs_rgb": 59,
+        "exact_pixel_fraction": 0.017578125,
+        "psnr_db": 35.099630849854876,
+        "ssim_rgb": 0.9960830924897159,
+        "delta_e00_mean": 1.6019171153994094,
+        "delta_e00_max": 7.125232101818798
+      }
+    },
+    {
+      "id": "pydecorrelation-CRGB",
+      "engine": "pydecorrelation",
+      "profile": "CRGB",
+      "reference": "references/pydecorrelation/CRGB.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.0, DecoStretch expected std/scale=15.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "crgb",
+        "strength": 1.0,
+        "std": 15.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0011013899999738896,
+        "megapixels_per_second": 11.156810939168967,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "09cc6644e300e2c87f559036ea9e6f2a79f13ccf21f7a9ffe9df3f2192469b58",
+      "result_pixel_sha256": "c5ddeeff8f12da2fb52feeac0a39006cf886b25e20fe466e4dc7a27038099e43",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.5024142795138888,
+        "mae_rgb": 0.5024142795138888,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.1201171875,
+        "psnr_db": 51.120183865361504,
+        "ssim_rgb": 0.9991463597848059,
+        "delta_e00_mean": 0.40717836160006216,
+        "delta_e00_max": 0.9681726510534421
+      }
+    },
+    {
+      "id": "pydecorrelation-RGB0",
+      "engine": "pydecorrelation",
+      "profile": "RGB0",
+      "reference": "references/pydecorrelation/RGB0.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.0, DecoStretch expected std/scale=15.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "rgb0",
+        "strength": 1.0,
+        "std": 15.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.0011337689999777467,
+        "megapixels_per_second": 10.838186614946418,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "a1326107e44531438f83427e83bbc1de9be19ce56b7934b3674f151ead88bd96",
+      "result_pixel_sha256": "adc8c4ee12bf7cbeec9d1a64869de002440d2c1752bafe54de2c56564fe65e3e",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 0.5012478298611112,
+        "mae_rgb": 0.5012478298611112,
+        "max_abs_rgb": 1,
+        "exact_pixel_fraction": 0.12516276041666666,
+        "psnr_db": 51.13027855501785,
+        "ssim_rgb": 0.9992118332233398,
+        "delta_e00_mean": 0.4461910071588024,
+        "delta_e00_max": 0.9781042703962082
+      }
+    },
+    {
+      "id": "pydecorrelation-LABI",
+      "engine": "pydecorrelation",
+      "profile": "LABI",
+      "reference": "references/pydecorrelation/LABI.png",
+      "reference_parameters": {
+        "scale": 15.0,
+        "preprocessing": "off",
+        "scale_adjust_factor": 1.0
+      },
+      "status": "measured",
+      "reference_version": "8d30b47330b2205076ce25e99b84191a85eb943b",
+      "reference_provenance": "External PyDecorrelation Stretch DecorrelationStretch.process API; https://github.com/arqueomendez/pydecorrelation-stretch",
+      "mapping_note": "Nominal scale mapping: scale=15.0, upstream factor=1.0, DecoStretch expected std/scale=15.0; full strength, no correction, covariance, minimum configurable regularization. Implementations may differ in regularization, color conversion, precision and rounding.",
+      "settings": {
+        "space": "labi",
+        "strength": 1.0,
+        "std": 15.0,
+        "noise": -8.0,
+        "correlation": false,
+        "use_cuda": false,
+        "preprocessing": {
+          "flatten": "off",
+          "radius": 8.0,
+          "contrast": false,
+          "clip": 0.5,
+          "balance": "off",
+          "amount": 100.0,
+          "temperature": 0.0,
+          "tint": 0.0,
+          "invert": "off",
+          "hue": 0.0,
+          "quick_fix": false
+        },
+        "roi": null
+      },
+      "execution": {
+        "backend": "CPU",
+        "backend_kind": "CPU",
+        "seconds": 0.002459686999998212,
+        "megapixels_per_second": 4.995757590298657,
+        "resident_before_bytes": 59785216,
+        "resident_peak_sampled_bytes": 59785216,
+        "cuda_pool_reserved_peak_sampled_bytes": null
+      },
+      "reference_pixel_sha256": "628488b5ae9ea415ffac4780cca75939f3aaf8f3a1624782c3f2a232d77165fa",
+      "result_pixel_sha256": "54cb17c568aa1346b64337742ee104a67c5ae7cc34f33a177e597295adefa58a",
+      "metrics": {
+        "pixels": 12288,
+        "mse_rgb": 11.588053385416666,
+        "mae_rgb": 2.736328125,
+        "max_abs_rgb": 12,
+        "exact_pixel_fraction": 0.036295572916666664,
+        "psnr_db": 37.49069873564831,
+        "ssim_rgb": 0.9892842441923728,
+        "delta_e00_mean": 1.0964131690952217,
+        "delta_e00_max": 3.796762247802169
+      }
+    }
+  ],
+  "summary": {
+    "total": 46,
+    "measured": 23,
+    "skipped": 23,
+    "failed": 0
+  },
+  "by_engine": {
+    "imagej": {
+      "total": 23,
+      "measured": 0,
+      "skipped": 23,
+      "failed": 0,
+      "profiles_measured": 0,
+      "profiles_expected": 23,
+      "missing_profiles": [
+        "LAB",
+        "RGB",
+        "YDS",
+        "YBR",
+        "YBK",
+        "YRE",
+        "YRD",
+        "YWE",
+        "YBL",
+        "YBG",
+        "YUV",
+        "YYE",
+        "LAX",
+        "LDS",
+        "LRE",
+        "LRD",
+        "LBK",
+        "LBL",
+        "LWE",
+        "LYE",
+        "CRGB",
+        "RGB0",
+        "LABI"
+      ],
+      "median_ssim": null,
+      "median_delta_e00": null
+    },
+    "pydecorrelation": {
+      "total": 23,
+      "measured": 23,
+      "skipped": 0,
+      "failed": 0,
+      "profiles_measured": 23,
+      "profiles_expected": 23,
+      "missing_profiles": [],
+      "median_ssim": 0.9992118332233398,
+      "median_delta_e00": 0.40717836160006216
+    }
+  },
+  "interpretation": "Measured means compared, not passed or equivalent. External image alignment, provenance and parameter mapping require researcher confirmation."
+}

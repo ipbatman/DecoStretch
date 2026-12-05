@@ -1,0 +1,3975 @@
+{
+  "schema": "decostretch.validation.v1",
+  "application_version": "2.1.2",
+  "kind": "suite",
+  "created_utc": "2026-12-05T07:28:58.366181+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "Pillow": "13.0.0",
+    "tifffile": "2025.5.10",
+    "threadpoolctl": "3.6.0",
+    "cupy-cuda12x": null
+  },
+  "methods": {
+    "ssim": "Mean RGB local SSIM, Gaussian 11x11 sigma 1.5, valid interior, L=255, K1=.01 K2=.03",
+    "delta_e": "CIEDE2000 (D65 CIELAB, kL=kC=kH=1); mean and maximum",
+    "cnr": "Absolute difference of foreground and background luminance means / sqrt(sum of sample variances)",
+    "cnr_lab": "Same contrast-to-noise formula individually in L*, a*, b*; combined a*b* uses the Euclidean mean difference / sqrt(sum of variances in a*, b*)",
+    "snr": "Foreground luminance mean / background sample standard deviation",
+    "mask": "Luminance > 127; masks must have matching dimensions and independent annotation",
+    "entropy": "Shannon entropy of 256-bin grayscale luminance distribution, bits",
+    "colorfulness": "sqrt(var(R-G)+var((R+G)/2-B))+0.3*sqrt(mean(R-G)^2+mean((R+G)/2-B)^2)",
+    "clipping": "Fraction of channel values equal to 0 or 255",
+    "memory": "Sampled process resident memory; CUDA memory-pool reservation is not total device use"
+  },
+  "limitation": "Technical validation is not independent archaeological validation.",
+  "synthetic": {
+    "requested": 200,
+    "measured": 200,
+    "cases": [
+      {
+        "id": 0,
+        "space": "lab",
+        "size": [
+          64,
+          48
+        ],
+        "seconds": 0.0019887809999090678,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 1,
+        "space": "rgb",
+        "size": [
+          65,
+          49
+        ],
+        "seconds": 0.0008874089999153512,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 2,
+        "space": "aster",
+        "size": [
+          66,
+          50
+        ],
+        "seconds": 0.0011715550003827957,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 3,
+        "space": "yds",
+        "size": [
+          67,
+          51
+        ],
+        "seconds": 0.0011531579998518282,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 4,
+        "space": "ybr",
+        "size": [
+          68,
+          52
+        ],
+        "seconds": 0.0011953399998674286,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 5,
+        "space": "ybk",
+        "size": [
+          69,
+          53
+        ],
+        "seconds": 0.0013956830002825882,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 6,
+        "space": "yre",
+        "size": [
+          70,
+          54
+        ],
+        "seconds": 0.001154680000126973,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 7,
+        "space": "yrd",
+        "size": [
+          71,
+          55
+        ],
+        "seconds": 0.001063796999915212,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 8,
+        "space": "ywe",
+        "size": [
+          72,
+          56
+        ],
+        "seconds": 0.0010824249998222513,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 9,
+        "space": "ybl",
+        "size": [
+          73,
+          57
+        ],
+        "seconds": 0.0011218620002182433,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 10,
+        "space": "ybg",
+        "size": [
+          74,
+          58
+        ],
+        "seconds": 0.0011349209999025334,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 11,
+        "space": "yuv",
+        "size": [
+          75,
+          59
+        ],
+        "seconds": 0.0011482509999041213,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 12,
+        "space": "yye",
+        "size": [
+          76,
+          60
+        ],
+        "seconds": 0.0011831619999611576,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 13,
+        "space": "lax",
+        "size": [
+          77,
+          61
+        ],
+        "seconds": 0.003098827000030724,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 14,
+        "space": "lds",
+        "size": [
+          78,
+          62
+        ],
+        "seconds": 0.0031969000001481618,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 15,
+        "space": "lre",
+        "size": [
+          79,
+          63
+        ],
+        "seconds": 0.003225991999897815,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 16,
+        "space": "lrd",
+        "size": [
+          80,
+          64
+        ],
+        "seconds": 0.0034077179998348583,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 17,
+        "space": "lbk",
+        "size": [
+          81,
+          48
+        ],
+        "seconds": 0.002856983000128821,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 18,
+        "space": "lbl",
+        "size": [
+          82,
+          49
+        ],
+        "seconds": 0.002769813999748294,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 19,
+        "space": "lwe",
+        "size": [
+          83,
+          50
+        ],
+        "seconds": 0.002962156000194227,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 20,
+        "space": "lye",
+        "size": [
+          84,
+          51
+        ],
+        "seconds": 0.002815993000240269,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 21,
+        "space": "crgb",
+        "size": [
+          85,
+          52
+        ],
+        "seconds": 0.0009874550000859017,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 22,
+        "space": "rgb0",
+        "size": [
+          86,
+          53
+        ],
+        "seconds": 0.0009014100000968028,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 23,
+        "space": "labi",
+        "size": [
+          64,
+          54
+        ],
+        "seconds": 0.0019077829997513618,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 24,
+        "space": "lab",
+        "size": [
+          65,
+          55
+        ],
+        "seconds": 0.002069208999728289,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 25,
+        "space": "rgb",
+        "size": [
+          66,
+          56
+        ],
+        "seconds": 0.0013283749999573047,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 26,
+        "space": "aster",
+        "size": [
+          67,
+          57
+        ],
+        "seconds": 0.0013980470002934453,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 27,
+        "space": "yds",
+        "size": [
+          68,
+          58
+        ],
+        "seconds": 0.0011229339997953502,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 28,
+        "space": "ybr",
+        "size": [
+          69,
+          59
+        ],
+        "seconds": 0.001101142000152322,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 29,
+        "space": "ybk",
+        "size": [
+          70,
+          60
+        ],
+        "seconds": 0.0011049969998566667,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 30,
+        "space": "yre",
+        "size": [
+          71,
+          61
+        ],
+        "seconds": 0.0011268099997323588,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 31,
+        "space": "yrd",
+        "size": [
+          72,
+          62
+        ],
+        "seconds": 0.0011693209999066312,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 32,
+        "space": "ywe",
+        "size": [
+          73,
+          63
+        ],
+        "seconds": 0.0012030610000692832,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 33,
+        "space": "ybl",
+        "size": [
+          74,
+          64
+        ],
+        "seconds": 0.0011965220001002308,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 34,
+        "space": "ybg",
+        "size": [
+          75,
+          48
+        ],
+        "seconds": 0.0011965720000262081,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 35,
+        "space": "yuv",
+        "size": [
+          76,
+          49
+        ],
+        "seconds": 0.0010456410000188043,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 36,
+        "space": "yye",
+        "size": [
+          77,
+          50
+        ],
+        "seconds": 0.0010986080001202936,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 37,
+        "space": "lax",
+        "size": [
+          78,
+          51
+        ],
+        "seconds": 0.002851873999588861,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 38,
+        "space": "lds",
+        "size": [
+          79,
+          52
+        ],
+        "seconds": 0.002737107000029937,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 39,
+        "space": "lre",
+        "size": [
+          80,
+          53
+        ],
+        "seconds": 0.002827389000231051,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 40,
+        "space": "lrd",
+        "size": [
+          81,
+          54
+        ],
+        "seconds": 0.0028348689997983456,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 41,
+        "space": "lbk",
+        "size": [
+          82,
+          55
+        ],
+        "seconds": 0.0032558170000811515,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 42,
+        "space": "lbl",
+        "size": [
+          83,
+          56
+        ],
+        "seconds": 0.003017306999936409,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 43,
+        "space": "lwe",
+        "size": [
+          84,
+          57
+        ],
+        "seconds": 0.0032099089999064745,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 44,
+        "space": "lye",
+        "size": [
+          85,
+          58
+        ],
+        "seconds": 0.0032524709999961487,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 45,
+        "space": "crgb",
+        "size": [
+          86,
+          59
+        ],
+        "seconds": 0.0010009150000769296,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 46,
+        "space": "rgb0",
+        "size": [
+          64,
+          60
+        ],
+        "seconds": 0.0009444629999961762,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 47,
+        "space": "labi",
+        "size": [
+          65,
+          61
+        ],
+        "seconds": 0.0020310330000938848,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 48,
+        "space": "lab",
+        "size": [
+          66,
+          62
+        ],
+        "seconds": 0.0023843210001359694,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 49,
+        "space": "rgb",
+        "size": [
+          67,
+          63
+        ],
+        "seconds": 0.0012884360003226902,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 50,
+        "space": "aster",
+        "size": [
+          68,
+          64
+        ],
+        "seconds": 0.0014811880000706878,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 51,
+        "space": "yds",
+        "size": [
+          69,
+          48
+        ],
+        "seconds": 0.0010443679998388689,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 52,
+        "space": "ybr",
+        "size": [
+          70,
+          49
+        ],
+        "seconds": 0.0010421560000395402,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 53,
+        "space": "ybk",
+        "size": [
+          71,
+          50
+        ],
+        "seconds": 0.0010383899998487323,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 54,
+        "space": "yre",
+        "size": [
+          72,
+          51
+        ],
+        "seconds": 0.0010762349998003629,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 55,
+        "space": "yrd",
+        "size": [
+          73,
+          52
+        ],
+        "seconds": 0.001092890000109037,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 56,
+        "space": "ywe",
+        "size": [
+          74,
+          53
+        ],
+        "seconds": 0.0011054980000153591,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 57,
+        "space": "ybl",
+        "size": [
+          75,
+          54
+        ],
+        "seconds": 0.0011089739996350545,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 58,
+        "space": "ybg",
+        "size": [
+          76,
+          55
+        ],
+        "seconds": 0.0013326909997886105,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 59,
+        "space": "yuv",
+        "size": [
+          77,
+          56
+        ],
+        "seconds": 0.001146177999999054,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 60,
+        "space": "yye",
+        "size": [
+          78,
+          57
+        ],
+        "seconds": 0.0011559429999579152,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 61,
+        "space": "lax",
+        "size": [
+          79,
+          58
+        ],
+        "seconds": 0.0029928009998911875,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 62,
+        "space": "lds",
+        "size": [
+          80,
+          59
+        ],
+        "seconds": 0.003070825999657245,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 63,
+        "space": "lre",
+        "size": [
+          81,
+          60
+        ],
+        "seconds": 0.0030970140001045365,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 64,
+        "space": "lrd",
+        "size": [
+          82,
+          61
+        ],
+        "seconds": 0.003528684999764664,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 65,
+        "space": "lbk",
+        "size": [
+          83,
+          62
+        ],
+        "seconds": 0.003392396999970515,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 66,
+        "space": "lbl",
+        "size": [
+          84,
+          63
+        ],
+        "seconds": 0.0033710349998727906,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 67,
+        "space": "lwe",
+        "size": [
+          85,
+          64
+        ],
+        "seconds": 0.0035360570000193547,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 68,
+        "space": "lye",
+        "size": [
+          86,
+          48
+        ],
+        "seconds": 0.0027939599999626807,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 69,
+        "space": "crgb",
+        "size": [
+          64,
+          49
+        ],
+        "seconds": 0.0007637980002073164,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 70,
+        "space": "rgb0",
+        "size": [
+          65,
+          50
+        ],
+        "seconds": 0.000782694999998057,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 71,
+        "space": "labi",
+        "size": [
+          66,
+          51
+        ],
+        "seconds": 0.0019317679998493986,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 72,
+        "space": "lab",
+        "size": [
+          67,
+          52
+        ],
+        "seconds": 0.0020385849998092453,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 73,
+        "space": "rgb",
+        "size": [
+          68,
+          53
+        ],
+        "seconds": 0.0009162619999187882,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 74,
+        "space": "aster",
+        "size": [
+          69,
+          54
+        ],
+        "seconds": 0.0012318029998823476,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 75,
+        "space": "yds",
+        "size": [
+          70,
+          55
+        ],
+        "seconds": 0.0011353419999977632,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 76,
+        "space": "ybr",
+        "size": [
+          71,
+          56
+        ],
+        "seconds": 0.0010720889999902283,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 77,
+        "space": "ybk",
+        "size": [
+          72,
+          57
+        ],
+        "seconds": 0.0011132489998999517,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 78,
+        "space": "yre",
+        "size": [
+          73,
+          58
+        ],
+        "seconds": 0.0011295230001451273,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 79,
+        "space": "yrd",
+        "size": [
+          74,
+          59
+        ],
+        "seconds": 0.0015562580001642345,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 80,
+        "space": "ywe",
+        "size": [
+          75,
+          60
+        ],
+        "seconds": 0.0011468290003904258,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 81,
+        "space": "ybl",
+        "size": [
+          76,
+          61
+        ],
+        "seconds": 0.0011476199997559888,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 82,
+        "space": "ybg",
+        "size": [
+          77,
+          62
+        ],
+        "seconds": 0.0011852650000037102,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 83,
+        "space": "yuv",
+        "size": [
+          78,
+          63
+        ],
+        "seconds": 0.0011975930001426605,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 84,
+        "space": "yye",
+        "size": [
+          79,
+          64
+        ],
+        "seconds": 0.0013185610000618908,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 85,
+        "space": "lax",
+        "size": [
+          80,
+          48
+        ],
+        "seconds": 0.00271569599999566,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 86,
+        "space": "lds",
+        "size": [
+          81,
+          49
+        ],
+        "seconds": 0.0026285570002073655,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 87,
+        "space": "lre",
+        "size": [
+          82,
+          50
+        ],
+        "seconds": 0.0030214929997782747,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 88,
+        "space": "lrd",
+        "size": [
+          83,
+          51
+        ],
+        "seconds": 0.002964068999972369,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 89,
+        "space": "lbk",
+        "size": [
+          84,
+          52
+        ],
+        "seconds": 0.0028863559996352706,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 90,
+        "space": "lbl",
+        "size": [
+          85,
+          53
+        ],
+        "seconds": 0.002991108000060194,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 91,
+        "space": "lwe",
+        "size": [
+          86,
+          54
+        ],
+        "seconds": 0.0030514669997501187,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 92,
+        "space": "lye",
+        "size": [
+          64,
+          55
+        ],
+        "seconds": 0.0025406990002920793,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 93,
+        "space": "crgb",
+        "size": [
+          65,
+          56
+        ],
+        "seconds": 0.0008374560002266662,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 94,
+        "space": "rgb0",
+        "size": [
+          66,
+          57
+        ],
+        "seconds": 0.0010122710000359803,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 95,
+        "space": "labi",
+        "size": [
+          67,
+          58
+        ],
+        "seconds": 0.0020238429997334606,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 96,
+        "space": "lab",
+        "size": [
+          68,
+          59
+        ],
+        "seconds": 0.002227982000022166,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 97,
+        "space": "rgb",
+        "size": [
+          69,
+          60
+        ],
+        "seconds": 0.0010279049997734546,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 98,
+        "space": "aster",
+        "size": [
+          70,
+          61
+        ],
+        "seconds": 0.0013723090000894445,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 99,
+        "space": "yds",
+        "size": [
+          71,
+          62
+        ],
+        "seconds": 0.0012275270000827732,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 100,
+        "space": "ybr",
+        "size": [
+          72,
+          63
+        ],
+        "seconds": 0.0011510549998092756,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 101,
+        "space": "ybk",
+        "size": [
+          73,
+          64
+        ],
+        "seconds": 0.0011516060003486928,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 102,
+        "space": "yre",
+        "size": [
+          74,
+          48
+        ],
+        "seconds": 0.0010375179999755346,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 103,
+        "space": "yrd",
+        "size": [
+          75,
+          49
+        ],
+        "seconds": 0.0010204230002273107,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 104,
+        "space": "ywe",
+        "size": [
+          76,
+          50
+        ],
+        "seconds": 0.0010357759997532412,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 105,
+        "space": "ybl",
+        "size": [
+          77,
+          51
+        ],
+        "seconds": 0.0010549239996180404,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 106,
+        "space": "ybg",
+        "size": [
+          78,
+          52
+        ],
+        "seconds": 0.0010811130000547564,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 107,
+        "space": "yuv",
+        "size": [
+          79,
+          53
+        ],
+        "seconds": 0.0011320369999339164,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 108,
+        "space": "yye",
+        "size": [
+          80,
+          54
+        ],
+        "seconds": 0.0011052380000364792,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 109,
+        "space": "lax",
+        "size": [
+          81,
+          55
+        ],
+        "seconds": 0.0031288099999073893,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 110,
+        "space": "lds",
+        "size": [
+          82,
+          56
+        ],
+        "seconds": 0.002957981000236032,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 111,
+        "space": "lre",
+        "size": [
+          83,
+          57
+        ],
+        "seconds": 0.0030539899998984765,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 112,
+        "space": "lrd",
+        "size": [
+          84,
+          58
+        ],
+        "seconds": 0.0034377820002191584,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 113,
+        "space": "lbk",
+        "size": [
+          85,
+          59
+        ],
+        "seconds": 0.0031857339999987744,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 114,
+        "space": "lbl",
+        "size": [
+          86,
+          60
+        ],
+        "seconds": 0.0034291289998691354,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 115,
+        "space": "lwe",
+        "size": [
+          64,
+          61
+        ],
+        "seconds": 0.002743456000189326,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 116,
+        "space": "lye",
+        "size": [
+          65,
+          62
+        ],
+        "seconds": 0.002725890999954572,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 117,
+        "space": "crgb",
+        "size": [
+          66,
+          63
+        ],
+        "seconds": 0.0008809800001472468,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 118,
+        "space": "rgb0",
+        "size": [
+          67,
+          64
+        ],
+        "seconds": 0.0008938979999584262,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 119,
+        "space": "labi",
+        "size": [
+          68,
+          48
+        ],
+        "seconds": 0.0017387150001013651,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 120,
+        "space": "lab",
+        "size": [
+          69,
+          49
+        ],
+        "seconds": 0.002341817999877094,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 121,
+        "space": "rgb",
+        "size": [
+          70,
+          50
+        ],
+        "seconds": 0.0009534959999655257,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 122,
+        "space": "aster",
+        "size": [
+          71,
+          51
+        ],
+        "seconds": 0.0012366709997877479,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 123,
+        "space": "yds",
+        "size": [
+          72,
+          52
+        ],
+        "seconds": 0.0010697259999687958,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 124,
+        "space": "ybr",
+        "size": [
+          73,
+          53
+        ],
+        "seconds": 0.0011786350000875245,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 125,
+        "space": "ybk",
+        "size": [
+          74,
+          54
+        ],
+        "seconds": 0.0010697259999687958,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 126,
+        "space": "yre",
+        "size": [
+          75,
+          55
+        ],
+        "seconds": 0.0010872109996853396,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 127,
+        "space": "yrd",
+        "size": [
+          76,
+          56
+        ],
+        "seconds": 0.0011348309999448247,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 128,
+        "space": "ywe",
+        "size": [
+          77,
+          57
+        ],
+        "seconds": 0.001237511999988783,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 129,
+        "space": "ybl",
+        "size": [
+          78,
+          58
+        ],
+        "seconds": 0.0011804379996647185,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 130,
+        "space": "ybg",
+        "size": [
+          79,
+          59
+        ],
+        "seconds": 0.001163493000149174,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 131,
+        "space": "yuv",
+        "size": [
+          80,
+          60
+        ],
+        "seconds": 0.0012537650000012945,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 132,
+        "space": "yye",
+        "size": [
+          81,
+          61
+        ],
+        "seconds": 0.001387581000017235,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 133,
+        "space": "lax",
+        "size": [
+          82,
+          62
+        ],
+        "seconds": 0.0034487389998503204,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 134,
+        "space": "lds",
+        "size": [
+          83,
+          63
+        ],
+        "seconds": 0.003332689000217215,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 135,
+        "space": "lre",
+        "size": [
+          84,
+          64
+        ],
+        "seconds": 0.003686325999751716,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 136,
+        "space": "lrd",
+        "size": [
+          85,
+          48
+        ],
+        "seconds": 0.0028708230001939228,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 137,
+        "space": "lbk",
+        "size": [
+          86,
+          49
+        ],
+        "seconds": 0.00285110300001179,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 138,
+        "space": "lbl",
+        "size": [
+          64,
+          50
+        ],
+        "seconds": 0.0025145610002255125,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 139,
+        "space": "lwe",
+        "size": [
+          65,
+          51
+        ],
+        "seconds": 0.0023888169998826925,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 140,
+        "space": "lye",
+        "size": [
+          66,
+          52
+        ],
+        "seconds": 0.0024824439997246373,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 141,
+        "space": "crgb",
+        "size": [
+          67,
+          53
+        ],
+        "seconds": 0.0008349019999513985,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 142,
+        "space": "rgb0",
+        "size": [
+          68,
+          54
+        ],
+        "seconds": 0.0007751140001346357,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 143,
+        "space": "labi",
+        "size": [
+          69,
+          55
+        ],
+        "seconds": 0.0022514560000672645,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 144,
+        "space": "lab",
+        "size": [
+          70,
+          56
+        ],
+        "seconds": 0.002203035000093223,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 145,
+        "space": "rgb",
+        "size": [
+          71,
+          57
+        ],
+        "seconds": 0.0010281859999849985,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 146,
+        "space": "aster",
+        "size": [
+          72,
+          58
+        ],
+        "seconds": 0.0013011640003242064,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 147,
+        "space": "yds",
+        "size": [
+          73,
+          59
+        ],
+        "seconds": 0.0011537690002114687,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 148,
+        "space": "ybr",
+        "size": [
+          74,
+          60
+        ],
+        "seconds": 0.0013953030002085143,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 149,
+        "space": "ybk",
+        "size": [
+          75,
+          61
+        ],
+        "seconds": 0.0011886100000992883,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 150,
+        "space": "yre",
+        "size": [
+          76,
+          62
+        ],
+        "seconds": 0.0011820109998552653,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 151,
+        "space": "yrd",
+        "size": [
+          77,
+          63
+        ],
+        "seconds": 0.0012276170000404818,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 152,
+        "space": "ywe",
+        "size": [
+          78,
+          64
+        ],
+        "seconds": 0.0011860859999615059,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 153,
+        "space": "ybl",
+        "size": [
+          79,
+          48
+        ],
+        "seconds": 0.001208119000239094,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 154,
+        "space": "ybg",
+        "size": [
+          80,
+          49
+        ],
+        "seconds": 0.001069215999905282,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 155,
+        "space": "yuv",
+        "size": [
+          81,
+          50
+        ],
+        "seconds": 0.0011141109998789034,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 156,
+        "space": "yye",
+        "size": [
+          82,
+          51
+        ],
+        "seconds": 0.001095614000405476,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 157,
+        "space": "lax",
+        "size": [
+          83,
+          52
+        ],
+        "seconds": 0.0028776629997082637,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 158,
+        "space": "lds",
+        "size": [
+          84,
+          53
+        ],
+        "seconds": 0.002986261999922135,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 159,
+        "space": "lre",
+        "size": [
+          85,
+          54
+        ],
+        "seconds": 0.002956218000235822,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 160,
+        "space": "lrd",
+        "size": [
+          86,
+          55
+        ],
+        "seconds": 0.0031897900003059476,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 161,
+        "space": "lbk",
+        "size": [
+          64,
+          56
+        ],
+        "seconds": 0.002532167000026675,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 162,
+        "space": "lbl",
+        "size": [
+          65,
+          57
+        ],
+        "seconds": 0.0025582749999557564,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 163,
+        "space": "lwe",
+        "size": [
+          66,
+          58
+        ],
+        "seconds": 0.0026658020001377736,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 164,
+        "space": "lye",
+        "size": [
+          67,
+          59
+        ],
+        "seconds": 0.0027436069999566826,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 165,
+        "space": "crgb",
+        "size": [
+          68,
+          60
+        ],
+        "seconds": 0.0008876390002114931,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 166,
+        "space": "rgb0",
+        "size": [
+          69,
+          61
+        ],
+        "seconds": 0.0008784659999037103,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 167,
+        "space": "labi",
+        "size": [
+          70,
+          62
+        ],
+        "seconds": 0.0022059490001993254,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 168,
+        "space": "lab",
+        "size": [
+          71,
+          63
+        ],
+        "seconds": 0.0025908929997058294,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 169,
+        "space": "rgb",
+        "size": [
+          72,
+          64
+        ],
+        "seconds": 0.001082605000192416,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 170,
+        "space": "aster",
+        "size": [
+          73,
+          48
+        ],
+        "seconds": 0.0011977740000475023,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 171,
+        "space": "yds",
+        "size": [
+          74,
+          49
+        ],
+        "seconds": 0.0010322309999537538,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 172,
+        "space": "ybr",
+        "size": [
+          75,
+          50
+        ],
+        "seconds": 0.0013737809999838646,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 173,
+        "space": "ybk",
+        "size": [
+          76,
+          51
+        ],
+        "seconds": 0.0010785789995679806,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 174,
+        "space": "yre",
+        "size": [
+          77,
+          52
+        ],
+        "seconds": 0.0011252570002397988,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 175,
+        "space": "yrd",
+        "size": [
+          78,
+          53
+        ],
+        "seconds": 0.0011075020001953817,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 176,
+        "space": "ywe",
+        "size": [
+          79,
+          54
+        ],
+        "seconds": 0.0011178360000485554,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 177,
+        "space": "ybl",
+        "size": [
+          80,
+          55
+        ],
+        "seconds": 0.0011563229995772417,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 178,
+        "space": "ybg",
+        "size": [
+          81,
+          56
+        ],
+        "seconds": 0.0011709840000548866,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 179,
+        "space": "yuv",
+        "size": [
+          82,
+          57
+        ],
+        "seconds": 0.0011838629998237593,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 180,
+        "space": "yye",
+        "size": [
+          83,
+          58
+        ],
+        "seconds": 0.0012689680002040404,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 181,
+        "space": "lax",
+        "size": [
+          84,
+          59
+        ],
+        "seconds": 0.0032297479997396294,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 182,
+        "space": "lds",
+        "size": [
+          85,
+          60
+        ],
+        "seconds": 0.003498520999983157,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 183,
+        "space": "lre",
+        "size": [
+          86,
+          61
+        ],
+        "seconds": 0.003298129000086192,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 184,
+        "space": "lrd",
+        "size": [
+          64,
+          62
+        ],
+        "seconds": 0.0026845499996852595,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 185,
+        "space": "lbk",
+        "size": [
+          65,
+          63
+        ],
+        "seconds": 0.0028880479999315867,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 186,
+        "space": "lbl",
+        "size": [
+          66,
+          64
+        ],
+        "seconds": 0.002913265000188403,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 187,
+        "space": "lwe",
+        "size": [
+          67,
+          48
+        ],
+        "seconds": 0.002368145999753324,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 188,
+        "space": "lye",
+        "size": [
+          68,
+          49
+        ],
+        "seconds": 0.0023843099997975514,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 189,
+        "space": "crgb",
+        "size": [
+          69,
+          50
+        ],
+        "seconds": 0.0008379470000363654,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 190,
+        "space": "rgb0",
+        "size": [
+          70,
+          51
+        ],
+        "seconds": 0.0008232149998548266,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 191,
+        "space": "labi",
+        "size": [
+          71,
+          52
+        ],
+        "seconds": 0.001967840999895998,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 192,
+        "space": "lab",
+        "size": [
+          72,
+          53
+        ],
+        "seconds": 0.0022562429999197775,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 193,
+        "space": "rgb",
+        "size": [
+          73,
+          54
+        ],
+        "seconds": 0.0010044099999504397,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 194,
+        "space": "aster",
+        "size": [
+          74,
+          55
+        ],
+        "seconds": 0.0013005329997213266,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 195,
+        "space": "yds",
+        "size": [
+          75,
+          56
+        ],
+        "seconds": 0.0011764829996536719,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 196,
+        "space": "ybr",
+        "size": [
+          76,
+          57
+        ],
+        "seconds": 0.0011468490001789178,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 197,
+        "space": "ybk",
+        "size": [
+          77,
+          58
+        ],
+        "seconds": 0.0012721419998342753,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 198,
+        "space": "yre",
+        "size": [
+          78,
+          59
+        ],
+        "seconds": 0.0011634430002231966,
+        "max_abs_rgb": 0
+      },
+      {
+        "id": 199,
+        "space": "yrd",
+        "size": [
+          79,
+          60
+        ],
+        "seconds": 0.0011815299999398121,
+        "max_abs_rgb": 0
+      }
+    ],
+    "dataset": "deterministic synthetic RGB scenes, seed 20261204"
+  },
+  "gpu": {
+    "status": "skipped",
+    "reason": "No module named 'cupy'"
+  },
+  "checks": [
+    {
+      "name": "PCA whitening vs independent SVD",
+      "status": "pass",
+      "seconds": 0.010136489000160509,
+      "evidence": {
+        "svd_max_abs": 2.984279490192421e-13,
+        "covariance_max_abs": 1.2221335055073723e-12
+      }
+    },
+    {
+      "name": "CIEDE2000 published reference pairs",
+      "status": "pass",
+      "seconds": 0.00036961099976906553,
+      "evidence": {
+        "reference_pairs": 34,
+        "max_absolute_error": 4.9498977271467126e-05,
+        "tolerance": 5e-05
+      }
+    },
+    {
+      "name": "sRGB/LAB roundtrip",
+      "status": "pass",
+      "seconds": 0.002483516000211239,
+      "evidence": {
+        "max_abs": 2.2577495428777183e-12
+      }
+    },
+    {
+      "name": "Metric identity and segmentation fixture",
+      "status": "pass",
+      "seconds": 0.17469428200001857,
+      "evidence": {
+        "identical": {
+          "pixels": 14541,
+          "mse_rgb": 0.0,
+          "mae_rgb": 0.0,
+          "max_abs_rgb": 0,
+          "exact_pixel_fraction": 1.0,
+          "psnr_db": null,
+          "ssim_rgb": 1.0,
+          "delta_e00_mean": 0.0,
+          "delta_e00_max": 0.0
+        },
+        "mask": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "tn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "iou": 0.3333333333333333,
+          "f1": 0.5
+        }
+      }
+    },
+    {
+      "name": "SSIM vs independent 2D convolution",
+      "status": "pass",
+      "seconds": 0.487577567000244,
+      "evidence": {
+        "reference": 0.9952730072210371,
+        "actual": 0.9952730072210372,
+        "absolute_error": 1.1102230246251565e-16
+      }
+    },
+    {
+      "name": "Full disk pipeline, export, settings and batch integration",
+      "status": "pass",
+      "seconds": 0.1316665340000327,
+      "evidence": {
+        "mapped_vs_ram_max_abs": 0,
+        "json_csv_html": "written",
+        "settings_roundtrip_and_hash": "pass",
+        "batch_saved": 2,
+        "batch_expected_error": 1
+      }
+    },
+    {
+      "name": "External comparison manifest coverage and error handling",
+      "status": "pass",
+      "seconds": 0.04570967400013615,
+      "evidence": {
+        "measured": 1,
+        "skipped": 43,
+        "expected_errors": 2,
+        "source_hash_guard": "pass",
+        "formats": [
+          "JSON",
+          "CSV",
+          "HTML"
+        ],
+        "fixture": "self-generated, workflow only"
+      }
+    },
+    {
+      "name": "Research batch profiles, masks, reports, errors and cancellation",
+      "status": "pass",
+      "seconds": 0.46919421599977795,
+      "evidence": {
+        "profiles_saved": 24,
+        "expected_missing_source_errors": 24,
+        "cancelled_profiles": 24,
+        "input_and_result_hashes": "verified",
+        "mask_metrics": "measured",
+        "reports": [
+          "JSON",
+          "CSV",
+          "HTML"
+        ]
+      }
+    },
+    {
+      "name": "Profile LAB",
+      "status": "pass",
+      "seconds": 0.03650856400008706,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile RGB",
+      "status": "pass",
+      "seconds": 0.01789960299993254,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile ASTER",
+      "status": "pass",
+      "seconds": 0.019315474999984872,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile YDS",
+      "status": "pass",
+      "seconds": 0.01990908399966429,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile YBR",
+      "status": "pass",
+      "seconds": 0.018709408000177064,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile YBK",
+      "status": "pass",
+      "seconds": 0.017741511999702197,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile YRE",
+      "status": "pass",
+      "seconds": 0.017466498999965552,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile YRD",
+      "status": "pass",
+      "seconds": 0.018396230000234937,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile YWE",
+      "status": "pass",
+      "seconds": 0.017380814000262035,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile YBL",
+      "status": "pass",
+      "seconds": 0.018027239999810263,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile YBG",
+      "status": "pass",
+      "seconds": 0.018613188000017544,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile YUV",
+      "status": "pass",
+      "seconds": 0.01812705600013942,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile YYE",
+      "status": "pass",
+      "seconds": 0.018076851999921928,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile LAX",
+      "status": "pass",
+      "seconds": 0.04754750399979457,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile LDS",
+      "status": "pass",
+      "seconds": 0.0473862779999763,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile LRE",
+      "status": "pass",
+      "seconds": 0.04600298300010763,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile LRD",
+      "status": "pass",
+      "seconds": 0.04502203800029747,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile LBK",
+      "status": "pass",
+      "seconds": 0.04385993599998983,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile LBL",
+      "status": "pass",
+      "seconds": 0.04460323400007837,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile LWE",
+      "status": "pass",
+      "seconds": 0.0447391930001686,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile LYE",
+      "status": "pass",
+      "seconds": 0.04685024299988072,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile CRGB",
+      "status": "pass",
+      "seconds": 0.013466383999912068,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile RGB0",
+      "status": "pass",
+      "seconds": 0.014075614999910613,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Profile LABI",
+      "status": "pass",
+      "seconds": 0.053809000000001106,
+      "evidence": {
+        "max_abs_against_full_matrix": 0,
+        "roi_normalization_repeatability_memmap": "pass"
+      }
+    },
+    {
+      "name": "Synthetic 001 LAB",
+      "status": "pass",
+      "seconds": 0.002619604999836156,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 002 RGB",
+      "status": "pass",
+      "seconds": 0.001162201000170171,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 003 ASTER",
+      "status": "pass",
+      "seconds": 0.0016920769999160257,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 004 YDS",
+      "status": "pass",
+      "seconds": 0.0014709029996993195,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 005 YBR",
+      "status": "pass",
+      "seconds": 0.0015198349997262994,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 006 YBK",
+      "status": "pass",
+      "seconds": 0.0017311840001639212,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 007 YRE",
+      "status": "pass",
+      "seconds": 0.0015379719998236396,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 008 YRD",
+      "status": "pass",
+      "seconds": 0.001442160999886255,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 009 YWE",
+      "status": "pass",
+      "seconds": 0.0014435229995797272,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 010 YBL",
+      "status": "pass",
+      "seconds": 0.001480026000081125,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 011 YBG",
+      "status": "pass",
+      "seconds": 0.0015124540000215347,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 012 YUV",
+      "status": "pass",
+      "seconds": 0.0015168700001595425,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 013 YYE",
+      "status": "pass",
+      "seconds": 0.0015587220000270463,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 014 LAX",
+      "status": "pass",
+      "seconds": 0.004147692000060488,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 015 LDS",
+      "status": "pass",
+      "seconds": 0.004157366000072216,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 016 LRE",
+      "status": "pass",
+      "seconds": 0.004142734999732056,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 017 LRD",
+      "status": "pass",
+      "seconds": 0.004613953999978548,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 018 LBK",
+      "status": "pass",
+      "seconds": 0.003638567000052717,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 019 LBL",
+      "status": "pass",
+      "seconds": 0.0035991089998788084,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 020 LWE",
+      "status": "pass",
+      "seconds": 0.0038221749996409926,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 021 LYE",
+      "status": "pass",
+      "seconds": 0.0037030609996691055,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 022 CRGB",
+      "status": "pass",
+      "seconds": 0.001244832000338647,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 023 RGB0",
+      "status": "pass",
+      "seconds": 0.0011093230000369658,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 024 LABI",
+      "status": "pass",
+      "seconds": 0.0024654989997543453,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 025 LAB",
+      "status": "pass",
+      "seconds": 0.0026892259998021473,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 026 RGB",
+      "status": "pass",
+      "seconds": 0.0016054000002441171,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 027 ASTER",
+      "status": "pass",
+      "seconds": 0.0016556239997953526,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 028 YDS",
+      "status": "pass",
+      "seconds": 0.001472505000037927,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 029 YBR",
+      "status": "pass",
+      "seconds": 0.0014915030001247942,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 030 YBK",
+      "status": "pass",
+      "seconds": 0.0015212960001917963,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 031 YRE",
+      "status": "pass",
+      "seconds": 0.0014895300000716816,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 032 YRD",
+      "status": "pass",
+      "seconds": 0.0015576199998577067,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 033 YWE",
+      "status": "pass",
+      "seconds": 0.0015978800001903437,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 034 YBL",
+      "status": "pass",
+      "seconds": 0.0016210829999181442,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 035 YBG",
+      "status": "pass",
+      "seconds": 0.0015534039998783555,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 036 YUV",
+      "status": "pass",
+      "seconds": 0.001367411000046559,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 037 YYE",
+      "status": "pass",
+      "seconds": 0.0014372939999702794,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 038 LAX",
+      "status": "pass",
+      "seconds": 0.0037225800001579046,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 039 LDS",
+      "status": "pass",
+      "seconds": 0.003603185000429221,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 040 LRE",
+      "status": "pass",
+      "seconds": 0.003680348000216327,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 041 LRD",
+      "status": "pass",
+      "seconds": 0.003738852999958908,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 042 LBK",
+      "status": "pass",
+      "seconds": 0.004300224999951752,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 043 LBL",
+      "status": "pass",
+      "seconds": 0.003948720000153116,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 044 LWE",
+      "status": "pass",
+      "seconds": 0.004162483000072825,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 045 LYE",
+      "status": "pass",
+      "seconds": 0.004245163999712531,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 046 CRGB",
+      "status": "pass",
+      "seconds": 0.001238103000105184,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 047 RGB0",
+      "status": "pass",
+      "seconds": 0.0011262890002399217,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 048 LABI",
+      "status": "pass",
+      "seconds": 0.00257108400001016,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 049 LAB",
+      "status": "pass",
+      "seconds": 0.0030171070002324996,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 050 RGB",
+      "status": "pass",
+      "seconds": 0.0015777300000081595,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 051 ASTER",
+      "status": "pass",
+      "seconds": 0.0017659149998507928,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 052 YDS",
+      "status": "pass",
+      "seconds": 0.001398166999933892,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 053 YBR",
+      "status": "pass",
+      "seconds": 0.0013496060000761645,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 054 YBK",
+      "status": "pass",
+      "seconds": 0.001406269000199245,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 055 YRE",
+      "status": "pass",
+      "seconds": 0.0014670579998892208,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 056 YRD",
+      "status": "pass",
+      "seconds": 0.001437604000329884,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 057 YWE",
+      "status": "pass",
+      "seconds": 0.0014839729997220275,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 058 YBL",
+      "status": "pass",
+      "seconds": 0.001494957999966573,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 059 YBG",
+      "status": "pass",
+      "seconds": 0.001847263999934512,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 060 YUV",
+      "status": "pass",
+      "seconds": 0.0015127050000955933,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 061 YYE",
+      "status": "pass",
+      "seconds": 0.0015366699999503908,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 062 LAX",
+      "status": "pass",
+      "seconds": 0.003928069999801664,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 063 LDS",
+      "status": "pass",
+      "seconds": 0.004008758000054513,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 064 LRE",
+      "status": "pass",
+      "seconds": 0.0041754929998205625,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 065 LRD",
+      "status": "pass",
+      "seconds": 0.004515029999765829,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 066 LBK",
+      "status": "pass",
+      "seconds": 0.004375625999728072,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 067 LBL",
+      "status": "pass",
+      "seconds": 0.0044691220000459,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 068 LWE",
+      "status": "pass",
+      "seconds": 0.004784843999914301,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 069 LYE",
+      "status": "pass",
+      "seconds": 0.0036648459999923944,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 070 CRGB",
+      "status": "pass",
+      "seconds": 0.0009532059998491604,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 071 RGB0",
+      "status": "pass",
+      "seconds": 0.0009548580001137452,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 072 LABI",
+      "status": "pass",
+      "seconds": 0.00249135700005354,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 073 LAB",
+      "status": "pass",
+      "seconds": 0.002639683999859699,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 074 RGB",
+      "status": "pass",
+      "seconds": 0.0012072570002601424,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 075 ASTER",
+      "status": "pass",
+      "seconds": 0.0014848340001663018,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 076 YDS",
+      "status": "pass",
+      "seconds": 0.0014761910001652723,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 077 YBR",
+      "status": "pass",
+      "seconds": 0.0014584239997930126,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 078 YBK",
+      "status": "pass",
+      "seconds": 0.0016370769999412005,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 079 YRE",
+      "status": "pass",
+      "seconds": 0.001495570000315638,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 080 YRD",
+      "status": "pass",
+      "seconds": 0.002033827000104793,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 081 YWE",
+      "status": "pass",
+      "seconds": 0.0015402550002363569,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 082 YBL",
+      "status": "pass",
+      "seconds": 0.0015692470001340553,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 083 YBG",
+      "status": "pass",
+      "seconds": 0.0017048149998117879,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 084 YUV",
+      "status": "pass",
+      "seconds": 0.0016214340002989047,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 085 YYE",
+      "status": "pass",
+      "seconds": 0.001807365999866306,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 086 LAX",
+      "status": "pass",
+      "seconds": 0.0035485440002958057,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 087 LDS",
+      "status": "pass",
+      "seconds": 0.003406787000130862,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 088 LRE",
+      "status": "pass",
+      "seconds": 0.0038568760000998736,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 089 LRD",
+      "status": "pass",
+      "seconds": 0.003820372999598476,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 090 LBK",
+      "status": "pass",
+      "seconds": 0.0037525629995798226,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 091 LBL",
+      "status": "pass",
+      "seconds": 0.0038935689999561873,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 092 LWE",
+      "status": "pass",
+      "seconds": 0.003956602000016574,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 093 LYE",
+      "status": "pass",
+      "seconds": 0.0033055789999707486,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 094 CRGB",
+      "status": "pass",
+      "seconds": 0.0010197920000791783,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 095 RGB0",
+      "status": "pass",
+      "seconds": 0.001199455999994825,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 096 LABI",
+      "status": "pass",
+      "seconds": 0.002566307000051893,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 097 LAB",
+      "status": "pass",
+      "seconds": 0.002850282000053994,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 098 RGB",
+      "status": "pass",
+      "seconds": 0.001323606999903859,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 099 ASTER",
+      "status": "pass",
+      "seconds": 0.0016702160000932054,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 100 YDS",
+      "status": "pass",
+      "seconds": 0.0016134929996951541,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 101 YBR",
+      "status": "pass",
+      "seconds": 0.001571931000398763,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 102 YBK",
+      "status": "pass",
+      "seconds": 0.0015654710000490013,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 103 YRE",
+      "status": "pass",
+      "seconds": 0.0013542330002564995,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 104 YRD",
+      "status": "pass",
+      "seconds": 0.0013797100000374485,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 105 YWE",
+      "status": "pass",
+      "seconds": 0.0013983670000925486,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 106 YBL",
+      "status": "pass",
+      "seconds": 0.001421461000063573,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 107 YBG",
+      "status": "pass",
+      "seconds": 0.0014584660002583405,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 108 YUV",
+      "status": "pass",
+      "seconds": 0.0015099199999895063,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 109 YYE",
+      "status": "pass",
+      "seconds": 0.0014783849997002108,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 110 LAX",
+      "status": "pass",
+      "seconds": 0.004032924000057392,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 111 LDS",
+      "status": "pass",
+      "seconds": 0.003871718000027613,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 112 LRE",
+      "status": "pass",
+      "seconds": 0.003958714999953372,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 113 LRD",
+      "status": "pass",
+      "seconds": 0.004520646999935707,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 114 LBK",
+      "status": "pass",
+      "seconds": 0.004161080999892874,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 115 LBL",
+      "status": "pass",
+      "seconds": 0.00451387800012526,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 116 LWE",
+      "status": "pass",
+      "seconds": 0.0036835820001215325,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 117 LYE",
+      "status": "pass",
+      "seconds": 0.003586280000035913,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 118 CRGB",
+      "status": "pass",
+      "seconds": 0.0010863499996958126,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 119 RGB0",
+      "status": "pass",
+      "seconds": 0.0011349920000611746,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 120 LABI",
+      "status": "pass",
+      "seconds": 0.0022276300001067284,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 121 LAB",
+      "status": "pass",
+      "seconds": 0.0029040720000921283,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 122 RGB",
+      "status": "pass",
+      "seconds": 0.0012047139998685452,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 123 ASTER",
+      "status": "pass",
+      "seconds": 0.0014809780000177852,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 124 YDS",
+      "status": "pass",
+      "seconds": 0.0014400479999494564,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 125 YBR",
+      "status": "pass",
+      "seconds": 0.001577469000039855,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 126 YBK",
+      "status": "pass",
+      "seconds": 0.0014287510002759518,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 127 YRE",
+      "status": "pass",
+      "seconds": 0.0014699220000693458,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 128 YRD",
+      "status": "pass",
+      "seconds": 0.001515438999831531,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 129 YWE",
+      "status": "pass",
+      "seconds": 0.0016017349998946884,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 130 YBL",
+      "status": "pass",
+      "seconds": 0.0015466250001736626,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 131 YBG",
+      "status": "pass",
+      "seconds": 0.0015579400001115573,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 132 YUV",
+      "status": "pass",
+      "seconds": 0.0016418830000475282,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 133 YYE",
+      "status": "pass",
+      "seconds": 0.0017877780001072097,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 134 LAX",
+      "status": "pass",
+      "seconds": 0.004632050000054733,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 135 LDS",
+      "status": "pass",
+      "seconds": 0.004542118999779632,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 136 LRE",
+      "status": "pass",
+      "seconds": 0.0047272110000449175,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 137 LRD",
+      "status": "pass",
+      "seconds": 0.003830066000318766,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 138 LBK",
+      "status": "pass",
+      "seconds": 0.0036935769999217882,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 139 LBL",
+      "status": "pass",
+      "seconds": 0.003169290000187175,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 140 LWE",
+      "status": "pass",
+      "seconds": 0.0031616180003766203,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 141 LYE",
+      "status": "pass",
+      "seconds": 0.003248456000164879,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 142 CRGB",
+      "status": "pass",
+      "seconds": 0.0010118909999619063,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 143 RGB0",
+      "status": "pass",
+      "seconds": 0.0009922229996846,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 144 LABI",
+      "status": "pass",
+      "seconds": 0.002899984999658045,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 145 LAB",
+      "status": "pass",
+      "seconds": 0.0028844920002484287,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 146 RGB",
+      "status": "pass",
+      "seconds": 0.0013132120002410375,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 147 ASTER",
+      "status": "pass",
+      "seconds": 0.0015801429999555694,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 148 YDS",
+      "status": "pass",
+      "seconds": 0.001544662000014796,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 149 YBR",
+      "status": "pass",
+      "seconds": 0.0017715529997985868,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 150 YBK",
+      "status": "pass",
+      "seconds": 0.0015926109999782057,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 151 YRE",
+      "status": "pass",
+      "seconds": 0.001601665000180219,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 152 YRD",
+      "status": "pass",
+      "seconds": 0.001655523999943398,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 153 YWE",
+      "status": "pass",
+      "seconds": 0.0016109480002342025,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 154 YBL",
+      "status": "pass",
+      "seconds": 0.001541876999908709,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 155 YBG",
+      "status": "pass",
+      "seconds": 0.0014252870000746043,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 156 YUV",
+      "status": "pass",
+      "seconds": 0.0014878089996273047,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 157 YYE",
+      "status": "pass",
+      "seconds": 0.0014522360002047208,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 158 LAX",
+      "status": "pass",
+      "seconds": 0.003761685999961628,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 159 LDS",
+      "status": "pass",
+      "seconds": 0.003820583000106126,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 160 LRE",
+      "status": "pass",
+      "seconds": 0.0038483739999719546,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 161 LRD",
+      "status": "pass",
+      "seconds": 0.00412001099994086,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 162 LBK",
+      "status": "pass",
+      "seconds": 0.0032666219999555324,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 163 LBL",
+      "status": "pass",
+      "seconds": 0.00333121600033337,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 164 LWE",
+      "status": "pass",
+      "seconds": 0.0034450229995854897,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 165 LYE",
+      "status": "pass",
+      "seconds": 0.00355736799974693,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 166 CRGB",
+      "status": "pass",
+      "seconds": 0.0010983979996126436,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 167 RGB0",
+      "status": "pass",
+      "seconds": 0.001077708000138955,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 168 LABI",
+      "status": "pass",
+      "seconds": 0.002836091000062879,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 169 LAB",
+      "status": "pass",
+      "seconds": 0.003286040999682882,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 170 RGB",
+      "status": "pass",
+      "seconds": 0.0014426120001189702,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 171 ASTER",
+      "status": "pass",
+      "seconds": 0.001439416999801324,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 172 YDS",
+      "status": "pass",
+      "seconds": 0.001397375000124157,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 173 YBR",
+      "status": "pass",
+      "seconds": 0.0017725550001159718,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 174 YBK",
+      "status": "pass",
+      "seconds": 0.001416092999988905,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 175 YRE",
+      "status": "pass",
+      "seconds": 0.0014857249998385669,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 176 YRD",
+      "status": "pass",
+      "seconds": 0.0014962599998398218,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 177 YWE",
+      "status": "pass",
+      "seconds": 0.001551290999941557,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 178 YBL",
+      "status": "pass",
+      "seconds": 0.0015281569999388012,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 179 YBG",
+      "status": "pass",
+      "seconds": 0.0015976190002220392,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 180 YUV",
+      "status": "pass",
+      "seconds": 0.0015827060001356585,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 181 YYE",
+      "status": "pass",
+      "seconds": 0.0016747919999033911,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 182 LAX",
+      "status": "pass",
+      "seconds": 0.004371470000023692,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 183 LDS",
+      "status": "pass",
+      "seconds": 0.004653632000099606,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 184 LRE",
+      "status": "pass",
+      "seconds": 0.004276369999843155,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 185 LRD",
+      "status": "pass",
+      "seconds": 0.003661799999918003,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 186 LBK",
+      "status": "pass",
+      "seconds": 0.0037380930002655077,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 187 LBL",
+      "status": "pass",
+      "seconds": 0.0037816060003024177,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 188 LWE",
+      "status": "pass",
+      "seconds": 0.003021863999947527,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 189 LYE",
+      "status": "pass",
+      "seconds": 0.0031547779999527847,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 190 CRGB",
+      "status": "pass",
+      "seconds": 0.0010130839996236318,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 191 RGB0",
+      "status": "pass",
+      "seconds": 0.001000084999759565,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 192 LABI",
+      "status": "pass",
+      "seconds": 0.002477967000231729,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 193 LAB",
+      "status": "pass",
+      "seconds": 0.0028907420000905404,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 194 RGB",
+      "status": "pass",
+      "seconds": 0.0013328310001270438,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 195 ASTER",
+      "status": "pass",
+      "seconds": 0.0018995209998138307,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 196 YDS",
+      "status": "pass",
+      "seconds": 0.0016493849998369114,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 197 YBR",
+      "status": "pass",
+      "seconds": 0.0015597540000271692,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 198 YBK",
+      "status": "pass",
+      "seconds": 0.0017346899999211018,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 199 YRE",
+      "status": "pass",
+      "seconds": 0.0015619559999322519,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    },
+    {
+      "name": "Synthetic 200 YRD",
+      "status": "pass",
+      "seconds": 0.0015756759999021597,
+      "evidence": {
+        "max_abs_rgb": 0
+      }
+    }
+  ],
+  "summary": {
+    "passed": 232,
+    "failed": 0,
+    "cuda_status": "skipped",
+    "external_archaeological_validation": "not_performed"
+  }
+}

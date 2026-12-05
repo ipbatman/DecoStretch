@@ -1,0 +1,2224 @@
+﻿field,value
+schema,decostretch.validation.v1
+application_version,2.1.1
+kind,suite
+created_utc,2026-12-05T04:58:45.876435+00:00
+platform,Linux-6.18.64-x86_64-with-glibc2.41
+python,3.12.16
+libraries.numpy,2.3.5
+libraries.scipy,1.17.0
+libraries.Pillow,13.0.0
+libraries.tifffile,2025.5.10
+libraries.threadpoolctl,3.6.0
+libraries.cupy-cuda12x,
+methods.ssim,"Mean RGB local SSIM, Gaussian 11x11 sigma 1.5, valid interior, L=255, K1=.01 K2=.03"
+methods.delta_e,"CIEDE2000 (D65 CIELAB, kL=kC=kH=1); mean and maximum"
+methods.cnr,Absolute difference of foreground and background luminance means / sqrt(sum of sample variances)
+methods.cnr_lab,"Same contrast-to-noise formula individually in L*, a*, b*; combined a*b* uses the Euclidean mean difference / sqrt(sum of variances in a*, b*)"
+methods.snr,Foreground luminance mean / background sample standard deviation
+methods.mask,Luminance > 127; masks must have matching dimensions and independent annotation
+methods.entropy,"Shannon entropy of 256-bin grayscale luminance distribution, bits"
+methods.colorfulness,sqrt(var(R-G)+var((R+G)/2-B))+0.3*sqrt(mean(R-G)^2+mean((R+G)/2-B)^2)
+methods.clipping,Fraction of channel values equal to 0 or 255
+methods.memory,Sampled process resident memory; CUDA memory-pool reservation is not total device use
+limitation,Technical validation is not independent archaeological validation.
+synthetic.requested,200
+synthetic.measured,200
+synthetic.cases[0].id,0
+synthetic.cases[0].space,lab
+synthetic.cases[0].size[0],64
+synthetic.cases[0].size[1],48
+synthetic.cases[0].seconds,0.00202444799992918
+synthetic.cases[0].max_abs_rgb,0
+synthetic.cases[1].id,1
+synthetic.cases[1].space,rgb
+synthetic.cases[1].size[0],65
+synthetic.cases[1].size[1],49
+synthetic.cases[1].seconds,0.0009361400000216236
+synthetic.cases[1].max_abs_rgb,0
+synthetic.cases[2].id,2
+synthetic.cases[2].space,aster
+synthetic.cases[2].size[0],66
+synthetic.cases[2].size[1],50
+synthetic.cases[2].seconds,0.001156741999920996
+synthetic.cases[2].max_abs_rgb,0
+synthetic.cases[3].id,3
+synthetic.cases[3].space,yds
+synthetic.cases[3].size[0],67
+synthetic.cases[3].size[1],51
+synthetic.cases[3].seconds,0.0010536769999589524
+synthetic.cases[3].max_abs_rgb,0
+synthetic.cases[4].id,4
+synthetic.cases[4].space,ybr
+synthetic.cases[4].size[0],68
+synthetic.cases[4].size[1],52
+synthetic.cases[4].seconds,0.001177712999947289
+synthetic.cases[4].max_abs_rgb,0
+synthetic.cases[5].id,5
+synthetic.cases[5].space,ybk
+synthetic.cases[5].size[0],69
+synthetic.cases[5].size[1],53
+synthetic.cases[5].seconds,0.0010676869999315386
+synthetic.cases[5].max_abs_rgb,0
+synthetic.cases[6].id,6
+synthetic.cases[6].space,yre
+synthetic.cases[6].size[0],70
+synthetic.cases[6].size[1],54
+synthetic.cases[6].seconds,0.0010502510000378606
+synthetic.cases[6].max_abs_rgb,0
+synthetic.cases[7].id,7
+synthetic.cases[7].space,yrd
+synthetic.cases[7].size[0],71
+synthetic.cases[7].size[1],55
+synthetic.cases[7].seconds,0.0010907119999501447
+synthetic.cases[7].max_abs_rgb,0
+synthetic.cases[8].id,8
+synthetic.cases[8].space,ywe
+synthetic.cases[8].size[0],72
+synthetic.cases[8].size[1],56
+synthetic.cases[8].seconds,0.0011016390000122556
+synthetic.cases[8].max_abs_rgb,0
+synthetic.cases[9].id,9
+synthetic.cases[9].space,ybl
+synthetic.cases[9].size[0],73
+synthetic.cases[9].size[1],57
+synthetic.cases[9].seconds,0.001100808000046527
+synthetic.cases[9].max_abs_rgb,0
+synthetic.cases[10].id,10
+synthetic.cases[10].space,ybg
+synthetic.cases[10].size[0],74
+synthetic.cases[10].size[1],58
+synthetic.cases[10].seconds,0.0011410289999957968
+synthetic.cases[10].max_abs_rgb,0
+synthetic.cases[11].id,11
+synthetic.cases[11].space,yuv
+synthetic.cases[11].size[0],75
+synthetic.cases[11].size[1],59
+synthetic.cases[11].seconds,0.0011561200000187455
+synthetic.cases[11].max_abs_rgb,0
+synthetic.cases[12].id,12
+synthetic.cases[12].space,yye
+synthetic.cases[12].size[0],76
+synthetic.cases[12].size[1],60
+synthetic.cases[12].seconds,0.0011863059999086545
+synthetic.cases[12].max_abs_rgb,0
+synthetic.cases[13].id,13
+synthetic.cases[13].space,lax
+synthetic.cases[13].size[0],77
+synthetic.cases[13].size[1],61
+synthetic.cases[13].seconds,0.0031905030000416446
+synthetic.cases[13].max_abs_rgb,0
+synthetic.cases[14].id,14
+synthetic.cases[14].space,lds
+synthetic.cases[14].size[0],78
+synthetic.cases[14].size[1],62
+synthetic.cases[14].seconds,0.003155571000093005
+synthetic.cases[14].max_abs_rgb,0
+synthetic.cases[15].id,15
+synthetic.cases[15].space,lre
+synthetic.cases[15].size[0],79
+synthetic.cases[15].size[1],63
+synthetic.cases[15].seconds,0.003158606000056352
+synthetic.cases[15].max_abs_rgb,0
+synthetic.cases[16].id,16
+synthetic.cases[16].space,lrd
+synthetic.cases[16].size[0],80
+synthetic.cases[16].size[1],64
+synthetic.cases[16].seconds,0.0033209700000043085
+synthetic.cases[16].max_abs_rgb,0
+synthetic.cases[17].id,17
+synthetic.cases[17].space,lbk
+synthetic.cases[17].size[0],81
+synthetic.cases[17].size[1],48
+synthetic.cases[17].seconds,0.0027816980000352487
+synthetic.cases[17].max_abs_rgb,0
+synthetic.cases[18].id,18
+synthetic.cases[18].space,lbl
+synthetic.cases[18].size[0],82
+synthetic.cases[18].size[1],49
+synthetic.cases[18].seconds,0.0027557290000004286
+synthetic.cases[18].max_abs_rgb,0
+synthetic.cases[19].id,19
+synthetic.cases[19].space,lwe
+synthetic.cases[19].size[0],83
+synthetic.cases[19].size[1],50
+synthetic.cases[19].seconds,0.0030293910000409596
+synthetic.cases[19].max_abs_rgb,0
+synthetic.cases[20].id,20
+synthetic.cases[20].space,lye
+synthetic.cases[20].size[0],84
+synthetic.cases[20].size[1],51
+synthetic.cases[20].seconds,0.0029312240000081147
+synthetic.cases[20].max_abs_rgb,0
+synthetic.cases[21].id,21
+synthetic.cases[21].space,crgb
+synthetic.cases[21].size[0],85
+synthetic.cases[21].size[1],52
+synthetic.cases[21].seconds,0.000904582000089249
+synthetic.cases[21].max_abs_rgb,0
+synthetic.cases[22].id,22
+synthetic.cases[22].space,rgb0
+synthetic.cases[22].size[0],86
+synthetic.cases[22].size[1],53
+synthetic.cases[22].seconds,0.0008648320000474996
+synthetic.cases[22].max_abs_rgb,0
+synthetic.cases[23].id,23
+synthetic.cases[23].space,labi
+synthetic.cases[23].size[0],64
+synthetic.cases[23].size[1],54
+synthetic.cases[23].seconds,0.002008273999990706
+synthetic.cases[23].max_abs_rgb,0
+synthetic.cases[24].id,24
+synthetic.cases[24].space,lab
+synthetic.cases[24].size[0],65
+synthetic.cases[24].size[1],55
+synthetic.cases[24].seconds,0.0022222059999421617
+synthetic.cases[24].max_abs_rgb,0
+synthetic.cases[25].id,25
+synthetic.cases[25].space,rgb
+synthetic.cases[25].size[0],66
+synthetic.cases[25].size[1],56
+synthetic.cases[25].seconds,0.001734210999984498
+synthetic.cases[25].max_abs_rgb,0
+synthetic.cases[26].id,26
+synthetic.cases[26].space,aster
+synthetic.cases[26].size[0],67
+synthetic.cases[26].size[1],57
+synthetic.cases[26].seconds,0.0014108939999459835
+synthetic.cases[26].max_abs_rgb,0
+synthetic.cases[27].id,27
+synthetic.cases[27].space,yds
+synthetic.cases[27].size[0],68
+synthetic.cases[27].size[1],58
+synthetic.cases[27].seconds,0.0011510840000710232
+synthetic.cases[27].max_abs_rgb,0
+synthetic.cases[28].id,28
+synthetic.cases[28].space,ybr
+synthetic.cases[28].size[0],69
+synthetic.cases[28].size[1],59
+synthetic.cases[28].seconds,0.001152345000036803
+synthetic.cases[28].max_abs_rgb,0
+synthetic.cases[29].id,29
+synthetic.cases[29].space,ybk
+synthetic.cases[29].size[0],70
+synthetic.cases[29].size[1],60
+synthetic.cases[29].seconds,0.0011679780000122264
+synthetic.cases[29].max_abs_rgb,0
+synthetic.cases[30].id,30
+synthetic.cases[30].space,yre
+synthetic.cases[30].size[0],71
+synthetic.cases[30].size[1],61
+synthetic.cases[30].seconds,0.001115198999968925
+synthetic.cases[30].max_abs_rgb,0
+synthetic.cases[31].id,31
+synthetic.cases[31].space,yrd
+synthetic.cases[31].size[0],72
+synthetic.cases[31].size[1],62
+synthetic.cases[31].seconds,0.0011954699999705554
+synthetic.cases[31].max_abs_rgb,0
+synthetic.cases[32].id,32
+synthetic.cases[32].space,ywe
+synthetic.cases[32].size[0],73
+synthetic.cases[32].size[1],63
+synthetic.cases[32].seconds,0.0011575129999528144
+synthetic.cases[32].max_abs_rgb,0
+synthetic.cases[33].id,33
+synthetic.cases[33].space,ybl
+synthetic.cases[33].size[0],74
+synthetic.cases[33].size[1],64
+synthetic.cases[33].seconds,0.001254769000070155
+synthetic.cases[33].max_abs_rgb,0
+synthetic.cases[34].id,34
+synthetic.cases[34].space,ybg
+synthetic.cases[34].size[0],75
+synthetic.cases[34].size[1],48
+synthetic.cases[34].seconds,0.0011896409999962998
+synthetic.cases[34].max_abs_rgb,0
+synthetic.cases[35].id,35
+synthetic.cases[35].space,yuv
+synthetic.cases[35].size[0],76
+synthetic.cases[35].size[1],49
+synthetic.cases[35].seconds,0.0011610980000114068
+synthetic.cases[35].max_abs_rgb,0
+synthetic.cases[36].id,36
+synthetic.cases[36].space,yye
+synthetic.cases[36].size[0],77
+synthetic.cases[36].size[1],50
+synthetic.cases[36].seconds,0.001082980999967731
+synthetic.cases[36].max_abs_rgb,0
+synthetic.cases[37].id,37
+synthetic.cases[37].space,lax
+synthetic.cases[37].size[0],78
+synthetic.cases[37].size[1],51
+synthetic.cases[37].seconds,0.002726485000039247
+synthetic.cases[37].max_abs_rgb,0
+synthetic.cases[38].id,38
+synthetic.cases[38].space,lds
+synthetic.cases[38].size[0],79
+synthetic.cases[38].size[1],52
+synthetic.cases[38].seconds,0.0028002859999105567
+synthetic.cases[38].max_abs_rgb,0
+synthetic.cases[39].id,39
+synthetic.cases[39].space,lre
+synthetic.cases[39].size[0],80
+synthetic.cases[39].size[1],53
+synthetic.cases[39].seconds,0.0027864850000014485
+synthetic.cases[39].max_abs_rgb,0
+synthetic.cases[40].id,40
+synthetic.cases[40].space,lrd
+synthetic.cases[40].size[0],81
+synthetic.cases[40].size[1],54
+synthetic.cases[40].seconds,0.0029674779999595557
+synthetic.cases[40].max_abs_rgb,0
+synthetic.cases[41].id,41
+synthetic.cases[41].space,lbk
+synthetic.cases[41].size[0],82
+synthetic.cases[41].size[1],55
+synthetic.cases[41].seconds,0.002976291999971181
+synthetic.cases[41].max_abs_rgb,0
+synthetic.cases[42].id,42
+synthetic.cases[42].space,lbl
+synthetic.cases[42].size[0],83
+synthetic.cases[42].size[1],56
+synthetic.cases[42].seconds,0.0030144290000180263
+synthetic.cases[42].max_abs_rgb,0
+synthetic.cases[43].id,43
+synthetic.cases[43].space,lwe
+synthetic.cases[43].size[0],84
+synthetic.cases[43].size[1],57
+synthetic.cases[43].seconds,0.003202251000061551
+synthetic.cases[43].max_abs_rgb,0
+synthetic.cases[44].id,44
+synthetic.cases[44].space,lye
+synthetic.cases[44].size[0],85
+synthetic.cases[44].size[1],58
+synthetic.cases[44].seconds,0.0032313250000015614
+synthetic.cases[44].max_abs_rgb,0
+synthetic.cases[45].id,45
+synthetic.cases[45].space,crgb
+synthetic.cases[45].size[0],86
+synthetic.cases[45].size[1],59
+synthetic.cases[45].seconds,0.0010238319999871237
+synthetic.cases[45].max_abs_rgb,0
+synthetic.cases[46].id,46
+synthetic.cases[46].space,rgb0
+synthetic.cases[46].size[0],64
+synthetic.cases[46].size[1],60
+synthetic.cases[46].seconds,0.0008461339999712436
+synthetic.cases[46].max_abs_rgb,0
+synthetic.cases[47].id,47
+synthetic.cases[47].space,labi
+synthetic.cases[47].size[0],65
+synthetic.cases[47].size[1],61
+synthetic.cases[47].seconds,0.001991839000083928
+synthetic.cases[47].max_abs_rgb,0
+synthetic.cases[48].id,48
+synthetic.cases[48].space,lab
+synthetic.cases[48].size[0],66
+synthetic.cases[48].size[1],62
+synthetic.cases[48].seconds,0.0022662029999764854
+synthetic.cases[48].max_abs_rgb,0
+synthetic.cases[49].id,49
+synthetic.cases[49].space,rgb
+synthetic.cases[49].size[0],67
+synthetic.cases[49].size[1],63
+synthetic.cases[49].seconds,0.001149581000049693
+synthetic.cases[49].max_abs_rgb,0
+synthetic.cases[50].id,50
+synthetic.cases[50].space,aster
+synthetic.cases[50].size[0],68
+synthetic.cases[50].size[1],64
+synthetic.cases[50].seconds,0.0013201269999854048
+synthetic.cases[50].max_abs_rgb,0
+synthetic.cases[51].id,51
+synthetic.cases[51].space,yds
+synthetic.cases[51].size[0],69
+synthetic.cases[51].size[1],48
+synthetic.cases[51].seconds,0.0010852840000552533
+synthetic.cases[51].max_abs_rgb,0
+synthetic.cases[52].id,52
+synthetic.cases[52].space,ybr
+synthetic.cases[52].size[0],70
+synthetic.cases[52].size[1],49
+synthetic.cases[52].seconds,0.001110481999944568
+synthetic.cases[52].max_abs_rgb,0
+synthetic.cases[53].id,53
+synthetic.cases[53].space,ybk
+synthetic.cases[53].size[0],71
+synthetic.cases[53].size[1],50
+synthetic.cases[53].seconds,0.0010211869999920964
+synthetic.cases[53].max_abs_rgb,0
+synthetic.cases[54].id,54
+synthetic.cases[54].space,yre
+synthetic.cases[54].size[0],72
+synthetic.cases[54].size[1],51
+synthetic.cases[54].seconds,0.0010192240000606034
+synthetic.cases[54].max_abs_rgb,0
+synthetic.cases[55].id,55
+synthetic.cases[55].space,yrd
+synthetic.cases[55].size[0],73
+synthetic.cases[55].size[1],52
+synthetic.cases[55].seconds,0.001049980999937361
+synthetic.cases[55].max_abs_rgb,0
+synthetic.cases[56].id,56
+synthetic.cases[56].space,ywe
+synthetic.cases[56].size[0],74
+synthetic.cases[56].size[1],53
+synthetic.cases[56].seconds,0.0010771820000172738
+synthetic.cases[56].max_abs_rgb,0
+synthetic.cases[57].id,57
+synthetic.cases[57].space,ybl
+synthetic.cases[57].size[0],75
+synthetic.cases[57].size[1],54
+synthetic.cases[57].seconds,0.0010886500000424348
+synthetic.cases[57].max_abs_rgb,0
+synthetic.cases[58].id,58
+synthetic.cases[58].space,ybg
+synthetic.cases[58].size[0],76
+synthetic.cases[58].size[1],55
+synthetic.cases[58].seconds,0.0011347390000082669
+synthetic.cases[58].max_abs_rgb,0
+synthetic.cases[59].id,59
+synthetic.cases[59].space,yuv
+synthetic.cases[59].size[0],77
+synthetic.cases[59].size[1],56
+synthetic.cases[59].seconds,0.0010972119999905772
+synthetic.cases[59].max_abs_rgb,0
+synthetic.cases[60].id,60
+synthetic.cases[60].space,yye
+synthetic.cases[60].size[0],78
+synthetic.cases[60].size[1],57
+synthetic.cases[60].seconds,0.0011362809999582169
+synthetic.cases[60].max_abs_rgb,0
+synthetic.cases[61].id,61
+synthetic.cases[61].space,lax
+synthetic.cases[61].size[0],79
+synthetic.cases[61].size[1],58
+synthetic.cases[61].seconds,0.003188150000028145
+synthetic.cases[61].max_abs_rgb,0
+synthetic.cases[62].id,62
+synthetic.cases[62].space,lds
+synthetic.cases[62].size[0],80
+synthetic.cases[62].size[1],59
+synthetic.cases[62].seconds,0.0030389859999786495
+synthetic.cases[62].max_abs_rgb,0
+synthetic.cases[63].id,63
+synthetic.cases[63].space,lre
+synthetic.cases[63].size[0],81
+synthetic.cases[63].size[1],60
+synthetic.cases[63].seconds,0.0031073779999815088
+synthetic.cases[63].max_abs_rgb,0
+synthetic.cases[64].id,64
+synthetic.cases[64].space,lrd
+synthetic.cases[64].size[0],82
+synthetic.cases[64].size[1],61
+synthetic.cases[64].seconds,0.0033765240000320773
+synthetic.cases[64].max_abs_rgb,0
+synthetic.cases[65].id,65
+synthetic.cases[65].space,lbk
+synthetic.cases[65].size[0],83
+synthetic.cases[65].size[1],62
+synthetic.cases[65].seconds,0.003412636999996721
+synthetic.cases[65].max_abs_rgb,0
+synthetic.cases[66].id,66
+synthetic.cases[66].space,lbl
+synthetic.cases[66].size[0],84
+synthetic.cases[66].size[1],63
+synthetic.cases[66].seconds,0.0034353720000126486
+synthetic.cases[66].max_abs_rgb,0
+synthetic.cases[67].id,67
+synthetic.cases[67].space,lwe
+synthetic.cases[67].size[0],85
+synthetic.cases[67].size[1],64
+synthetic.cases[67].seconds,0.0037552939999159207
+synthetic.cases[67].max_abs_rgb,0
+synthetic.cases[68].id,68
+synthetic.cases[68].space,lye
+synthetic.cases[68].size[0],86
+synthetic.cases[68].size[1],48
+synthetic.cases[68].seconds,0.0032553919999145364
+synthetic.cases[68].max_abs_rgb,0
+synthetic.cases[69].id,69
+synthetic.cases[69].space,crgb
+synthetic.cases[69].size[0],64
+synthetic.cases[69].size[1],49
+synthetic.cases[69].seconds,0.0008053120000113267
+synthetic.cases[69].max_abs_rgb,0
+synthetic.cases[70].id,70
+synthetic.cases[70].space,rgb0
+synthetic.cases[70].size[0],65
+synthetic.cases[70].size[1],50
+synthetic.cases[70].seconds,0.0007608159999108466
+synthetic.cases[70].max_abs_rgb,0
+synthetic.cases[71].id,71
+synthetic.cases[71].space,labi
+synthetic.cases[71].size[0],66
+synthetic.cases[71].size[1],51
+synthetic.cases[71].seconds,0.0019017629999780183
+synthetic.cases[71].max_abs_rgb,0
+synthetic.cases[72].id,72
+synthetic.cases[72].space,lab
+synthetic.cases[72].size[0],67
+synthetic.cases[72].size[1],52
+synthetic.cases[72].seconds,0.0020372469999756504
+synthetic.cases[72].max_abs_rgb,0
+synthetic.cases[73].id,73
+synthetic.cases[73].space,rgb
+synthetic.cases[73].size[0],68
+synthetic.cases[73].size[1],53
+synthetic.cases[73].seconds,0.0009427200000118319
+synthetic.cases[73].max_abs_rgb,0
+synthetic.cases[74].id,74
+synthetic.cases[74].space,aster
+synthetic.cases[74].size[0],69
+synthetic.cases[74].size[1],54
+synthetic.cases[74].seconds,0.0013396870000406125
+synthetic.cases[74].max_abs_rgb,0
+synthetic.cases[75].id,75
+synthetic.cases[75].space,yds
+synthetic.cases[75].size[0],70
+synthetic.cases[75].size[1],55
+synthetic.cases[75].seconds,0.0010710830000562055
+synthetic.cases[75].max_abs_rgb,0
+synthetic.cases[76].id,76
+synthetic.cases[76].space,ybr
+synthetic.cases[76].size[0],71
+synthetic.cases[76].size[1],56
+synthetic.cases[76].seconds,0.0010904819999950632
+synthetic.cases[76].max_abs_rgb,0
+synthetic.cases[77].id,77
+synthetic.cases[77].space,ybk
+synthetic.cases[77].size[0],72
+synthetic.cases[77].size[1],57
+synthetic.cases[77].seconds,0.001127768000060314
+synthetic.cases[77].max_abs_rgb,0
+synthetic.cases[78].id,78
+synthetic.cases[78].space,yre
+synthetic.cases[78].size[0],73
+synthetic.cases[78].size[1],58
+synthetic.cases[78].seconds,0.0011089700000184166
+synthetic.cases[78].max_abs_rgb,0
+synthetic.cases[79].id,79
+synthetic.cases[79].space,yrd
+synthetic.cases[79].size[0],74
+synthetic.cases[79].size[1],59
+synthetic.cases[79].seconds,0.0014291119999825241
+synthetic.cases[79].max_abs_rgb,0
+synthetic.cases[80].id,80
+synthetic.cases[80].space,ywe
+synthetic.cases[80].size[0],75
+synthetic.cases[80].size[1],60
+synthetic.cases[80].seconds,0.0011517539999204018
+synthetic.cases[80].max_abs_rgb,0
+synthetic.cases[81].id,81
+synthetic.cases[81].space,ybl
+synthetic.cases[81].size[0],76
+synthetic.cases[81].size[1],61
+synthetic.cases[81].seconds,0.0013875490000145874
+synthetic.cases[81].max_abs_rgb,0
+synthetic.cases[82].id,82
+synthetic.cases[82].space,ybg
+synthetic.cases[82].size[0],77
+synthetic.cases[82].size[1],62
+synthetic.cases[82].seconds,0.001199345999907564
+synthetic.cases[82].max_abs_rgb,0
+synthetic.cases[83].id,83
+synthetic.cases[83].space,yuv
+synthetic.cases[83].size[0],78
+synthetic.cases[83].size[1],63
+synthetic.cases[83].seconds,0.0012413790000209701
+synthetic.cases[83].max_abs_rgb,0
+synthetic.cases[84].id,84
+synthetic.cases[84].space,yye
+synthetic.cases[84].size[0],79
+synthetic.cases[84].size[1],64
+synthetic.cases[84].seconds,0.0012802979999833042
+synthetic.cases[84].max_abs_rgb,0
+synthetic.cases[85].id,85
+synthetic.cases[85].space,lax
+synthetic.cases[85].size[0],80
+synthetic.cases[85].size[1],48
+synthetic.cases[85].seconds,0.0028127459999041093
+synthetic.cases[85].max_abs_rgb,0
+synthetic.cases[86].id,86
+synthetic.cases[86].space,lds
+synthetic.cases[86].size[0],81
+synthetic.cases[86].size[1],49
+synthetic.cases[86].seconds,0.0038696960000379477
+synthetic.cases[86].max_abs_rgb,0
+synthetic.cases[87].id,87
+synthetic.cases[87].space,lre
+synthetic.cases[87].size[0],82
+synthetic.cases[87].size[1],50
+synthetic.cases[87].seconds,0.003022450999992543
+synthetic.cases[87].max_abs_rgb,0
+synthetic.cases[88].id,88
+synthetic.cases[88].space,lrd
+synthetic.cases[88].size[0],83
+synthetic.cases[88].size[1],51
+synthetic.cases[88].seconds,0.003143674000057217
+synthetic.cases[88].max_abs_rgb,0
+synthetic.cases[89].id,89
+synthetic.cases[89].space,lbk
+synthetic.cases[89].size[0],84
+synthetic.cases[89].size[1],52
+synthetic.cases[89].seconds,0.004249287999982698
+synthetic.cases[89].max_abs_rgb,0
+synthetic.cases[90].id,90
+synthetic.cases[90].space,lbl
+synthetic.cases[90].size[0],85
+synthetic.cases[90].size[1],53
+synthetic.cases[90].seconds,0.003767802000083975
+synthetic.cases[90].max_abs_rgb,0
+synthetic.cases[91].id,91
+synthetic.cases[91].space,lwe
+synthetic.cases[91].size[0],86
+synthetic.cases[91].size[1],54
+synthetic.cases[91].seconds,0.0033281710000210296
+synthetic.cases[91].max_abs_rgb,0
+synthetic.cases[92].id,92
+synthetic.cases[92].space,lye
+synthetic.cases[92].size[0],64
+synthetic.cases[92].size[1],55
+synthetic.cases[92].seconds,0.0027758799999446637
+synthetic.cases[92].max_abs_rgb,0
+synthetic.cases[93].id,93
+synthetic.cases[93].space,crgb
+synthetic.cases[93].size[0],65
+synthetic.cases[93].size[1],56
+synthetic.cases[93].seconds,0.0009626290000142035
+synthetic.cases[93].max_abs_rgb,0
+synthetic.cases[94].id,94
+synthetic.cases[94].space,rgb0
+synthetic.cases[94].size[0],66
+synthetic.cases[94].size[1],57
+synthetic.cases[94].seconds,0.0010314130000779187
+synthetic.cases[94].max_abs_rgb,0
+synthetic.cases[95].id,95
+synthetic.cases[95].space,labi
+synthetic.cases[95].size[0],67
+synthetic.cases[95].size[1],58
+synthetic.cases[95].seconds,0.0022801029999754974
+synthetic.cases[95].max_abs_rgb,0
+synthetic.cases[96].id,96
+synthetic.cases[96].space,lab
+synthetic.cases[96].size[0],68
+synthetic.cases[96].size[1],59
+synthetic.cases[96].seconds,0.0025417670000251746
+synthetic.cases[96].max_abs_rgb,0
+synthetic.cases[97].id,97
+synthetic.cases[97].space,rgb
+synthetic.cases[97].size[0],69
+synthetic.cases[97].size[1],60
+synthetic.cases[97].seconds,0.0011341480000055526
+synthetic.cases[97].max_abs_rgb,0
+synthetic.cases[98].id,98
+synthetic.cases[98].space,aster
+synthetic.cases[98].size[0],70
+synthetic.cases[98].size[1],61
+synthetic.cases[98].seconds,0.0015566939999871465
+synthetic.cases[98].max_abs_rgb,0
+synthetic.cases[99].id,99
+synthetic.cases[99].space,yds
+synthetic.cases[99].size[0],71
+synthetic.cases[99].size[1],62
+synthetic.cases[99].seconds,0.0012224199999764096
+synthetic.cases[99].max_abs_rgb,0
+synthetic.cases[100].id,100
+synthetic.cases[100].space,ybr
+synthetic.cases[100].size[0],72
+synthetic.cases[100].size[1],63
+synthetic.cases[100].seconds,0.0011758399999735047
+synthetic.cases[100].max_abs_rgb,0
+synthetic.cases[101].id,101
+synthetic.cases[101].space,ybk
+synthetic.cases[101].size[0],73
+synthetic.cases[101].size[1],64
+synthetic.cases[101].seconds,0.0012982540000621157
+synthetic.cases[101].max_abs_rgb,0
+synthetic.cases[102].id,102
+synthetic.cases[102].space,yre
+synthetic.cases[102].size[0],74
+synthetic.cases[102].size[1],48
+synthetic.cases[102].seconds,0.001061098000036509
+synthetic.cases[102].max_abs_rgb,0
+synthetic.cases[103].id,103
+synthetic.cases[103].space,yrd
+synthetic.cases[103].size[0],75
+synthetic.cases[103].size[1],49
+synthetic.cases[103].seconds,0.001151734000018223
+synthetic.cases[103].max_abs_rgb,0
+synthetic.cases[104].id,104
+synthetic.cases[104].space,ywe
+synthetic.cases[104].size[0],76
+synthetic.cases[104].size[1],50
+synthetic.cases[104].seconds,0.0012010180000743276
+synthetic.cases[104].max_abs_rgb,0
+synthetic.cases[105].id,105
+synthetic.cases[105].space,ybl
+synthetic.cases[105].size[0],77
+synthetic.cases[105].size[1],51
+synthetic.cases[105].seconds,0.0010723649999135887
+synthetic.cases[105].max_abs_rgb,0
+synthetic.cases[106].id,106
+synthetic.cases[106].space,ybg
+synthetic.cases[106].size[0],78
+synthetic.cases[106].size[1],52
+synthetic.cases[106].seconds,0.0011302119999072602
+synthetic.cases[106].max_abs_rgb,0
+synthetic.cases[107].id,107
+synthetic.cases[107].space,yuv
+synthetic.cases[107].size[0],79
+synthetic.cases[107].size[1],53
+synthetic.cases[107].seconds,0.0011152399999900808
+synthetic.cases[107].max_abs_rgb,0
+synthetic.cases[108].id,108
+synthetic.cases[108].space,yye
+synthetic.cases[108].size[0],80
+synthetic.cases[108].size[1],54
+synthetic.cases[108].seconds,0.001168299000028128
+synthetic.cases[108].max_abs_rgb,0
+synthetic.cases[109].id,109
+synthetic.cases[109].space,lax
+synthetic.cases[109].size[0],81
+synthetic.cases[109].size[1],55
+synthetic.cases[109].seconds,0.003587251999988439
+synthetic.cases[109].max_abs_rgb,0
+synthetic.cases[110].id,110
+synthetic.cases[110].space,lds
+synthetic.cases[110].size[0],82
+synthetic.cases[110].size[1],56
+synthetic.cases[110].seconds,0.0030658360000188623
+synthetic.cases[110].max_abs_rgb,0
+synthetic.cases[111].id,111
+synthetic.cases[111].space,lre
+synthetic.cases[111].size[0],83
+synthetic.cases[111].size[1],57
+synthetic.cases[111].seconds,0.00307673200006775
+synthetic.cases[111].max_abs_rgb,0
+synthetic.cases[112].id,112
+synthetic.cases[112].space,lrd
+synthetic.cases[112].size[0],84
+synthetic.cases[112].size[1],58
+synthetic.cases[112].seconds,0.0031489409999494455
+synthetic.cases[112].max_abs_rgb,0
+synthetic.cases[113].id,113
+synthetic.cases[113].space,lbk
+synthetic.cases[113].size[0],85
+synthetic.cases[113].size[1],59
+synthetic.cases[113].seconds,0.0032197079999605194
+synthetic.cases[113].max_abs_rgb,0
+synthetic.cases[114].id,114
+synthetic.cases[114].space,lbl
+synthetic.cases[114].size[0],86
+synthetic.cases[114].size[1],60
+synthetic.cases[114].seconds,0.003357175000019197
+synthetic.cases[114].max_abs_rgb,0
+synthetic.cases[115].id,115
+synthetic.cases[115].space,lwe
+synthetic.cases[115].size[0],64
+synthetic.cases[115].size[1],61
+synthetic.cases[115].seconds,0.0028112920000467057
+synthetic.cases[115].max_abs_rgb,0
+synthetic.cases[116].id,116
+synthetic.cases[116].space,lye
+synthetic.cases[116].size[0],65
+synthetic.cases[116].size[1],62
+synthetic.cases[116].seconds,0.0027926139999863153
+synthetic.cases[116].max_abs_rgb,0
+synthetic.cases[117].id,117
+synthetic.cases[117].space,crgb
+synthetic.cases[117].size[0],66
+synthetic.cases[117].size[1],63
+synthetic.cases[117].seconds,0.0009514620001027652
+synthetic.cases[117].max_abs_rgb,0
+synthetic.cases[118].id,118
+synthetic.cases[118].space,rgb0
+synthetic.cases[118].size[0],67
+synthetic.cases[118].size[1],64
+synthetic.cases[118].seconds,0.0008672960000239982
+synthetic.cases[118].max_abs_rgb,0
+synthetic.cases[119].id,119
+synthetic.cases[119].space,labi
+synthetic.cases[119].size[0],68
+synthetic.cases[119].size[1],48
+synthetic.cases[119].seconds,0.0021531620000132534
+synthetic.cases[119].max_abs_rgb,0
+synthetic.cases[120].id,120
+synthetic.cases[120].space,lab
+synthetic.cases[120].size[0],69
+synthetic.cases[120].size[1],49
+synthetic.cases[120].seconds,0.0020167970000102287
+synthetic.cases[120].max_abs_rgb,0
+synthetic.cases[121].id,121
+synthetic.cases[121].space,rgb
+synthetic.cases[121].size[0],70
+synthetic.cases[121].size[1],50
+synthetic.cases[121].seconds,0.000954077000073994
+synthetic.cases[121].max_abs_rgb,0
+synthetic.cases[122].id,122
+synthetic.cases[122].space,aster
+synthetic.cases[122].size[0],71
+synthetic.cases[122].size[1],51
+synthetic.cases[122].seconds,0.0012111940000067989
+synthetic.cases[122].max_abs_rgb,0
+synthetic.cases[123].id,123
+synthetic.cases[123].space,yds
+synthetic.cases[123].size[0],72
+synthetic.cases[123].size[1],52
+synthetic.cases[123].seconds,0.0011738669999203921
+synthetic.cases[123].max_abs_rgb,0
+synthetic.cases[124].id,124
+synthetic.cases[124].space,ybr
+synthetic.cases[124].size[0],73
+synthetic.cases[124].size[1],53
+synthetic.cases[124].seconds,0.0012116539999169618
+synthetic.cases[124].max_abs_rgb,0
+synthetic.cases[125].id,125
+synthetic.cases[125].space,ybk
+synthetic.cases[125].size[0],74
+synthetic.cases[125].size[1],54
+synthetic.cases[125].seconds,0.0013560019999658834
+synthetic.cases[125].max_abs_rgb,0
+synthetic.cases[126].id,126
+synthetic.cases[126].space,yre
+synthetic.cases[126].size[0],75
+synthetic.cases[126].size[1],55
+synthetic.cases[126].seconds,0.0012166709999519298
+synthetic.cases[126].max_abs_rgb,0
+synthetic.cases[127].id,127
+synthetic.cases[127].space,yrd
+synthetic.cases[127].size[0],76
+synthetic.cases[127].size[1],56
+synthetic.cases[127].seconds,0.0012520149999772912
+synthetic.cases[127].max_abs_rgb,0
+synthetic.cases[128].id,128
+synthetic.cases[128].space,ywe
+synthetic.cases[128].size[0],77
+synthetic.cases[128].size[1],57
+synthetic.cases[128].seconds,0.0011928260000786395
+synthetic.cases[128].max_abs_rgb,0
+synthetic.cases[129].id,129
+synthetic.cases[129].space,ybl
+synthetic.cases[129].size[0],78
+synthetic.cases[129].size[1],58
+synthetic.cases[129].seconds,0.0011755299999549607
+synthetic.cases[129].max_abs_rgb,0
+synthetic.cases[130].id,130
+synthetic.cases[130].space,ybg
+synthetic.cases[130].size[0],79
+synthetic.cases[130].size[1],59
+synthetic.cases[130].seconds,0.00121464799997284
+synthetic.cases[130].max_abs_rgb,0
+synthetic.cases[131].id,131
+synthetic.cases[131].space,yuv
+synthetic.cases[131].size[0],80
+synthetic.cases[131].size[1],60
+synthetic.cases[131].seconds,0.001186937000056787
+synthetic.cases[131].max_abs_rgb,0
+synthetic.cases[132].id,132
+synthetic.cases[132].space,yye
+synthetic.cases[132].size[0],81
+synthetic.cases[132].size[1],61
+synthetic.cases[132].seconds,0.0022996120000016163
+synthetic.cases[132].max_abs_rgb,0
+synthetic.cases[133].id,133
+synthetic.cases[133].space,lax
+synthetic.cases[133].size[0],82
+synthetic.cases[133].size[1],62
+synthetic.cases[133].seconds,0.00530093100007889
+synthetic.cases[133].max_abs_rgb,0
+synthetic.cases[134].id,134
+synthetic.cases[134].space,lds
+synthetic.cases[134].size[0],83
+synthetic.cases[134].size[1],63
+synthetic.cases[134].seconds,0.005479731000036736
+synthetic.cases[134].max_abs_rgb,0
+synthetic.cases[135].id,135
+synthetic.cases[135].space,lre
+synthetic.cases[135].size[0],84
+synthetic.cases[135].size[1],64
+synthetic.cases[135].seconds,0.0033540690000108953
+synthetic.cases[135].max_abs_rgb,0
+synthetic.cases[136].id,136
+synthetic.cases[136].space,lrd
+synthetic.cases[136].size[0],85
+synthetic.cases[136].size[1],48
+synthetic.cases[136].seconds,0.003371757000081743
+synthetic.cases[136].max_abs_rgb,0
+synthetic.cases[137].id,137
+synthetic.cases[137].space,lbk
+synthetic.cases[137].size[0],86
+synthetic.cases[137].size[1],49
+synthetic.cases[137].seconds,0.0030875789999527115
+synthetic.cases[137].max_abs_rgb,0
+synthetic.cases[138].id,138
+synthetic.cases[138].space,lbl
+synthetic.cases[138].size[0],64
+synthetic.cases[138].size[1],50
+synthetic.cases[138].seconds,0.0026512319999483225
+synthetic.cases[138].max_abs_rgb,0
+synthetic.cases[139].id,139
+synthetic.cases[139].space,lwe
+synthetic.cases[139].size[0],65
+synthetic.cases[139].size[1],51
+synthetic.cases[139].seconds,0.003667480999979489
+synthetic.cases[139].max_abs_rgb,0
+synthetic.cases[140].id,140
+synthetic.cases[140].space,lye
+synthetic.cases[140].size[0],66
+synthetic.cases[140].size[1],52
+synthetic.cases[140].seconds,0.0028111819999594445
+synthetic.cases[140].max_abs_rgb,0
+synthetic.cases[141].id,141
+synthetic.cases[141].space,crgb
+synthetic.cases[141].size[0],67
+synthetic.cases[141].size[1],53
+synthetic.cases[141].seconds,0.0008678670000108468
+synthetic.cases[141].max_abs_rgb,0
+synthetic.cases[142].id,142
+synthetic.cases[142].space,rgb0
+synthetic.cases[142].size[0],68
+synthetic.cases[142].size[1],54
+synthetic.cases[142].seconds,0.0008491389999107923
+synthetic.cases[142].max_abs_rgb,0
+synthetic.cases[143].id,143
+synthetic.cases[143].space,labi
+synthetic.cases[143].size[0],69
+synthetic.cases[143].size[1],55
+synthetic.cases[143].seconds,0.002117128000008961
+synthetic.cases[143].max_abs_rgb,0
+synthetic.cases[144].id,144
+synthetic.cases[144].space,lab
+synthetic.cases[144].size[0],70
+synthetic.cases[144].size[1],56
+synthetic.cases[144].seconds,0.002193791999957284
+synthetic.cases[144].max_abs_rgb,0
+synthetic.cases[145].id,145
+synthetic.cases[145].space,rgb
+synthetic.cases[145].size[0],71
+synthetic.cases[145].size[1],57
+synthetic.cases[145].seconds,0.0010907820000056745
+synthetic.cases[145].max_abs_rgb,0
+synthetic.cases[146].id,146
+synthetic.cases[146].space,aster
+synthetic.cases[146].size[0],72
+synthetic.cases[146].size[1],58
+synthetic.cases[146].seconds,0.0013256360000468703
+synthetic.cases[146].max_abs_rgb,0
+synthetic.cases[147].id,147
+synthetic.cases[147].space,yds
+synthetic.cases[147].size[0],73
+synthetic.cases[147].size[1],59
+synthetic.cases[147].seconds,0.0011349589999554155
+synthetic.cases[147].max_abs_rgb,0
+synthetic.cases[148].id,148
+synthetic.cases[148].space,ybr
+synthetic.cases[148].size[0],74
+synthetic.cases[148].size[1],60
+synthetic.cases[148].seconds,0.0011538080000264017
+synthetic.cases[148].max_abs_rgb,0
+synthetic.cases[149].id,149
+synthetic.cases[149].space,ybk
+synthetic.cases[149].size[0],75
+synthetic.cases[149].size[1],61
+synthetic.cases[149].seconds,0.0011537679999946704
+synthetic.cases[149].max_abs_rgb,0
+synthetic.cases[150].id,150
+synthetic.cases[150].space,yre
+synthetic.cases[150].size[0],76
+synthetic.cases[150].size[1],62
+synthetic.cases[150].seconds,0.0011903219999567227
+synthetic.cases[150].max_abs_rgb,0
+synthetic.cases[151].id,151
+synthetic.cases[151].space,yrd
+synthetic.cases[151].size[0],77
+synthetic.cases[151].size[1],63
+synthetic.cases[151].seconds,0.001194559000055051
+synthetic.cases[151].max_abs_rgb,0
+synthetic.cases[152].id,152
+synthetic.cases[152].space,ywe
+synthetic.cases[152].size[0],78
+synthetic.cases[152].size[1],64
+synthetic.cases[152].seconds,0.0012224409999816999
+synthetic.cases[152].max_abs_rgb,0
+synthetic.cases[153].id,153
+synthetic.cases[153].space,ybl
+synthetic.cases[153].size[0],79
+synthetic.cases[153].size[1],48
+synthetic.cases[153].seconds,0.001330372999973406
+synthetic.cases[153].max_abs_rgb,0
+synthetic.cases[154].id,154
+synthetic.cases[154].space,ybg
+synthetic.cases[154].size[0],80
+synthetic.cases[154].size[1],49
+synthetic.cases[154].seconds,0.001129411000079017
+synthetic.cases[154].max_abs_rgb,0
+synthetic.cases[155].id,155
+synthetic.cases[155].space,yuv
+synthetic.cases[155].size[0],81
+synthetic.cases[155].size[1],50
+synthetic.cases[155].seconds,0.0010903209999924002
+synthetic.cases[155].max_abs_rgb,0
+synthetic.cases[156].id,156
+synthetic.cases[156].space,yye
+synthetic.cases[156].size[0],82
+synthetic.cases[156].size[1],51
+synthetic.cases[156].seconds,0.0011321639999550825
+synthetic.cases[156].max_abs_rgb,0
+synthetic.cases[157].id,157
+synthetic.cases[157].space,lax
+synthetic.cases[157].size[0],83
+synthetic.cases[157].size[1],52
+synthetic.cases[157].seconds,0.0028283380000857505
+synthetic.cases[157].max_abs_rgb,0
+synthetic.cases[158].id,158
+synthetic.cases[158].space,lds
+synthetic.cases[158].size[0],84
+synthetic.cases[158].size[1],53
+synthetic.cases[158].seconds,0.0029994660000056683
+synthetic.cases[158].max_abs_rgb,0
+synthetic.cases[159].id,159
+synthetic.cases[159].space,lre
+synthetic.cases[159].size[0],85
+synthetic.cases[159].size[1],54
+synthetic.cases[159].seconds,0.0029407279999986713
+synthetic.cases[159].max_abs_rgb,0
+synthetic.cases[160].id,160
+synthetic.cases[160].space,lrd
+synthetic.cases[160].size[0],86
+synthetic.cases[160].size[1],55
+synthetic.cases[160].seconds,0.0033525480000662355
+synthetic.cases[160].max_abs_rgb,0
+synthetic.cases[161].id,161
+synthetic.cases[161].space,lbk
+synthetic.cases[161].size[0],64
+synthetic.cases[161].size[1],56
+synthetic.cases[161].seconds,0.002495778000024984
+synthetic.cases[161].max_abs_rgb,0
+synthetic.cases[162].id,162
+synthetic.cases[162].space,lbl
+synthetic.cases[162].size[0],65
+synthetic.cases[162].size[1],57
+synthetic.cases[162].seconds,0.002502428000070722
+synthetic.cases[162].max_abs_rgb,0
+synthetic.cases[163].id,163
+synthetic.cases[163].space,lwe
+synthetic.cases[163].size[0],66
+synthetic.cases[163].size[1],58
+synthetic.cases[163].seconds,0.0026582830000734248
+synthetic.cases[163].max_abs_rgb,0
+synthetic.cases[164].id,164
+synthetic.cases[164].space,lye
+synthetic.cases[164].size[0],67
+synthetic.cases[164].size[1],59
+synthetic.cases[164].seconds,0.002652063000027738
+synthetic.cases[164].max_abs_rgb,0
+synthetic.cases[165].id,165
+synthetic.cases[165].space,crgb
+synthetic.cases[165].size[0],68
+synthetic.cases[165].size[1],60
+synthetic.cases[165].seconds,0.0008640110000897039
+synthetic.cases[165].max_abs_rgb,0
+synthetic.cases[166].id,166
+synthetic.cases[166].space,rgb0
+synthetic.cases[166].size[0],69
+synthetic.cases[166].size[1],61
+synthetic.cases[166].seconds,0.0008568999999170046
+synthetic.cases[166].max_abs_rgb,0
+synthetic.cases[167].id,167
+synthetic.cases[167].space,labi
+synthetic.cases[167].size[0],70
+synthetic.cases[167].size[1],62
+synthetic.cases[167].seconds,0.0021901879999859375
+synthetic.cases[167].max_abs_rgb,0
+synthetic.cases[168].id,168
+synthetic.cases[168].space,lab
+synthetic.cases[168].size[0],71
+synthetic.cases[168].size[1],63
+synthetic.cases[168].seconds,0.002638052000065727
+synthetic.cases[168].max_abs_rgb,0
+synthetic.cases[169].id,169
+synthetic.cases[169].space,rgb
+synthetic.cases[169].size[0],72
+synthetic.cases[169].size[1],64
+synthetic.cases[169].seconds,0.0014206189999868002
+synthetic.cases[169].max_abs_rgb,0
+synthetic.cases[170].id,170
+synthetic.cases[170].space,aster
+synthetic.cases[170].size[0],73
+synthetic.cases[170].size[1],48
+synthetic.cases[170].seconds,0.0015319469999894864
+synthetic.cases[170].max_abs_rgb,0
+synthetic.cases[171].id,171
+synthetic.cases[171].space,yds
+synthetic.cases[171].size[0],74
+synthetic.cases[171].size[1],49
+synthetic.cases[171].seconds,0.0010551789999908578
+synthetic.cases[171].max_abs_rgb,0
+synthetic.cases[172].id,172
+synthetic.cases[172].space,ybr
+synthetic.cases[172].size[0],75
+synthetic.cases[172].size[1],50
+synthetic.cases[172].seconds,0.0011059949999889795
+synthetic.cases[172].max_abs_rgb,0
+synthetic.cases[173].id,173
+synthetic.cases[173].space,ybk
+synthetic.cases[173].size[0],76
+synthetic.cases[173].size[1],51
+synthetic.cases[173].seconds,0.0010535160000699761
+synthetic.cases[173].max_abs_rgb,0
+synthetic.cases[174].id,174
+synthetic.cases[174].space,yre
+synthetic.cases[174].size[0],77
+synthetic.cases[174].size[1],52
+synthetic.cases[174].seconds,0.001055669000038506
+synthetic.cases[174].max_abs_rgb,0
+synthetic.cases[175].id,175
+synthetic.cases[175].space,yrd
+synthetic.cases[175].size[0],78
+synthetic.cases[175].size[1],53
+synthetic.cases[175].seconds,0.0011214389999167906
+synthetic.cases[175].max_abs_rgb,0
+synthetic.cases[176].id,176
+synthetic.cases[176].space,ywe
+synthetic.cases[176].size[0],79
+synthetic.cases[176].size[1],54
+synthetic.cases[176].seconds,0.001096981999921809
+synthetic.cases[176].max_abs_rgb,0
+synthetic.cases[177].id,177
+synthetic.cases[177].space,ybl
+synthetic.cases[177].size[0],80
+synthetic.cases[177].size[1],55
+synthetic.cases[177].seconds,0.0011614789999612185
+synthetic.cases[177].max_abs_rgb,0
+synthetic.cases[178].id,178
+synthetic.cases[178].space,ybg
+synthetic.cases[178].size[0],81
+synthetic.cases[178].size[1],56
+synthetic.cases[178].seconds,0.0011426209999854109
+synthetic.cases[178].max_abs_rgb,0
+synthetic.cases[179].id,179
+synthetic.cases[179].space,yuv
+synthetic.cases[179].size[0],82
+synthetic.cases[179].size[1],57
+synthetic.cases[179].seconds,0.0012207379999154
+synthetic.cases[179].max_abs_rgb,0
+synthetic.cases[180].id,180
+synthetic.cases[180].space,yye
+synthetic.cases[180].size[0],83
+synthetic.cases[180].size[1],58
+synthetic.cases[180].seconds,0.0012046439999267022
+synthetic.cases[180].max_abs_rgb,0
+synthetic.cases[181].id,181
+synthetic.cases[181].space,lax
+synthetic.cases[181].size[0],84
+synthetic.cases[181].size[1],59
+synthetic.cases[181].seconds,0.0031616710000434978
+synthetic.cases[181].max_abs_rgb,0
+synthetic.cases[182].id,182
+synthetic.cases[182].space,lds
+synthetic.cases[182].size[0],85
+synthetic.cases[182].size[1],60
+synthetic.cases[182].seconds,0.0034328179999647546
+synthetic.cases[182].max_abs_rgb,0
+synthetic.cases[183].id,183
+synthetic.cases[183].space,lre
+synthetic.cases[183].size[0],86
+synthetic.cases[183].size[1],61
+synthetic.cases[183].seconds,0.0033646859999407752
+synthetic.cases[183].max_abs_rgb,0
+synthetic.cases[184].id,184
+synthetic.cases[184].space,lrd
+synthetic.cases[184].size[0],64
+synthetic.cases[184].size[1],62
+synthetic.cases[184].seconds,0.00314576699997815
+synthetic.cases[184].max_abs_rgb,0
+synthetic.cases[185].id,185
+synthetic.cases[185].space,lbk
+synthetic.cases[185].size[0],65
+synthetic.cases[185].size[1],63
+synthetic.cases[185].seconds,0.0028622590000395576
+synthetic.cases[185].max_abs_rgb,0
+synthetic.cases[186].id,186
+synthetic.cases[186].space,lbl
+synthetic.cases[186].size[0],66
+synthetic.cases[186].size[1],64
+synthetic.cases[186].seconds,0.002856771000097069
+synthetic.cases[186].max_abs_rgb,0
+synthetic.cases[187].id,187
+synthetic.cases[187].space,lwe
+synthetic.cases[187].size[0],67
+synthetic.cases[187].size[1],48
+synthetic.cases[187].seconds,0.0024726319999217594
+synthetic.cases[187].max_abs_rgb,0
+synthetic.cases[188].id,188
+synthetic.cases[188].space,lye
+synthetic.cases[188].size[0],68
+synthetic.cases[188].size[1],49
+synthetic.cases[188].seconds,0.002344399999969937
+synthetic.cases[188].max_abs_rgb,0
+synthetic.cases[189].id,189
+synthetic.cases[189].space,crgb
+synthetic.cases[189].size[0],69
+synthetic.cases[189].size[1],50
+synthetic.cases[189].seconds,0.0008228990000134218
+synthetic.cases[189].max_abs_rgb,0
+synthetic.cases[190].id,190
+synthetic.cases[190].space,rgb0
+synthetic.cases[190].size[0],70
+synthetic.cases[190].size[1],51
+synthetic.cases[190].seconds,0.0007986329999312147
+synthetic.cases[190].max_abs_rgb,0
+synthetic.cases[191].id,191
+synthetic.cases[191].space,labi
+synthetic.cases[191].size[0],71
+synthetic.cases[191].size[1],52
+synthetic.cases[191].seconds,0.0019116679999342523
+synthetic.cases[191].max_abs_rgb,0
+synthetic.cases[192].id,192
+synthetic.cases[192].space,lab
+synthetic.cases[192].size[0],72
+synthetic.cases[192].size[1],53
+synthetic.cases[192].seconds,0.002179832000024362
+synthetic.cases[192].max_abs_rgb,0
+synthetic.cases[193].id,193
+synthetic.cases[193].space,rgb
+synthetic.cases[193].size[0],73
+synthetic.cases[193].size[1],54
+synthetic.cases[193].seconds,0.001096671000027527
+synthetic.cases[193].max_abs_rgb,0
+synthetic.cases[194].id,194
+synthetic.cases[194].space,aster
+synthetic.cases[194].size[0],74
+synthetic.cases[194].size[1],55
+synthetic.cases[194].seconds,0.0013093710000475767
+synthetic.cases[194].max_abs_rgb,0
+synthetic.cases[195].id,195
+synthetic.cases[195].space,yds
+synthetic.cases[195].size[0],75
+synthetic.cases[195].size[1],56
+synthetic.cases[195].seconds,0.001125153999964823
+synthetic.cases[195].max_abs_rgb,0
+synthetic.cases[196].id,196
+synthetic.cases[196].space,ybr
+synthetic.cases[196].size[0],76
+synthetic.cases[196].size[1],57
+synthetic.cases[196].seconds,0.0011414580000064234
+synthetic.cases[196].max_abs_rgb,0
+synthetic.cases[197].id,197
+synthetic.cases[197].space,ybk
+synthetic.cases[197].size[0],77
+synthetic.cases[197].size[1],58
+synthetic.cases[197].seconds,0.0014630529999521968
+synthetic.cases[197].max_abs_rgb,0
+synthetic.cases[198].id,198
+synthetic.cases[198].space,yre
+synthetic.cases[198].size[0],78
+synthetic.cases[198].size[1],59
+synthetic.cases[198].seconds,0.001237422999906812
+synthetic.cases[198].max_abs_rgb,0
+synthetic.cases[199].id,199
+synthetic.cases[199].space,yrd
+synthetic.cases[199].size[0],79
+synthetic.cases[199].size[1],60
+synthetic.cases[199].seconds,0.0012201069999946412
+synthetic.cases[199].max_abs_rgb,0
+synthetic.dataset,"deterministic synthetic RGB scenes, seed 20261204"
+gpu.status,skipped
+gpu.reason,No module named 'cupy'
+checks[0].name,PCA whitening vs independent SVD
+checks[0].status,pass
+checks[0].seconds,0.0022107280000227547
+checks[0].evidence.svd_max_abs,2.984279490192421e-13
+checks[0].evidence.covariance_max_abs,1.2221335055073723e-12
+checks[1].name,CIEDE2000 published reference pairs
+checks[1].status,pass
+checks[1].seconds,0.00024812300000576215
+checks[1].evidence.reference_pairs,34
+checks[1].evidence.max_absolute_error,4.9498977271467126e-05
+checks[1].evidence.tolerance,5e-05
+checks[2].name,sRGB/LAB roundtrip
+checks[2].status,pass
+checks[2].seconds,0.0032662879999634242
+checks[2].evidence.max_abs,2.2577495428777183e-12
+checks[3].name,Metric identity and segmentation fixture
+checks[3].status,pass
+checks[3].seconds,0.18057487999999466
+checks[3].evidence.identical.pixels,14541
+checks[3].evidence.identical.mse_rgb,0.0
+checks[3].evidence.identical.mae_rgb,0.0
+checks[3].evidence.identical.max_abs_rgb,0
+checks[3].evidence.identical.exact_pixel_fraction,1.0
+checks[3].evidence.identical.psnr_db,
+checks[3].evidence.identical.ssim_rgb,1.0
+checks[3].evidence.identical.delta_e00_mean,0.0
+checks[3].evidence.identical.delta_e00_max,0.0
+checks[3].evidence.mask.tp,1
+checks[3].evidence.mask.fp,1
+checks[3].evidence.mask.fn,1
+checks[3].evidence.mask.tn,1
+checks[3].evidence.mask.precision,0.5
+checks[3].evidence.mask.recall,0.5
+checks[3].evidence.mask.iou,0.3333333333333333
+checks[3].evidence.mask.f1,0.5
+checks[4].name,SSIM vs independent 2D convolution
+checks[4].status,pass
+checks[4].seconds,0.4768530469999632
+checks[4].evidence.reference,0.9952730072210371
+checks[4].evidence.actual,0.9952730072210372
+checks[4].evidence.absolute_error,1.1102230246251565e-16
+checks[5].name,"Full disk pipeline, export, settings and batch integration"
+checks[5].status,pass
+checks[5].seconds,0.13945273399997404
+checks[5].evidence.mapped_vs_ram_max_abs,0
+checks[5].evidence.json_csv_html,written
+checks[5].evidence.settings_roundtrip_and_hash,pass
+checks[5].evidence.batch_saved,2
+checks[5].evidence.batch_expected_error,1
+checks[6].name,External comparison manifest coverage and error handling
+checks[6].status,pass
+checks[6].seconds,0.0486017969999466
+checks[6].evidence.measured,1
+checks[6].evidence.skipped,43
+checks[6].evidence.expected_errors,2
+checks[6].evidence.source_hash_guard,pass
+checks[6].evidence.formats[0],JSON
+checks[6].evidence.formats[1],CSV
+checks[6].evidence.formats[2],HTML
+checks[6].evidence.fixture,"self-generated, workflow only"
+checks[7].name,"Research batch profiles, masks, reports, errors and cancellation"
+checks[7].status,pass
+checks[7].seconds,0.4695312220000005
+checks[7].evidence.profiles_saved,24
+checks[7].evidence.expected_missing_source_errors,24
+checks[7].evidence.cancelled_profiles,24
+checks[7].evidence.input_and_result_hashes,verified
+checks[7].evidence.mask_metrics,measured
+checks[7].evidence.reports[0],JSON
+checks[7].evidence.reports[1],CSV
+checks[7].evidence.reports[2],HTML
+checks[8].name,Profile LAB
+checks[8].status,pass
+checks[8].seconds,0.04198091800003567
+checks[8].evidence.max_abs_against_full_matrix,0
+checks[8].evidence.roi_normalization_repeatability_memmap,pass
+checks[9].name,Profile RGB
+checks[9].status,pass
+checks[9].seconds,0.016495617000032325
+checks[9].evidence.max_abs_against_full_matrix,0
+checks[9].evidence.roi_normalization_repeatability_memmap,pass
+checks[10].name,Profile ASTER
+checks[10].status,pass
+checks[10].seconds,0.01777750600001582
+checks[10].evidence.max_abs_against_full_matrix,0
+checks[10].evidence.roi_normalization_repeatability_memmap,pass
+checks[11].name,Profile YDS
+checks[11].status,pass
+checks[11].seconds,0.017893210000011095
+checks[11].evidence.max_abs_against_full_matrix,0
+checks[11].evidence.roi_normalization_repeatability_memmap,pass
+checks[12].name,Profile YBR
+checks[12].status,pass
+checks[12].seconds,0.018163208000032682
+checks[12].evidence.max_abs_against_full_matrix,0
+checks[12].evidence.roi_normalization_repeatability_memmap,pass
+checks[13].name,Profile YBK
+checks[13].status,pass
+checks[13].seconds,0.018888018000097873
+checks[13].evidence.max_abs_against_full_matrix,0
+checks[13].evidence.roi_normalization_repeatability_memmap,pass
+checks[14].name,Profile YRE
+checks[14].status,pass
+checks[14].seconds,0.01997628700007681
+checks[14].evidence.max_abs_against_full_matrix,0
+checks[14].evidence.roi_normalization_repeatability_memmap,pass
+checks[15].name,Profile YRD
+checks[15].status,pass
+checks[15].seconds,0.019079686000054608
+checks[15].evidence.max_abs_against_full_matrix,0
+checks[15].evidence.roi_normalization_repeatability_memmap,pass
+checks[16].name,Profile YWE
+checks[16].status,pass
+checks[16].seconds,0.018189026000072772
+checks[16].evidence.max_abs_against_full_matrix,0
+checks[16].evidence.roi_normalization_repeatability_memmap,pass
+checks[17].name,Profile YBL
+checks[17].status,pass
+checks[17].seconds,0.01920245700000578
+checks[17].evidence.max_abs_against_full_matrix,0
+checks[17].evidence.roi_normalization_repeatability_memmap,pass
+checks[18].name,Profile YBG
+checks[18].status,pass
+checks[18].seconds,0.018095044000006055
+checks[18].evidence.max_abs_against_full_matrix,0
+checks[18].evidence.roi_normalization_repeatability_memmap,pass
+checks[19].name,Profile YUV
+checks[19].status,pass
+checks[19].seconds,0.01919851600007405
+checks[19].evidence.max_abs_against_full_matrix,0
+checks[19].evidence.roi_normalization_repeatability_memmap,pass
+checks[20].name,Profile YYE
+checks[20].status,pass
+checks[20].seconds,0.01955686499991316
+checks[20].evidence.max_abs_against_full_matrix,0
+checks[20].evidence.roi_normalization_repeatability_memmap,pass
+checks[21].name,Profile LAX
+checks[21].status,pass
+checks[21].seconds,0.04914145999998709
+checks[21].evidence.max_abs_against_full_matrix,0
+checks[21].evidence.roi_normalization_repeatability_memmap,pass
+checks[22].name,Profile LDS
+checks[22].status,pass
+checks[22].seconds,0.04550157799997123
+checks[22].evidence.max_abs_against_full_matrix,0
+checks[22].evidence.roi_normalization_repeatability_memmap,pass
+checks[23].name,Profile LRE
+checks[23].status,pass
+checks[23].seconds,0.04625690199998189
+checks[23].evidence.max_abs_against_full_matrix,0
+checks[23].evidence.roi_normalization_repeatability_memmap,pass
+checks[24].name,Profile LRD
+checks[24].status,pass
+checks[24].seconds,0.0453223640000715
+checks[24].evidence.max_abs_against_full_matrix,0
+checks[24].evidence.roi_normalization_repeatability_memmap,pass
+checks[25].name,Profile LBK
+checks[25].status,pass
+checks[25].seconds,0.049737696999955006
+checks[25].evidence.max_abs_against_full_matrix,0
+checks[25].evidence.roi_normalization_repeatability_memmap,pass
+checks[26].name,Profile LBL
+checks[26].status,pass
+checks[26].seconds,0.05024461000004976
+checks[26].evidence.max_abs_against_full_matrix,0
+checks[26].evidence.roi_normalization_repeatability_memmap,pass
+checks[27].name,Profile LWE
+checks[27].status,pass
+checks[27].seconds,0.04929541500007417
+checks[27].evidence.max_abs_against_full_matrix,0
+checks[27].evidence.roi_normalization_repeatability_memmap,pass
+checks[28].name,Profile LYE
+checks[28].status,pass
+checks[28].seconds,0.04755043400007253
+checks[28].evidence.max_abs_against_full_matrix,0
+checks[28].evidence.roi_normalization_repeatability_memmap,pass
+checks[29].name,Profile CRGB
+checks[29].status,pass
+checks[29].seconds,0.014592280999977447
+checks[29].evidence.max_abs_against_full_matrix,0
+checks[29].evidence.roi_normalization_repeatability_memmap,pass
+checks[30].name,Profile RGB0
+checks[30].status,pass
+checks[30].seconds,0.014392149000059362
+checks[30].evidence.max_abs_against_full_matrix,0
+checks[30].evidence.roi_normalization_repeatability_memmap,pass
+checks[31].name,Profile LABI
+checks[31].status,pass
+checks[31].seconds,0.05644057899996824
+checks[31].evidence.max_abs_against_full_matrix,0
+checks[31].evidence.roi_normalization_repeatability_memmap,pass
+checks[32].name,Synthetic 001 LAB
+checks[32].status,pass
+checks[32].seconds,0.0027740570000105436
+checks[32].evidence.max_abs_rgb,0
+checks[33].name,Synthetic 002 RGB
+checks[33].status,pass
+checks[33].seconds,0.00118322100001933
+checks[33].evidence.max_abs_rgb,0
+checks[34].name,Synthetic 003 ASTER
+checks[34].status,pass
+checks[34].seconds,0.0014360620000388735
+checks[34].evidence.max_abs_rgb,0
+checks[35].name,Synthetic 004 YDS
+checks[35].status,pass
+checks[35].seconds,0.0013801979999925607
+checks[35].evidence.max_abs_rgb,0
+checks[36].name,Synthetic 005 YBR
+checks[36].status,pass
+checks[36].seconds,0.0014989269999432508
+checks[36].evidence.max_abs_rgb,0
+checks[37].name,Synthetic 006 YBK
+checks[37].status,pass
+checks[37].seconds,0.001425136000079874
+checks[37].evidence.max_abs_rgb,0
+checks[38].name,Synthetic 007 YRE
+checks[38].status,pass
+checks[38].seconds,0.0013819209999610393
+checks[38].evidence.max_abs_rgb,0
+checks[39].name,Synthetic 008 YRD
+checks[39].status,pass
+checks[39].seconds,0.0014378250000390835
+checks[39].evidence.max_abs_rgb,0
+checks[40].name,Synthetic 009 YWE
+checks[40].status,pass
+checks[40].seconds,0.0014783860000306959
+checks[40].evidence.max_abs_rgb,0
+checks[41].name,Synthetic 010 YBL
+checks[41].status,pass
+checks[41].seconds,0.0014538689999881171
+checks[41].evidence.max_abs_rgb,0
+checks[42].name,Synthetic 011 YBG
+checks[42].status,pass
+checks[42].seconds,0.001520980000009331
+checks[42].evidence.max_abs_rgb,0
+checks[43].name,Synthetic 012 YUV
+checks[43].status,pass
+checks[43].seconds,0.0015632539999614892
+checks[43].evidence.max_abs_rgb,0
+checks[44].name,Synthetic 013 YYE
+checks[44].status,pass
+checks[44].seconds,0.0016030340000270371
+checks[44].evidence.max_abs_rgb,0
+checks[45].name,Synthetic 014 LAX
+checks[45].status,pass
+checks[45].seconds,0.004303147999962675
+checks[45].evidence.max_abs_rgb,0
+checks[46].name,Synthetic 015 LDS
+checks[46].status,pass
+checks[46].seconds,0.00408795500004544
+checks[46].evidence.max_abs_rgb,0
+checks[47].name,Synthetic 016 LRE
+checks[47].status,pass
+checks[47].seconds,0.004257319999965148
+checks[47].evidence.max_abs_rgb,0
+checks[48].name,Synthetic 017 LRD
+checks[48].status,pass
+checks[48].seconds,0.004362327999956506
+checks[48].evidence.max_abs_rgb,0
+checks[49].name,Synthetic 018 LBK
+checks[49].status,pass
+checks[49].seconds,0.0037179579999246926
+checks[49].evidence.max_abs_rgb,0
+checks[50].name,Synthetic 019 LBL
+checks[50].status,pass
+checks[50].seconds,0.003598267999905147
+checks[50].evidence.max_abs_rgb,0
+checks[51].name,Synthetic 020 LWE
+checks[51].status,pass
+checks[51].seconds,0.0038843280000264713
+checks[51].evidence.max_abs_rgb,0
+checks[52].name,Synthetic 021 LYE
+checks[52].status,pass
+checks[52].seconds,0.003793932999997196
+checks[52].evidence.max_abs_rgb,0
+checks[53].name,Synthetic 022 CRGB
+checks[53].status,pass
+checks[53].seconds,0.0011515339999732532
+checks[53].evidence.max_abs_rgb,0
+checks[54].name,Synthetic 023 RGB0
+checks[54].status,pass
+checks[54].seconds,0.0011076170000023922
+checks[54].evidence.max_abs_rgb,0
+checks[55].name,Synthetic 024 LABI
+checks[55].status,pass
+checks[55].seconds,0.00275461700005053
+checks[55].evidence.max_abs_rgb,0
+checks[56].name,Synthetic 025 LAB
+checks[56].status,pass
+checks[56].seconds,0.0028687490000720572
+checks[56].evidence.max_abs_rgb,0
+checks[57].name,Synthetic 026 RGB
+checks[57].status,pass
+checks[57].seconds,0.0020273730000326395
+checks[57].evidence.max_abs_rgb,0
+checks[58].name,Synthetic 027 ASTER
+checks[58].status,pass
+checks[58].seconds,0.0016818429999148066
+checks[58].evidence.max_abs_rgb,0
+checks[59].name,Synthetic 028 YDS
+checks[59].status,pass
+checks[59].seconds,0.001621451000005436
+checks[59].evidence.max_abs_rgb,0
+checks[60].name,Synthetic 029 YBR
+checks[60].status,pass
+checks[60].seconds,0.0015608600000405204
+checks[60].evidence.max_abs_rgb,0
+checks[61].name,Synthetic 030 YBK
+checks[61].status,pass
+checks[61].seconds,0.0015288009999494534
+checks[61].evidence.max_abs_rgb,0
+checks[62].name,Synthetic 031 YRE
+checks[62].status,pass
+checks[62].seconds,0.001484745000084331
+checks[62].evidence.max_abs_rgb,0
+checks[63].name,Synthetic 032 YRD
+checks[63].status,pass
+checks[63].seconds,0.0015724979999731659
+checks[63].evidence.max_abs_rgb,0
+checks[64].name,Synthetic 033 YWE
+checks[64].status,pass
+checks[64].seconds,0.001572918000078971
+checks[64].evidence.max_abs_rgb,0
+checks[65].name,Synthetic 034 YBL
+checks[65].status,pass
+checks[65].seconds,0.0016817220000575617
+checks[65].evidence.max_abs_rgb,0
+checks[66].name,Synthetic 035 YBG
+checks[66].status,pass
+checks[66].seconds,0.001536934000000656
+checks[66].evidence.max_abs_rgb,0
+checks[67].name,Synthetic 036 YUV
+checks[67].status,pass
+checks[67].seconds,0.0015250669999886668
+checks[67].evidence.max_abs_rgb,0
+checks[68].name,Synthetic 037 YYE
+checks[68].status,pass
+checks[68].seconds,0.0014163920000100916
+checks[68].evidence.max_abs_rgb,0
+checks[69].name,Synthetic 038 LAX
+checks[69].status,pass
+checks[69].seconds,0.0036170870000660216
+checks[69].evidence.max_abs_rgb,0
+checks[70].name,Synthetic 039 LDS
+checks[70].status,pass
+checks[70].seconds,0.0036384680000765
+checks[70].evidence.max_abs_rgb,0
+checks[71].name,Synthetic 040 LRE
+checks[71].status,pass
+checks[71].seconds,0.0035744110000450746
+checks[71].evidence.max_abs_rgb,0
+checks[72].name,Synthetic 041 LRD
+checks[72].status,pass
+checks[72].seconds,0.0038019940000140195
+checks[72].evidence.max_abs_rgb,0
+checks[73].name,Synthetic 042 LBK
+checks[73].status,pass
+checks[73].seconds,0.0038766470000837217
+checks[73].evidence.max_abs_rgb,0
+checks[74].name,Synthetic 043 LBL
+checks[74].status,pass
+checks[74].seconds,0.003955796000013834
+checks[74].evidence.max_abs_rgb,0
+checks[75].name,Synthetic 044 LWE
+checks[75].status,pass
+checks[75].seconds,0.004298812000001817
+checks[75].evidence.max_abs_rgb,0
+checks[76].name,Synthetic 045 LYE
+checks[76].status,pass
+checks[76].seconds,0.004237630000034187
+checks[76].evidence.max_abs_rgb,0
+checks[77].name,Synthetic 046 CRGB
+checks[77].status,pass
+checks[77].seconds,0.0012861559999919336
+checks[77].evidence.max_abs_rgb,0
+checks[78].name,Synthetic 047 RGB0
+checks[78].status,pass
+checks[78].seconds,0.0010873380000475663
+checks[78].evidence.max_abs_rgb,0
+checks[79].name,Synthetic 048 LABI
+checks[79].status,pass
+checks[79].seconds,0.002706935999981397
+checks[79].evidence.max_abs_rgb,0
+checks[80].name,Synthetic 049 LAB
+checks[80].status,pass
+checks[80].seconds,0.00293764299999566
+checks[80].evidence.max_abs_rgb,0
+checks[81].name,Synthetic 050 RGB
+checks[81].status,pass
+checks[81].seconds,0.0014653260000159207
+checks[81].evidence.max_abs_rgb,0
+checks[82].name,Synthetic 051 ASTER
+checks[82].status,pass
+checks[82].seconds,0.0017085580000184564
+checks[82].evidence.max_abs_rgb,0
+checks[83].name,Synthetic 052 YDS
+checks[83].status,pass
+checks[83].seconds,0.0013994569999340456
+checks[83].evidence.max_abs_rgb,0
+checks[84].name,Synthetic 053 YBR
+checks[84].status,pass
+checks[84].seconds,0.0014318560000674552
+checks[84].evidence.max_abs_rgb,0
+checks[85].name,Synthetic 054 YBK
+checks[85].status,pass
+checks[85].seconds,0.001385906999985309
+checks[85].evidence.max_abs_rgb,0
+checks[86].name,Synthetic 055 YRE
+checks[86].status,pass
+checks[86].seconds,0.0013416809999853285
+checks[86].evidence.max_abs_rgb,0
+checks[87].name,Synthetic 056 YRD
+checks[87].status,pass
+checks[87].seconds,0.0014089219999959823
+checks[87].evidence.max_abs_rgb,0
+checks[88].name,Synthetic 057 YWE
+checks[88].status,pass
+checks[88].seconds,0.0014122460000862702
+checks[88].evidence.max_abs_rgb,0
+checks[89].name,Synthetic 058 YBL
+checks[89].status,pass
+checks[89].seconds,0.0014383559999942008
+checks[89].evidence.max_abs_rgb,0
+checks[90].name,Synthetic 059 YBG
+checks[90].status,pass
+checks[90].seconds,0.0015164430000140783
+checks[90].evidence.max_abs_rgb,0
+checks[91].name,Synthetic 060 YUV
+checks[91].status,pass
+checks[91].seconds,0.0014605789999677654
+checks[91].evidence.max_abs_rgb,0
+checks[92].name,Synthetic 061 YYE
+checks[92].status,pass
+checks[92].seconds,0.00154455599999892
+checks[92].evidence.max_abs_rgb,0
+checks[93].name,Synthetic 062 LAX
+checks[93].status,pass
+checks[93].seconds,0.004197039000018776
+checks[93].evidence.max_abs_rgb,0
+checks[94].name,Synthetic 063 LDS
+checks[94].status,pass
+checks[94].seconds,0.004008375000012165
+checks[94].evidence.max_abs_rgb,0
+checks[95].name,Synthetic 064 LRE
+checks[95].status,pass
+checks[95].seconds,0.004008586000054493
+checks[95].evidence.max_abs_rgb,0
+checks[96].name,Synthetic 065 LRD
+checks[96].status,pass
+checks[96].seconds,0.004505223000023761
+checks[96].evidence.max_abs_rgb,0
+checks[97].name,Synthetic 066 LBK
+checks[97].status,pass
+checks[97].seconds,0.004442869000058636
+checks[97].evidence.max_abs_rgb,0
+checks[98].name,Synthetic 067 LBL
+checks[98].status,pass
+checks[98].seconds,0.004568158999973093
+checks[98].evidence.max_abs_rgb,0
+checks[99].name,Synthetic 068 LWE
+checks[99].status,pass
+checks[99].seconds,0.005031735999978082
+checks[99].evidence.max_abs_rgb,0
+checks[100].name,Synthetic 069 LYE
+checks[100].status,pass
+checks[100].seconds,0.004373754999960511
+checks[100].evidence.max_abs_rgb,0
+checks[101].name,Synthetic 070 CRGB
+checks[101].status,pass
+checks[101].seconds,0.000967467000009492
+checks[101].evidence.max_abs_rgb,0
+checks[102].name,Synthetic 071 RGB0
+checks[102].status,pass
+checks[102].seconds,0.0009211870000171984
+checks[102].evidence.max_abs_rgb,0
+checks[103].name,Synthetic 072 LABI
+checks[103].status,pass
+checks[103].seconds,0.002481847000012749
+checks[103].evidence.max_abs_rgb,0
+checks[104].name,Synthetic 073 LAB
+checks[104].status,pass
+checks[104].seconds,0.0025863439999511684
+checks[104].evidence.max_abs_rgb,0
+checks[105].name,Synthetic 074 RGB
+checks[105].status,pass
+checks[105].seconds,0.0012025199999925462
+checks[105].evidence.max_abs_rgb,0
+checks[106].name,Synthetic 075 ASTER
+checks[106].status,pass
+checks[106].seconds,0.001634150999962003
+checks[106].evidence.max_abs_rgb,0
+checks[107].name,Synthetic 076 YDS
+checks[107].status,pass
+checks[107].seconds,0.0014778649999698246
+checks[107].evidence.max_abs_rgb,0
+checks[108].name,Synthetic 077 YBR
+checks[108].status,pass
+checks[108].seconds,0.001441030000023602
+checks[108].evidence.max_abs_rgb,0
+checks[109].name,Synthetic 078 YBK
+checks[109].status,pass
+checks[109].seconds,0.001508751999949709
+checks[109].evidence.max_abs_rgb,0
+checks[110].name,Synthetic 079 YRE
+checks[110].status,pass
+checks[110].seconds,0.0014621809999653124
+checks[110].evidence.max_abs_rgb,0
+checks[111].name,Synthetic 080 YRD
+checks[111].status,pass
+checks[111].seconds,0.001812539000070501
+checks[111].evidence.max_abs_rgb,0
+checks[112].name,Synthetic 081 YWE
+checks[112].status,pass
+checks[112].seconds,0.0015323169999419406
+checks[112].evidence.max_abs_rgb,0
+checks[113].name,Synthetic 082 YBL
+checks[113].status,pass
+checks[113].seconds,0.0017643569999563624
+checks[113].evidence.max_abs_rgb,0
+checks[114].name,Synthetic 083 YBG
+checks[114].status,pass
+checks[114].seconds,0.001606949999995777
+checks[114].evidence.max_abs_rgb,0
+checks[115].name,Synthetic 084 YUV
+checks[115].status,pass
+checks[115].seconds,0.001653168999951049
+checks[115].evidence.max_abs_rgb,0
+checks[116].name,Synthetic 085 YYE
+checks[116].status,pass
+checks[116].seconds,0.0016878310000265628
+checks[116].evidence.max_abs_rgb,0
+checks[117].name,Synthetic 086 LAX
+checks[117].status,pass
+checks[117].seconds,0.003882976999989296
+checks[117].evidence.max_abs_rgb,0
+checks[118].name,Synthetic 087 LDS
+checks[118].status,pass
+checks[118].seconds,0.004967718999978388
+checks[118].evidence.max_abs_rgb,0
+checks[119].name,Synthetic 088 LRE
+checks[119].status,pass
+checks[119].seconds,0.00399848999995811
+checks[119].evidence.max_abs_rgb,0
+checks[120].name,Synthetic 089 LRD
+checks[120].status,pass
+checks[120].seconds,0.00418145599996933
+checks[120].evidence.max_abs_rgb,0
+checks[121].name,Synthetic 090 LBK
+checks[121].status,pass
+checks[121].seconds,0.005328612999960569
+checks[121].evidence.max_abs_rgb,0
+checks[122].name,Synthetic 091 LBL
+checks[122].status,pass
+checks[122].seconds,0.004738073999988046
+checks[122].evidence.max_abs_rgb,0
+checks[123].name,Synthetic 092 LWE
+checks[123].status,pass
+checks[123].seconds,0.004326854999931129
+checks[123].evidence.max_abs_rgb,0
+checks[124].name,Synthetic 093 LYE
+checks[124].status,pass
+checks[124].seconds,0.004248977000088416
+checks[124].evidence.max_abs_rgb,0
+checks[125].name,Synthetic 094 CRGB
+checks[125].status,pass
+checks[125].seconds,0.0012113539999063505
+checks[125].evidence.max_abs_rgb,0
+checks[126].name,Synthetic 095 RGB0
+checks[126].status,pass
+checks[126].seconds,0.001345034999985728
+checks[126].evidence.max_abs_rgb,0
+checks[127].name,Synthetic 096 LABI
+checks[127].status,pass
+checks[127].seconds,0.0028744969999934256
+checks[127].evidence.max_abs_rgb,0
+checks[128].name,Synthetic 097 LAB
+checks[128].status,pass
+checks[128].seconds,0.0033204290000412584
+checks[128].evidence.max_abs_rgb,0
+checks[129].name,Synthetic 098 RGB
+checks[129].status,pass
+checks[129].seconds,0.001459737999994104
+checks[129].evidence.max_abs_rgb,0
+checks[130].name,Synthetic 099 ASTER
+checks[130].status,pass
+checks[130].seconds,0.0019036360000654895
+checks[130].evidence.max_abs_rgb,0
+checks[131].name,Synthetic 100 YDS
+checks[131].status,pass
+checks[131].seconds,0.0017546920000768296
+checks[131].evidence.max_abs_rgb,0
+checks[132].name,Synthetic 101 YBR
+checks[132].status,pass
+checks[132].seconds,0.0015963440000632545
+checks[132].evidence.max_abs_rgb,0
+checks[133].name,Synthetic 102 YBK
+checks[133].status,pass
+checks[133].seconds,0.0017809219999662673
+checks[133].evidence.max_abs_rgb,0
+checks[134].name,Synthetic 103 YRE
+checks[134].status,pass
+checks[134].seconds,0.0014427819999127678
+checks[134].evidence.max_abs_rgb,0
+checks[135].name,Synthetic 104 YRD
+checks[135].status,pass
+checks[135].seconds,0.0014906540000083623
+checks[135].evidence.max_abs_rgb,0
+checks[136].name,Synthetic 105 YWE
+checks[136].status,pass
+checks[136].seconds,0.0015512850000050094
+checks[136].evidence.max_abs_rgb,0
+checks[137].name,Synthetic 106 YBL
+checks[137].status,pass
+checks[137].seconds,0.0014691019999872879
+checks[137].evidence.max_abs_rgb,0
+checks[138].name,Synthetic 107 YBG
+checks[138].status,pass
+checks[138].seconds,0.0015043849999756276
+checks[138].evidence.max_abs_rgb,0
+checks[139].name,Synthetic 108 YUV
+checks[139].status,pass
+checks[139].seconds,0.0014813199999252902
+checks[139].evidence.max_abs_rgb,0
+checks[140].name,Synthetic 109 YYE
+checks[140].status,pass
+checks[140].seconds,0.0015314959999841449
+checks[140].evidence.max_abs_rgb,0
+checks[141].name,Synthetic 110 LAX
+checks[141].status,pass
+checks[141].seconds,0.004660507000039615
+checks[141].evidence.max_abs_rgb,0
+checks[142].name,Synthetic 111 LDS
+checks[142].status,pass
+checks[142].seconds,0.0039567870001064875
+checks[142].evidence.max_abs_rgb,0
+checks[143].name,Synthetic 112 LRE
+checks[143].status,pass
+checks[143].seconds,0.004101816000002145
+checks[143].evidence.max_abs_rgb,0
+checks[144].name,Synthetic 113 LRD
+checks[144].status,pass
+checks[144].seconds,0.004198682000037479
+checks[144].evidence.max_abs_rgb,0
+checks[145].name,Synthetic 114 LBK
+checks[145].status,pass
+checks[145].seconds,0.004196528999955262
+checks[145].evidence.max_abs_rgb,0
+checks[146].name,Synthetic 115 LBL
+checks[146].status,pass
+checks[146].seconds,0.004593786999976146
+checks[146].evidence.max_abs_rgb,0
+checks[147].name,Synthetic 116 LWE
+checks[147].status,pass
+checks[147].seconds,0.0037684529999069127
+checks[147].evidence.max_abs_rgb,0
+checks[148].name,Synthetic 117 LYE
+checks[148].status,pass
+checks[148].seconds,0.0036775569999463187
+checks[148].evidence.max_abs_rgb,0
+checks[149].name,Synthetic 118 CRGB
+checks[149].status,pass
+checks[149].seconds,0.0011820199999874603
+checks[149].evidence.max_abs_rgb,0
+checks[150].name,Synthetic 119 RGB0
+checks[150].status,pass
+checks[150].seconds,0.0012103730000490032
+checks[150].evidence.max_abs_rgb,0
+checks[151].name,Synthetic 120 LABI
+checks[151].status,pass
+checks[151].seconds,0.002638201999957346
+checks[151].evidence.max_abs_rgb,0
+checks[152].name,Synthetic 121 LAB
+checks[152].status,pass
+checks[152].seconds,0.0026226290000295194
+checks[152].evidence.max_abs_rgb,0
+checks[153].name,Synthetic 122 RGB
+checks[153].status,pass
+checks[153].seconds,0.0012023699999872406
+checks[153].evidence.max_abs_rgb,0
+checks[154].name,Synthetic 123 ASTER
+checks[154].status,pass
+checks[154].seconds,0.0014627620000737807
+checks[154].evidence.max_abs_rgb,0
+checks[155].name,Synthetic 124 YDS
+checks[155].status,pass
+checks[155].seconds,0.0015561930000558277
+checks[155].evidence.max_abs_rgb,0
+checks[156].name,Synthetic 125 YBR
+checks[156].status,pass
+checks[156].seconds,0.0015495330000021568
+checks[156].evidence.max_abs_rgb,0
+checks[157].name,Synthetic 126 YBK
+checks[157].status,pass
+checks[157].seconds,0.0017207209999696715
+checks[157].evidence.max_abs_rgb,0
+checks[158].name,Synthetic 127 YRE
+checks[158].status,pass
+checks[158].seconds,0.001754482000023927
+checks[158].evidence.max_abs_rgb,0
+checks[159].name,Synthetic 128 YRD
+checks[159].status,pass
+checks[159].seconds,0.001628352000011546
+checks[159].evidence.max_abs_rgb,0
+checks[160].name,Synthetic 129 YWE
+checks[160].status,pass
+checks[160].seconds,0.001566748999948686
+checks[160].evidence.max_abs_rgb,0
+checks[161].name,Synthetic 130 YBL
+checks[161].status,pass
+checks[161].seconds,0.0015760530000079598
+checks[161].evidence.max_abs_rgb,0
+checks[162].name,Synthetic 131 YBG
+checks[162].status,pass
+checks[162].seconds,0.0016295140000011088
+checks[162].evidence.max_abs_rgb,0
+checks[163].name,Synthetic 132 YUV
+checks[163].status,pass
+checks[163].seconds,0.0017570249999607768
+checks[163].evidence.max_abs_rgb,0
+checks[164].name,Synthetic 133 YYE
+checks[164].status,pass
+checks[164].seconds,0.0027600449999454213
+checks[164].evidence.max_abs_rgb,0
+checks[165].name,Synthetic 134 LAX
+checks[165].status,pass
+checks[165].seconds,0.008555341000032968
+checks[165].evidence.max_abs_rgb,0
+checks[166].name,Synthetic 135 LDS
+checks[166].status,pass
+checks[166].seconds,0.006539195999948788
+checks[166].evidence.max_abs_rgb,0
+checks[167].name,Synthetic 136 LRE
+checks[167].status,pass
+checks[167].seconds,0.004372734000071432
+checks[167].evidence.max_abs_rgb,0
+checks[168].name,Synthetic 137 LRD
+checks[168].status,pass
+checks[168].seconds,0.0043768100000534105
+checks[168].evidence.max_abs_rgb,0
+checks[169].name,Synthetic 138 LBK
+checks[169].status,pass
+checks[169].seconds,0.004066582999939783
+checks[169].evidence.max_abs_rgb,0
+checks[170].name,Synthetic 139 LBL
+checks[170].status,pass
+checks[170].seconds,0.0035475309999810634
+checks[170].evidence.max_abs_rgb,0
+checks[171].name,Synthetic 140 LWE
+checks[171].status,pass
+checks[171].seconds,0.004446915000016816
+checks[171].evidence.max_abs_rgb,0
+checks[172].name,Synthetic 141 LYE
+checks[172].status,pass
+checks[172].seconds,0.003657957999962491
+checks[172].evidence.max_abs_rgb,0
+checks[173].name,Synthetic 142 CRGB
+checks[173].status,pass
+checks[173].seconds,0.0010485189999371869
+checks[173].evidence.max_abs_rgb,0
+checks[174].name,Synthetic 143 RGB0
+checks[174].status,pass
+checks[174].seconds,0.001028288000043176
+checks[174].evidence.max_abs_rgb,0
+checks[175].name,Synthetic 144 LABI
+checks[175].status,pass
+checks[175].seconds,0.0028394550000712115
+checks[175].evidence.max_abs_rgb,0
+checks[176].name,Synthetic 145 LAB
+checks[176].status,pass
+checks[176].seconds,0.0028871970000636793
+checks[176].evidence.max_abs_rgb,0
+checks[177].name,Synthetic 146 RGB
+checks[177].status,pass
+checks[177].seconds,0.0014052960000299208
+checks[177].evidence.max_abs_rgb,0
+checks[178].name,Synthetic 147 ASTER
+checks[178].status,pass
+checks[178].seconds,0.001630564999913986
+checks[178].evidence.max_abs_rgb,0
+checks[179].name,Synthetic 148 YDS
+checks[179].status,pass
+checks[179].seconds,0.0015541400000529393
+checks[179].evidence.max_abs_rgb,0
+checks[180].name,Synthetic 149 YBR
+checks[180].status,pass
+checks[180].seconds,0.0015301040000395005
+checks[180].evidence.max_abs_rgb,0
+checks[181].name,Synthetic 150 YBK
+checks[181].status,pass
+checks[181].seconds,0.0015419420000171158
+checks[181].evidence.max_abs_rgb,0
+checks[182].name,Synthetic 151 YRE
+checks[182].status,pass
+checks[182].seconds,0.0015851570000222637
+checks[182].evidence.max_abs_rgb,0
+checks[183].name,Synthetic 152 YRD
+checks[183].status,pass
+checks[183].seconds,0.0016198289999920235
+checks[183].evidence.max_abs_rgb,0
+checks[184].name,Synthetic 153 YWE
+checks[184].status,pass
+checks[184].seconds,0.001654801999961819
+checks[184].evidence.max_abs_rgb,0
+checks[185].name,Synthetic 154 YBL
+checks[185].status,pass
+checks[185].seconds,0.0017167549999612675
+checks[185].evidence.max_abs_rgb,0
+checks[186].name,Synthetic 155 YBG
+checks[186].status,pass
+checks[186].seconds,0.001469282000016392
+checks[186].evidence.max_abs_rgb,0
+checks[187].name,Synthetic 156 YUV
+checks[187].status,pass
+checks[187].seconds,0.0014385160000074393
+checks[187].evidence.max_abs_rgb,0
+checks[188].name,Synthetic 157 YYE
+checks[188].status,pass
+checks[188].seconds,0.0015171840000220982
+checks[188].evidence.max_abs_rgb,0
+checks[189].name,Synthetic 158 LAX
+checks[189].status,pass
+checks[189].seconds,0.0037650780000149098
+checks[189].evidence.max_abs_rgb,0
+checks[190].name,Synthetic 159 LDS
+checks[190].status,pass
+checks[190].seconds,0.003948194000031435
+checks[190].evidence.max_abs_rgb,0
+checks[191].name,Synthetic 160 LRE
+checks[191].status,pass
+checks[191].seconds,0.003846973000008802
+checks[191].evidence.max_abs_rgb,0
+checks[192].name,Synthetic 161 LRD
+checks[192].status,pass
+checks[192].seconds,0.004438762999939172
+checks[192].evidence.max_abs_rgb,0
+checks[193].name,Synthetic 162 LBK
+checks[193].status,pass
+checks[193].seconds,0.003271325000014258
+checks[193].evidence.max_abs_rgb,0
+checks[194].name,Synthetic 163 LBL
+checks[194].status,pass
+checks[194].seconds,0.003324646000010034
+checks[194].evidence.max_abs_rgb,0
+checks[195].name,Synthetic 164 LWE
+checks[195].status,pass
+checks[195].seconds,0.0034901249999848005
+checks[195].evidence.max_abs_rgb,0
+checks[196].name,Synthetic 165 LYE
+checks[196].status,pass
+checks[196].seconds,0.0035185979999141637
+checks[196].evidence.max_abs_rgb,0
+checks[197].name,Synthetic 166 CRGB
+checks[197].status,pass
+checks[197].seconds,0.00109321499996895
+checks[197].evidence.max_abs_rgb,0
+checks[198].name,Synthetic 167 RGB0
+checks[198].status,pass
+checks[198].seconds,0.0010548379999590907
+checks[198].evidence.max_abs_rgb,0
+checks[199].name,Synthetic 168 LABI
+checks[199].status,pass
+checks[199].seconds,0.0028331050000360847
+checks[199].evidence.max_abs_rgb,0
+checks[200].name,Synthetic 169 LAB
+checks[200].status,pass
+checks[200].seconds,0.003336964000027365
+checks[200].evidence.max_abs_rgb,0
+checks[201].name,Synthetic 170 RGB
+checks[201].status,pass
+checks[201].seconds,0.001834042000041336
+checks[201].evidence.max_abs_rgb,0
+checks[202].name,Synthetic 171 ASTER
+checks[202].status,pass
+checks[202].seconds,0.001817797000057908
+checks[202].evidence.max_abs_rgb,0
+checks[203].name,Synthetic 172 YDS
+checks[203].status,pass
+checks[203].seconds,0.0013867180000488588
+checks[203].evidence.max_abs_rgb,0
+checks[204].name,Synthetic 173 YBR
+checks[204].status,pass
+checks[204].seconds,0.0014452259999870876
+checks[204].evidence.max_abs_rgb,0
+checks[205].name,Synthetic 174 YBK
+checks[205].status,pass
+checks[205].seconds,0.0014194069999575731
+checks[205].evidence.max_abs_rgb,0
+checks[206].name,Synthetic 175 YRE
+checks[206].status,pass
+checks[206].seconds,0.0014291809999349425
+checks[206].evidence.max_abs_rgb,0
+checks[207].name,Synthetic 176 YRD
+checks[207].status,pass
+checks[207].seconds,0.001473378000014236
+checks[207].evidence.max_abs_rgb,0
+checks[208].name,Synthetic 177 YWE
+checks[208].status,pass
+checks[208].seconds,0.0014867780000713537
+checks[208].evidence.max_abs_rgb,0
+checks[209].name,Synthetic 178 YBL
+checks[209].status,pass
+checks[209].seconds,0.0015269090000629149
+checks[209].evidence.max_abs_rgb,0
+checks[210].name,Synthetic 179 YBG
+checks[210].status,pass
+checks[210].seconds,0.001518896999982644
+checks[210].evidence.max_abs_rgb,0
+checks[211].name,Synthetic 180 YUV
+checks[211].status,pass
+checks[211].seconds,0.0016059680000353183
+checks[211].evidence.max_abs_rgb,0
+checks[212].name,Synthetic 181 YYE
+checks[212].status,pass
+checks[212].seconds,0.0016020619999608243
+checks[212].evidence.max_abs_rgb,0
+checks[213].name,Synthetic 182 LAX
+checks[213].status,pass
+checks[213].seconds,0.004235296999922866
+checks[213].evidence.max_abs_rgb,0
+checks[214].name,Synthetic 183 LDS
+checks[214].status,pass
+checks[214].seconds,0.004687297000032231
+checks[214].evidence.max_abs_rgb,0
+checks[215].name,Synthetic 184 LRE
+checks[215].status,pass
+checks[215].seconds,0.004551462999984324
+checks[215].evidence.max_abs_rgb,0
+checks[216].name,Synthetic 185 LRD
+checks[216].status,pass
+checks[216].seconds,0.004103458000031424
+checks[216].evidence.max_abs_rgb,0
+checks[217].name,Synthetic 186 LBK
+checks[217].status,pass
+checks[217].seconds,0.0037266819999786094
+checks[217].evidence.max_abs_rgb,0
+checks[218].name,Synthetic 187 LBL
+checks[218].status,pass
+checks[218].seconds,0.00373710700000629
+checks[218].evidence.max_abs_rgb,0
+checks[219].name,Synthetic 188 LWE
+checks[219].status,pass
+checks[219].seconds,0.0032469689999743423
+checks[219].evidence.max_abs_rgb,0
+checks[220].name,Synthetic 189 LYE
+checks[220].status,pass
+checks[220].seconds,0.003113086999974257
+checks[220].evidence.max_abs_rgb,0
+checks[221].name,Synthetic 190 CRGB
+checks[221].status,pass
+checks[221].seconds,0.0010004270000081306
+checks[221].evidence.max_abs_rgb,0
+checks[222].name,Synthetic 191 RGB0
+checks[222].status,pass
+checks[222].seconds,0.0009689790000493304
+checks[222].evidence.max_abs_rgb,0
+checks[223].name,Synthetic 192 LABI
+checks[223].status,pass
+checks[223].seconds,0.0024569199999859848
+checks[223].evidence.max_abs_rgb,0
+checks[224].name,Synthetic 193 LAB
+checks[224].status,pass
+checks[224].seconds,0.002850842999919223
+checks[224].evidence.max_abs_rgb,0
+checks[225].name,Synthetic 194 RGB
+checks[225].status,pass
+checks[225].seconds,0.001376461999939238
+checks[225].evidence.max_abs_rgb,0
+checks[226].name,Synthetic 195 ASTER
+checks[226].status,pass
+checks[226].seconds,0.0016141910000442294
+checks[226].evidence.max_abs_rgb,0
+checks[227].name,Synthetic 196 YDS
+checks[227].status,pass
+checks[227].seconds,0.0015756219999047971
+checks[227].evidence.max_abs_rgb,0
+checks[228].name,Synthetic 197 YBR
+checks[228].status,pass
+checks[228].seconds,0.0015482109999993554
+checks[228].evidence.max_abs_rgb,0
+checks[229].name,Synthetic 198 YBK
+checks[229].status,pass
+checks[229].seconds,0.001845548999995117
+checks[229].evidence.max_abs_rgb,0
+checks[230].name,Synthetic 199 YRE
+checks[230].status,pass
+checks[230].seconds,0.00165947799996502
+checks[230].evidence.max_abs_rgb,0
+checks[231].name,Synthetic 200 YRD
+checks[231].status,pass
+checks[231].seconds,0.0016393180000022767
+checks[231].evidence.max_abs_rgb,0
+summary.passed,232
+summary.failed,0
+summary.cuda_status,skipped
+summary.external_archaeological_validation,not_performed

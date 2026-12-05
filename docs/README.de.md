@@ -2,7 +2,7 @@
 
 **Dekorrelationsstreckung zur Erforschung von Felskunst · Windows 11 x64**
 
-Version 2.0.0 · Ilya Starkov (Старков Илья)
+Version 2.1.2 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ Für sehr große Bilder werden TIFF oder BigTIFF sowie eine SSD mit ausreichend 
 
 ## Installation
 
-Laden Sie die aktuelle Version unter Releases auf GitHub herunter und starten Sie das Installationsprogramm DecoStretch-Setup-2.0.0.exe.
+Laden Sie die aktuelle Version unter Releases auf GitHub herunter und starten Sie das Installationsprogramm DecoStretch-Setup-2.1.2.exe.
 
 Für das Programm ist keine separate Python-Installation erforderlich. Bei einer kompatiblen NVIDIA-Grafikkarte können CUDA-Komponenten zusätzlich installiert werden.
 
@@ -177,6 +177,10 @@ DecoStretch 2.0.0 hat eine interne mathematische und technische Validierung durc
 
 DecoStretch speichert Verarbeitungseinstellungen in JSON und exportiert statistische Kennzahlen und Analyseergebnisse in JSON, CSV und HTML. SHA-256-Prüfsummen ermöglichen die Überprüfung der Identität dekodierter RGB-Pixel von Original und verarbeitetem Bild bei wiederholten Berechnungen.
 
+## Forschungs-Stapelverarbeitung
+
+DecoStretch verarbeitet eine Reihe von Fotografien automatisch in allen 24 Modi nach einem einheitlichen Forschungsprotokoll. Das Programm speichert die Ergebnisse als PNG in voller Auflösung, berechnet quantitative Metriken und erstellt vergleichende Berichte in HTML, CSV und JSON. Wenn Masken für die Untersuchungsbereiche und den Hintergrund vorliegen, werden zusätzlich CNR und SNR berechnet.
+
 ## Grenzen der Methode
 
 Dekorrelationsstreckung kann Rauschen, natürliche Beläge, mineralische Einschlüsse und Kompressionsartefakte verstärken. Verarbeitungsergebnisse allein belegen weder die chemische Zusammensetzung noch Herkunft oder Alter eines Pigments.
@@ -186,13 +190,33 @@ Dekorrelationsstreckung kann Rauschen, natürliche Beläge, mineralische Einschl
 Geben Sie bei wissenschaftlicher Nutzung von DecoStretch Autor, Programmname, Version und Verarbeitungseinstellungen an. Bibliografische Angaben stehen in [CITATION.cff](../CITATION.cff).
 
 Beispiel:
-> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
 
 ## Lizenzen
 
 Informationen zu Bibliotheken Dritter, Quellen der mathematischen Transformationen und den entsprechenden Lizenzen finden sich in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 [Lizenz](../LICENSE.md)
+
+## Sicherheit und Datenschutz
+
+DecoStretch verarbeitet Fotografien lokal auf dem Computer des Benutzers.
+
+Ab Version 2.1.2 enthält jedes Release SHA-256-Prüfsummen, eine Software-Stückliste im CycloneDX-Format (SBOM) und einen Bericht über den Inhalt des Builds.
+
+- [Sicherheitsrichtlinie](../SECURITY.md)
+- [Datenschutzrichtlinie](../PRIVACY.md)
+- [Sicherheitsprüfbericht](../SECURITY_REPORT.md)
+- [VirusTotal-Prüfergebnisse — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+
+## Änderungsverlauf
+
+| Version | Wichtigste Änderungen |
+|---|---|
+| 2.0.0 | Wissenschaftliche Validierung und umfassende Tests (laufend) |
+| 2.1.0 | Vergleichende Validierung mit externen Implementierungen (laufend) |
+| 2.1.1 | Forschungs-Stapelverarbeitung |
+| 2.1.2 | Release-Überprüfbarkeit und Sicherheit der Verteilung |
 
 ## Rückmeldungen
 

@@ -2,7 +2,7 @@
 
 **Decorrelation stretch for rock art research · Windows 11 x64**
 
-Version 2.0.0 · Ilya Starkov (Старков Илья)
+Version 2.1.2 · Ilya Starkov (Старков Илья)
 
 [Русский](docs/README.ru.md) · **English** · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Português (Brasil)](docs/README.pt-BR.md) · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [हिन्दी](docs/README.hi.md)
 
@@ -38,7 +38,7 @@ For very large images, TIFF or BigTIFF and an SSD with sufficient free space are
 
 ## Installation
 
-Download the latest version from Releases on GitHub and run the DecoStretch-Setup-2.0.0.exe installer.
+Download the latest version from Releases on GitHub and run the DecoStretch-Setup-2.1.2.exe installer.
 
 The application does not require a separate Python installation. With a compatible NVIDIA graphics card, CUDA components can be installed optionally.
 
@@ -177,6 +177,10 @@ DecoStretch 2.0.0 has undergone internal mathematical and technical validation, 
 
 DecoStretch saves processing settings in JSON and exports statistical indicators and analysis results in JSON, CSV and HTML. SHA-256 hashes make it possible to verify the identity of decoded RGB pixels in the original and processed images when repeating the computations.
 
+## Research batch processing
+
+DecoStretch automatically processes a set of photographs in all 24 modes according to a common research protocol. It saves full-resolution PNG results, calculates quantitative metrics and generates comparative HTML, CSV and JSON reports. When masks of the regions of interest and background are supplied, it also calculates CNR and SNR.
+
 ## Limitations of the method
 
 Decorrelation stretch can amplify noise, natural deposits, mineral inclusions and compression artifacts. Processing results alone do not establish the chemical composition, origin or age of a pigment.
@@ -186,13 +190,33 @@ Decorrelation stretch can amplify noise, natural deposits, mineral inclusions an
 When using DecoStretch in scientific work, specify the author, application name, version and processing settings. Bibliographic information is provided in [CITATION.cff](CITATION.cff).
 
 Example:
-> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
 
 ## Licenses
 
 Information on third-party libraries, sources of mathematical transformations and applicable licenses is provided in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 [License](LICENSE.md)
+
+## Security and privacy
+
+DecoStretch processes photographs locally on the user's computer.
+
+Starting with version 2.1.2, each release includes SHA-256 checksums, a CycloneDX software bill of materials (SBOM) and a build contents report.
+
+- [Security policy](SECURITY.md)
+- [Privacy policy](PRIVACY.md)
+- [Security verification report](SECURITY_REPORT.md)
+- [VirusTotal scan results — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+
+## Changelog
+
+| Version | Main changes |
+|---|---|
+| 2.0.0 | Scientific validation and comprehensive testing (in progress) |
+| 2.1.0 | Comparative validation against external implementations (in progress) |
+| 2.1.1 | Research batch processing |
+| 2.1.2 | Release verification and distribution security |
 
 ## Feedback
 

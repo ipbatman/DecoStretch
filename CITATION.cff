@@ -5,5 +5,5 @@ type: software
 authors:
   - family-names: Starkov
     given-names: Ilya
-version: "2.0.0"
+version: "2.1.2"
 abstract: "Decorrelation stretch for rock art research, with statistical analysis, reproducible processing settings and scientific validation tools."

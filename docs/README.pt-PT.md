@@ -2,7 +2,7 @@
 
 **Expansão por decorrelação para investigação de arte rupestre · Windows 11 x64**
 
-Versão 2.0.0 · Ilya Starkov (Старков Илья)
+Versão 2.1.2 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Português (Portugal)** · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ Para imagens muito grandes, recomenda-se TIFF ou BigTIFF e SSD com espaço livre
 
 ## Instalação
 
-Descarregue a versão atual em Releases no GitHub e execute o instalador DecoStretch-Setup-2.0.0.exe.
+Descarregue a versão atual em Releases no GitHub e execute o instalador DecoStretch-Setup-2.1.2.exe.
 
 O programa não requer uma instalação separada de Python. Com uma placa gráfica NVIDIA compatível, pode instalar adicionalmente os componentes CUDA.
 
@@ -177,6 +177,10 @@ O DecoStretch 2.0.0 passou por uma validação matemática e técnica interna qu
 
 O DecoStretch permite guardar definições de processamento em JSON e exportar indicadores estatísticos e resultados de análise em JSON, CSV e HTML. Os hashes SHA-256 permitem verificar a identidade dos píxeis RGB descodificados das imagens original e processada quando se repetem os cálculos.
 
+## Processamento científico por lotes
+
+O DecoStretch permite processar automaticamente um conjunto de fotografias nos 24 modos segundo um protocolo de investigação comum. O programa guarda os resultados em PNG com resolução total, calcula métricas quantitativas e gera relatórios comparativos em HTML, CSV e JSON. Quando são fornecidas máscaras das áreas de estudo e do fundo, calcula também CNR e SNR.
+
 ## Limitações do método
 
 A expansão por decorrelação pode reforçar ruído, depósitos naturais, inclusões minerais e artefactos de compressão. Os resultados do processamento, por si só, não confirmam a composição química, a origem ou a idade do pigmento.
@@ -186,13 +190,33 @@ A expansão por decorrelação pode reforçar ruído, depósitos naturais, inclu
 Ao utilizar o DecoStretch em trabalhos científicos, indique o autor, nome do programa, versão e definições de processamento. A informação bibliográfica encontra-se em [CITATION.cff](../CITATION.cff).
 
 Exemplo:
-> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
 
 ## Licenças
 
 As informações sobre bibliotecas de terceiros, fontes das transformações matemáticas e licenças aplicáveis encontram-se em [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 [Licença](../LICENSE.md)
+
+## Segurança e privacidade
+
+O DecoStretch processa as fotografias localmente no computador do utilizador.
+
+A partir da versão 2.1.2, cada versão inclui somas de verificação SHA-256, uma lista de componentes de software CycloneDX (SBOM) e um relatório do conteúdo da compilação.
+
+- [Política de segurança](../SECURITY.md)
+- [Política de privacidade](../PRIVACY.md)
+- [Relatório de verificação de segurança](../SECURITY_REPORT.md)
+- [Resultados da análise VirusTotal — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+
+## Histórico de alterações
+
+| Versão | Principais alterações |
+|---|---|
+| 2.0.0 | Validação científica e testes abrangentes (em curso) |
+| 2.1.0 | Validação comparativa com implementações externas (em curso) |
+| 2.1.1 | Processamento científico por lotes |
+| 2.1.2 | Verificação de versões e segurança da distribuição |
 
 ## Contacto e sugestões
 

@@ -2,7 +2,7 @@
 
 **用于岩画研究的去相关拉伸 · Windows 11 x64**
 
-版本 2.0.0 · Ilya Starkov (Старков Илья)
+版本 2.1.2 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ DecoStretch 是一款利用去相关拉伸（Decorrelation Stretch）进行岩�
 
 ## 安装
 
-从 GitHub 的 Releases 下载最新版本并运行 DecoStretch-Setup-2.0.0.exe 安装程序。
+从 GitHub 的 Releases 下载最新版本并运行 DecoStretch-Setup-2.1.2.exe 安装程序。
 
 该软件无需单独安装 Python。拥有兼容 NVIDIA 显卡时，可选择安装 CUDA 组件。
 
@@ -177,6 +177,10 @@ DecoStretch 2.0.0 已通过内部数学与技术验证，包括 230 项自动化
 
 DecoStretch 可将处理参数保存为 JSON，并将统计指标和分析结果导出为 JSON、CSV 与 HTML。SHA-256 哈希可在重复计算时验证原图和处理图像的解码 RGB 像素是否一致。
 
+## 研究批量处理
+
+DecoStretch 可以按照统一的研究协议自动对一组照片执行全部 24 种模式的处理。程序以全分辨率 PNG 格式保存结果，计算定量指标，并生成 HTML、CSV 和 JSON 格式的比较报告。提供研究区域和背景的掩膜时，还会计算 CNR 和 SNR。
+
 ## 方法的局限性
 
 去相关拉伸可能增强噪声、天然沉积物、矿物包裹体和压缩伪影。仅凭处理结果无法确认颜料的化学成分、来源或年代。
@@ -186,13 +190,33 @@ DecoStretch 可将处理参数保存为 JSON，并将统计指标和分析结果
 在科学研究中使用 DecoStretch 时，请注明作者、软件名称、版本及处理参数。书目信息见 [CITATION.cff](../CITATION.cff)。
 
 示例：
-> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
 
 ## 许可证
 
 第三方库、数学变换来源和适用许可证的信息见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
 
 [许可证](../LICENSE.md)
+
+## 安全与隐私
+
+DecoStretch 在用户计算机上本地处理照片。
+
+从 2.1.2 版开始，每个发布版本均附带 SHA-256 校验和、CycloneDX 软件物料清单（SBOM）及构建内容报告。
+
+- [安全政策](../SECURITY.md)
+- [隐私政策](../PRIVACY.md)
+- [安全验证报告](../SECURITY_REPORT.md)
+- [VirusTotal 扫描结果 — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+
+## 更新历史
+
+| 版本 | 主要变更 |
+|---|---|
+| 2.0.0 | 科学验证与综合测试（进行中） |
+| 2.1.0 | 与外部实现的比较验证（进行中） |
+| 2.1.1 | 研究批量处理 |
+| 2.1.2 | 发布版本验证与分发安全 |
 
 ## 反馈
 

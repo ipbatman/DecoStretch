@@ -2,7 +2,7 @@
 
 **Étirement par décorrélation pour l’étude de l’art rupestre · Windows 11 x64**
 
-Version 2.0.0 · Ilya Starkov (Старков Илья)
+Version 2.1.2 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Français** · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ Pour les très grandes images, TIFF ou BigTIFF et un SSD ayant suffisamment d’
 
 ## Installation
 
-Téléchargez la version actuelle dans Releases sur GitHub et lancez l’installateur DecoStretch-Setup-2.0.0.exe.
+Téléchargez la version actuelle dans Releases sur GitHub et lancez l’installateur DecoStretch-Setup-2.1.2.exe.
 
 Le logiciel ne nécessite pas d’installation séparée de Python. Avec une carte graphique NVIDIA compatible, vous pouvez installer en option les composants CUDA.
 
@@ -177,6 +177,10 @@ DecoStretch 2.0.0 a passé une validation mathématique et technique interne com
 
 DecoStretch enregistre les paramètres de traitement en JSON et exporte les indicateurs statistiques et les résultats d’analyse en JSON, CSV et HTML. Les empreintes SHA-256 permettent de vérifier l’identité des pixels RGB décodés de l’original et du résultat lors de nouveaux calculs.
 
+## Traitement scientifique par lot
+
+DecoStretch permet de traiter automatiquement un ensemble de photographies dans les 24 modes selon un protocole de recherche commun. Le programme enregistre les résultats en PNG à pleine résolution, calcule des métriques quantitatives et génère des rapports comparatifs en HTML, CSV et JSON. Lorsque des masques des zones étudiées et du fond sont fournis, il calcule également le CNR et le SNR.
+
 ## Limites de la méthode
 
 L’étirement par décorrélation peut amplifier le bruit, les dépôts naturels, les inclusions minérales et les artefacts de compression. Les résultats du traitement seuls ne confirment ni la composition chimique, ni l’origine, ni l’âge d’un pigment.
@@ -186,13 +190,33 @@ L’étirement par décorrélation peut amplifier le bruit, les dépôts naturel
 Lorsque vous utilisez DecoStretch dans des travaux scientifiques, indiquez l’auteur, le nom du logiciel, sa version et les paramètres de traitement. Les informations bibliographiques figurent dans [CITATION.cff](../CITATION.cff).
 
 Exemple :
-> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
 
 ## Licences
 
 Les informations sur les bibliothèques tierces, les sources des transformations mathématiques et les licences applicables figurent dans [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 [Licence](../LICENSE.md)
+
+## Sécurité et confidentialité
+
+DecoStretch traite les photographies localement sur l’ordinateur de l’utilisateur.
+
+À partir de la version 2.1.2, chaque version est accompagnée de sommes de contrôle SHA-256, d’une nomenclature des composants logiciels CycloneDX (SBOM) et d’un rapport sur le contenu de la compilation.
+
+- [Politique de sécurité](../SECURITY.md)
+- [Politique de confidentialité](../PRIVACY.md)
+- [Rapport de vérification de la sécurité](../SECURITY_REPORT.md)
+- [Résultats de l’analyse VirusTotal — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+
+## Historique des modifications
+
+| Version | Principales modifications |
+|---|---|
+| 2.0.0 | Validation scientifique et tests complets (en cours) |
+| 2.1.0 | Validation comparative avec des implémentations externes (en cours) |
+| 2.1.1 | Traitement scientifique par lot |
+| 2.1.2 | Vérification des versions et sécurité de la distribution |
 
 ## Retours et contact
 

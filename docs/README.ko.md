@@ -2,7 +2,7 @@
 
 **암각화 연구를 위한 비상관 스트레칭 · Windows 11 x64**
 
-버전 2.0.0 · Ilya Starkov (Старков Илья)
+버전 2.1.2 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ DecoStretch는 비상관 스트레치(Decorrelation Stretch)를 이용한 암벽
 
 ## 설치
 
-GitHub의 Releases에서 최신 버전을 다운로드하고 DecoStretch-Setup-2.0.0.exe 설치 프로그램을 실행합니다.
+GitHub의 Releases에서 최신 버전을 다운로드하고 DecoStretch-Setup-2.1.2.exe 설치 프로그램을 실행합니다.
 
 별도의 Python 설치가 필요하지 않습니다. 호환되는 NVIDIA 그래픽 카드가 있으면 CUDA 구성 요소를 선택적으로 설치할 수 있습니다.
 
@@ -177,6 +177,10 @@ DecoStretch 2.0.0은 230개의 자동 검사, 24개 처리 모드 테스트, 200
 
 DecoStretch는 처리 설정을 JSON으로 저장하고 통계 지표와 분석 결과를 JSON, CSV 및 HTML로 내보낼 수 있습니다. SHA-256 해시로 계산을 반복할 때 원본과 처리 이미지의 디코딩된 RGB 픽셀이 동일한지 확인할 수 있습니다.
 
+## 연구용 일괄 처리
+
+DecoStretch는 통일된 연구 프로토콜에 따라 여러 사진을 24개 모드 모두에서 자동으로 처리합니다. 전체 해상도의 PNG 결과를 저장하고 정량적 지표를 계산하며 HTML, CSV, JSON 형식의 비교 보고서를 생성합니다. 연구 영역과 배경의 마스크를 제공하면 CNR과 SNR도 계산합니다.
+
 ## 방법의 한계
 
 비상관 스트레치는 노이즈, 자연 침착물, 광물 포유물 및 압축 아티팩트도 강화할 수 있습니다. 처리 결과만으로 안료의 화학적 구성, 기원 또는 연대를 확인할 수 없습니다.
@@ -186,13 +190,33 @@ DecoStretch는 처리 설정을 JSON으로 저장하고 통계 지표와 분석 
 과학 연구에서 DecoStretch를 사용하면 저자, 프로그램 이름, 버전 및 처리 설정을 명시하세요. 서지 정보는 [CITATION.cff](../CITATION.cff)에 있습니다.
 
 예:
-> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
 
 ## 라이선스
 
 타사 라이브러리, 수학적 변환의 출처 및 적용 라이선스 정보는 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)에 있습니다.
 
 [라이선스](../LICENSE.md)
+
+## 보안 및 개인정보 보호
+
+DecoStretch는 사용자의 컴퓨터에서 사진을 로컬로 처리합니다.
+
+2.1.2 버전부터 각 릴리스에는 SHA-256 체크섬, CycloneDX 소프트웨어 구성 목록(SBOM) 및 빌드 구성 보고서가 포함됩니다.
+
+- [보안 정책](../SECURITY.md)
+- [개인정보 보호 정책](../PRIVACY.md)
+- [보안 검증 보고서](../SECURITY_REPORT.md)
+- [VirusTotal 검사 결과 — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+
+## 변경 이력
+
+| 버전 | 주요 변경 사항 |
+|---|---|
+| 2.0.0 | 과학적 검증 및 종합 테스트 (진행 중) |
+| 2.1.0 | 외부 구현과의 비교 검증 (진행 중) |
+| 2.1.1 | 연구용 일괄 처리 |
+| 2.1.2 | 릴리스 검증 및 배포 보안 |
 
 ## 피드백
 

@@ -2,7 +2,7 @@
 
 **岩絵研究のための無相関化ストレッチ · Windows 11 x64**
 
-バージョン 2.0.0 · Ilya Starkov (Старков Илья)
+バージョン 2.1.2 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ DecoStretch は非相関ストレッチ（Decorrelation Stretch）による岩�
 
 ## インストール
 
-GitHub の Releases から最新版をダウンロードし、インストーラー DecoStretch-Setup-2.0.0.exe を実行します。
+GitHub の Releases から最新版をダウンロードし、インストーラー DecoStretch-Setup-2.1.2.exe を実行します。
 
 別途 Python をインストールする必要はありません。対応する NVIDIA グラフィックカードがあれば、CUDA コンポーネントを追加でインストールできます。
 
@@ -177,6 +177,10 @@ DecoStretch 2.0.0 は、230 項目の自動検証、24 種類の処理モード�
 
 DecoStretch は処理設定を JSON に保存し、統計指標と分析結果を JSON、CSV、HTML で出力できます。SHA-256 ハッシュにより、計算を繰り返した際に原画像と処理画像のデコード済み RGB 画素が一致するか確認できます。
 
+## 研究用一括処理
+
+DecoStretch は統一された研究プロトコルに基づき、複数の写真を全24モードで自動処理できます。結果をフル解像度の PNG として保存し、定量指標を計算して HTML、CSV、JSON 形式の比較レポートを生成します。研究対象領域と背景のマスクを指定すると、CNR と SNR も計算します。
+
 ## 手法の限界
 
 非相関ストレッチはノイズ、自然の付着物、鉱物包有物、圧縮アーティファクトも強調することがあります。処理結果だけで顔料の化学組成、由来、年代を確認することはできません。
@@ -186,13 +190,33 @@ DecoStretch は処理設定を JSON に保存し、統計指標と分析結果�
 学術研究で DecoStretch を使用する場合、著者、ソフトウェア名、バージョン、処理設定を記載してください。書誌情報は [CITATION.cff](../CITATION.cff) にあります。
 
 例：
-> Starkov, I. (2026). DecoStretch (Version 2.0.0) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
 
 ## ライセンス
 
 サードパーティライブラリ、数学的変換の出典、適用されるライセンスについては [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) を参照してください。
 
 [ライセンス](../LICENSE.md)
+
+## セキュリティとプライバシー
+
+DecoStretch はユーザーのコンピューター上で写真をローカル処理します。
+
+バージョン2.1.2以降、各リリースには SHA-256 チェックサム、CycloneDX ソフトウェア部品表（SBOM）、ビルド内容のレポートが付属します。
+
+- [セキュリティポリシー](../SECURITY.md)
+- [プライバシーポリシー](../PRIVACY.md)
+- [セキュリティ検証レポート](../SECURITY_REPORT.md)
+- [VirusTotal スキャン結果 — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+
+## 変更履歴
+
+| バージョン | 主な変更点 |
+|---|---|
+| 2.0.0 | 科学的検証と包括的テスト（進行中） |
+| 2.1.0 | 外部実装との比較検証（進行中） |
+| 2.1.1 | 研究用一括処理 |
+| 2.1.2 | リリースの検証と配布のセキュリティ |
 
 ## フィードバック
 
