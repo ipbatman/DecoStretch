@@ -2,7 +2,7 @@
 
 **Étirement par décorrélation pour l’étude de l’art rupestre · Windows 11 x64**
 
-Version 2.1.2 · Ilya Starkov (Старков Илья)
+Version 2.3.5 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Français** · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ Pour les très grandes images, TIFF ou BigTIFF et un SSD ayant suffisamment d’
 
 ## Installation
 
-Téléchargez la version actuelle dans Releases sur GitHub et lancez l’installateur DecoStretch-Setup-2.1.2.exe.
+Téléchargez la version actuelle dans Releases sur GitHub et lancez l’installateur DecoStretch-Setup-2.3.5.exe.
 
 Le logiciel ne nécessite pas d’installation séparée de Python. Avec une carte graphique NVIDIA compatible, vous pouvez installer en option les composants CUDA.
 
@@ -67,7 +67,7 @@ Pour les modes à matrices fixes, le programme utilise des coefficients prédéf
 | Normalisation des canaux | Prend en compte la dispersion relative des canaux lors de la construction de la matrice de corrélation. Obligatoire dans ASTER. |
 | Pleine résolution | Analyse et traite l’image originale sans la réduire pour l’aperçu. |
 
-L’écart type cible ne doit pas être considéré comme une variance garantie des canaux RGB finaux sur huit bits : la régularisation, l’intensité, la transformation inverse et la limitation de la gamme de couleurs l’influencent.
+L’écart-type cible ne garantit pas l’écart-type spécifié des canaux RGB finaux sur huit bits : la régularisation, l’intensité, la conversion inverse et l’écrêtage du gamut influencent le résultat.
 
 ## Correction de l’image
 
@@ -108,7 +108,7 @@ Avec une carte NVIDIA compatible et CuPy, le calcul sur GPU est disponible. Si l
 1. Ouvrez la photographie originale.
 2. Commencez par LAB ou RGB, puis comparez les profils spécialisés pour la teinte de pigment supposée.
 3. Ajustez l’intensité, l’écart cible et la réduction du bruit. Si nécessaire, utilisez la correction de l’éclairage.
-4. Comparez le résultat à l’original
+4. Comparez le résultat à l’original.
 
 Le zoom synchronisé permet de comparer les mêmes zones. La molette agrandit ou réduit l’image, le glissement la déplace et le bouton droit rétablit l’échelle adaptée à la fenêtre.
 
@@ -173,6 +173,8 @@ DecoStretch 2.0.0 a passé une validation mathématique et technique interne com
 - [Protocole de validation scientifique](VALIDATION.md)
 - [Résultats des vérifications automatisées](validation-results/DecoStretch-2.0.0-suite.html)
 
+La validation scientifique indépendante se poursuit. Les vérifications techniques internes ne remplacent pas l’évaluation des résultats par des spécialistes.
+
 ## Reproductibilité des recherches
 
 DecoStretch enregistre les paramètres de traitement en JSON et exporte les indicateurs statistiques et les résultats d’analyse en JSON, CSV et HTML. Les empreintes SHA-256 permettent de vérifier l’identité des pixels RGB décodés de l’original et du résultat lors de nouveaux calculs.
@@ -190,7 +192,7 @@ L’étirement par décorrélation peut amplifier le bruit, les dépôts naturel
 Lorsque vous utilisez DecoStretch dans des travaux scientifiques, indiquez l’auteur, le nom du logiciel, sa version et les paramètres de traitement. Les informations bibliographiques figurent dans [CITATION.cff](../CITATION.cff).
 
 Exemple :
-> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.3.5) [Computer software].
 
 ## Licences
 
@@ -207,7 +209,7 @@ DecoStretch traite les photographies localement sur l’ordinateur de l’utilis
 - [Politique de sécurité](../SECURITY.md)
 - [Politique de confidentialité](../PRIVACY.md)
 - [Rapport de vérification de la sécurité](../SECURITY_REPORT.md)
-- [Résultats de l’analyse VirusTotal — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+- [Résultats de l’analyse VirusTotal — 2.3.5 · 0/65](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
 
 ## Historique des modifications
 
@@ -217,6 +219,15 @@ DecoStretch traite les photographies localement sur l’ordinateur de l’utilis
 | 2.1.0 | Validation comparative avec des implémentations externes (en cours) |
 | 2.1.1 | Traitement scientifique par lot |
 | 2.1.2 | Vérification des versions et sécurité de la distribution |
+| 2.3.5 | Sélection automatique des profils<br>Sélection de région pour l’analyse automatique, zoom et déplacement des résultats<br>Vue comparative, planches-contact et cartes des différences<br>Interface compacte<br>Menus Aide et Affichage simplifiés ; défilement corrigé |
+
+Comparez jusqu’à six résultats par page avec zoom et déplacement synchronisés. Exportez des planches-contact et des cartes de ΔE00 ou de différences absolues RGB. [Instructions](COMPARISON.md).
+
+## Sélection automatique des profils
+
+Les 24 profils sont classés sur un aperçu selon l’objectif de recherche. Les cinq premiers sont mis en évidence. Des masques facultatifs permettent d’évaluer le CNR. Le profil choisi peut être appliqué en pleine résolution et le classement exporté. Le score heuristique exige une vérification visuelle.
+
+- [Sélection automatique des profils](AUTO_SELECTION.md)
 
 ## Retours et contact
 

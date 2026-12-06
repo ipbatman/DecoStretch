@@ -2,7 +2,7 @@
 
 **Decorrelation stretch for rock art research · Windows 11 x64**
 
-Version 2.1.2 · Ilya Starkov (Старков Илья)
+Version 2.3.5 · Ilya Starkov (Старков Илья)
 
 [Русский](docs/README.ru.md) · **English** · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Português (Brasil)](docs/README.pt-BR.md) · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [हिन्दी](docs/README.hi.md)
 
@@ -38,7 +38,7 @@ For very large images, TIFF or BigTIFF and an SSD with sufficient free space are
 
 ## Installation
 
-Download the latest version from Releases on GitHub and run the DecoStretch-Setup-2.1.2.exe installer.
+Download the latest version from Releases on GitHub and run the DecoStretch-Setup-2.3.5.exe installer.
 
 The application does not require a separate Python installation. With a compatible NVIDIA graphics card, CUDA components can be installed optionally.
 
@@ -67,7 +67,7 @@ For fixed-matrix modes, the application uses predefined coefficients instead of 
 | Channel normalization | Accounts for relative channel spread when constructing the correlation matrix. Mandatory in ASTER. |
 | Full resolution | Analyzes and processes the original frame without reducing it for preview. |
 
-The target standard deviation should not be interpreted as a guaranteed variance of the final eight-bit RGB channels: regularization, strength, inverse transformation and gamut clipping affect it.
+The target standard deviation does not guarantee the specified standard deviation of the final eight-bit RGB channels: regularization, strength, inverse conversion and gamut clipping affect the result.
 
 ## Image correction
 
@@ -108,7 +108,7 @@ With a compatible NVIDIA graphics card and CuPy, GPU computation is available. I
 1. Open the original photograph.
 2. Start with LAB or RGB, then compare specialized profiles for the suspected pigment hue.
 3. Adjust strength, target deviation and noise suppression. Use illumination correction if necessary.
-4. Compare the result with the original
+4. Compare the result with the original.
 
 Synchronized zoom makes it possible to compare the same areas. The mouse wheel zooms in or out, dragging pans the image, and the right mouse button resets the scale to fit the window.
 
@@ -173,6 +173,8 @@ DecoStretch 2.0.0 has undergone internal mathematical and technical validation, 
 - [Scientific validation protocol](docs/VALIDATION.md)
 - [Automated check results](docs/validation-results/DecoStretch-2.0.0-suite.html)
 
+Independent scientific validation is ongoing. Internal technical checks do not replace expert assessment of the results.
+
 ## Research reproducibility
 
 DecoStretch saves processing settings in JSON and exports statistical indicators and analysis results in JSON, CSV and HTML. SHA-256 hashes make it possible to verify the identity of decoded RGB pixels in the original and processed images when repeating the computations.
@@ -190,7 +192,7 @@ Decorrelation stretch can amplify noise, natural deposits, mineral inclusions an
 When using DecoStretch in scientific work, specify the author, application name, version and processing settings. Bibliographic information is provided in [CITATION.cff](CITATION.cff).
 
 Example:
-> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.3.5) [Computer software].
 
 ## Licenses
 
@@ -207,7 +209,7 @@ Starting with version 2.1.2, each release includes SHA-256 checksums, a CycloneD
 - [Security policy](SECURITY.md)
 - [Privacy policy](PRIVACY.md)
 - [Security verification report](SECURITY_REPORT.md)
-- [VirusTotal scan results — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+- [VirusTotal scan results — 2.3.5 · 0/65](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
 
 ## Changelog
 
@@ -217,6 +219,15 @@ Starting with version 2.1.2, each release includes SHA-256 checksums, a CycloneD
 | 2.1.0 | Comparative validation against external implementations (in progress) |
 | 2.1.1 | Research batch processing |
 | 2.1.2 | Release verification and distribution security |
+| 2.3.5 | Automatic profile selection<br>Region selection in automatic analysis; zoom and pan of results<br>Comparative view, contact sheets and difference maps<br>Compact interface<br>Simplified Help and View menus; bounded settings scrolling |
+
+Compare up to six results per page with synchronized zoom and pan. Export contact sheets and maps of CIEDE2000 or absolute RGB differences. See [comparative view](docs/COMPARISON.md).
+
+## Automatic profile selection
+
+All 24 profiles are ranked on a preview for a selected research goal; the top five are highlighted. Optional masks enable CNR scoring. Apply a selected profile at full resolution or export the ranking. Scores are heuristic and require visual verification.
+
+- [Automatic profile selection](docs/AUTO_SELECTION.md)
 
 ## Feedback
 

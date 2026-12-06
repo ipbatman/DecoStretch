@@ -2,7 +2,7 @@
 
 **Expansión por decorrelación para el estudio del arte rupestre · Windows 11 x64**
 
-Versión 2.1.2 · Ilya Starkov (Старков Илья)
+Versión 2.3.5 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · **Español** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ Para imágenes muy grandes, se recomienda TIFF o BigTIFF y un SSD con suficiente
 
 ## Instalación
 
-Descarga la última versión en Releases de GitHub y ejecuta el instalador DecoStretch-Setup-2.1.2.exe.
+Descarga la última versión en Releases de GitHub y ejecuta el instalador DecoStretch-Setup-2.3.5.exe.
 
 El programa no requiere instalar Python por separado. Con una tarjeta gráfica NVIDIA compatible, se pueden instalar opcionalmente los componentes CUDA.
 
@@ -67,7 +67,7 @@ En los modos de matriz fija, el programa utiliza coeficientes predefinidos en lu
 | Normalización de canales | Tiene en cuenta la dispersión relativa de los canales al construir la matriz de correlación. Obligatoria en ASTER. |
 | Resolución completa | Analiza y procesa la imagen original sin reducirla para la vista previa. |
 
-La desviación estándar objetivo no debe interpretarse como una varianza garantizada de los canales RGB finales de ocho bits: influyen en ella la regularización, la intensidad, la transformación inversa y la limitación de la gama cromática.
+La desviación estándar objetivo no garantiza la desviación estándar especificada en los canales RGB finales de ocho bits: la regularización, la intensidad, la conversión inversa y el recorte de la gama de colores afectan al resultado.
 
 ## Corrección de imagen
 
@@ -108,7 +108,7 @@ Con una tarjeta NVIDIA compatible y CuPy se puede calcular en GPU. Si falta memo
 1. Abre la fotografía original.
 2. Empieza con LAB o RGB y compara luego los perfiles especializados para el tono de pigmento supuesto.
 3. Ajusta intensidad, desviación objetivo y supresión de ruido. Si es necesario, utiliza la corrección de iluminación.
-4. Compara el resultado con el original
+4. Compara el resultado con el original.
 
 El zoom sincronizado permite comparar las mismas zonas. La rueda amplía o reduce la imagen, arrastrar la desplaza y el botón derecho restablece la escala para ajustarla a la ventana.
 
@@ -173,6 +173,8 @@ DecoStretch 2.0.0 ha superado una validación matemática y técnica interna que
 - [Protocolo de validación científica](VALIDATION.md)
 - [Resultados de pruebas automáticas](validation-results/DecoStretch-2.0.0-suite.html)
 
+La validación científica independiente continúa. Las comprobaciones técnicas internas no sustituyen la evaluación de los resultados por especialistas.
+
 ## Reproducibilidad de la investigación
 
 DecoStretch permite guardar ajustes de procesamiento en JSON y exportar estadísticas y resultados de análisis en JSON, CSV y HTML. Los hashes SHA-256 permiten verificar la identidad de los píxeles RGB decodificados del original y del resultado al repetir los cálculos.
@@ -190,7 +192,7 @@ El estiramiento por decorrelación puede amplificar ruido, depósitos naturales,
 Al utilizar DecoStretch en trabajos científicos, indica autor, nombre del programa, versión y ajustes de procesamiento. Los datos bibliográficos figuran en [CITATION.cff](../CITATION.cff).
 
 Ejemplo:
-> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.3.5) [Computer software].
 
 ## Licencias
 
@@ -207,7 +209,7 @@ A partir de la versión 2.1.2, cada versión incluye sumas de comprobación SHA-
 - [Política de seguridad](../SECURITY.md)
 - [Política de privacidad](../PRIVACY.md)
 - [Informe de verificación de seguridad](../SECURITY_REPORT.md)
-- [Resultados del análisis de VirusTotal — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+- [Resultados del análisis de VirusTotal — 2.3.5 · 0/65](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
 
 ## Historial de cambios
 
@@ -217,6 +219,15 @@ A partir de la versión 2.1.2, cada versión incluye sumas de comprobación SHA-
 | 2.1.0 | Validación comparativa con implementaciones externas (en curso) |
 | 2.1.1 | Procesamiento de investigación por lotes |
 | 2.1.2 | Verificación de versiones y seguridad de distribución |
+| 2.3.5 | Selección automática de perfiles<br>Selección de región para el análisis automático, zoom y desplazamiento de resultados<br>Vista comparativa, hojas de contacto y mapas de diferencias<br>Interfaz compacta<br>Menús de ayuda y vista simplificados; desplazamiento corregido |
+
+Compare hasta seis resultados por página con zoom y desplazamiento sincronizados. Exporte hojas de contacto y mapas de ΔE00 o de diferencias absolutas RGB. [Instrucciones](COMPARISON.md).
+
+## Selección automática de perfiles
+
+Se clasifican los 24 perfiles sobre una vista previa según el objetivo de investigación. Se destacan los cinco primeros. Las máscaras opcionales permiten evaluar CNR. El perfil seleccionado se aplica a resolución completa y la clasificación se puede exportar. La puntuación heurística requiere verificación visual.
+
+- [Selección automática de perfiles](AUTO_SELECTION.md)
 
 ## Contacto
 

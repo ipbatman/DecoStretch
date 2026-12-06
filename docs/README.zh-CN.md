@@ -2,7 +2,7 @@
 
 **用于岩画研究的去相关拉伸 · Windows 11 x64**
 
-版本 2.1.2 · Ilya Starkov (Старков Илья)
+版本 2.3.5 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ DecoStretch 是一款利用去相关拉伸（Decorrelation Stretch）进行岩�
 
 ## 安装
 
-从 GitHub 的 Releases 下载最新版本并运行 DecoStretch-Setup-2.1.2.exe 安装程序。
+从 GitHub 的 Releases 下载最新版本并运行 DecoStretch-Setup-2.3.5.exe 安装程序。
 
 该软件无需单独安装 Python。拥有兼容 NVIDIA 显卡时，可选择安装 CUDA 组件。
 
@@ -67,7 +67,7 @@ DecoStretch 是一款利用去相关拉伸（Decorrelation Stretch）进行岩�
 | 通道归一化 | 构建相关矩阵时考虑通道的相对离散程度。ASTER 模式必须启用。 |
 | 全分辨率 | 分析和处理原始画面，不为预览缩小图像。 |
 
-目标标准差不应理解为最终八位 RGB 通道的保证方差；正则化、强度、逆变换和色域限制都会影响它。
+目标标准差不能保证最终八位 RGB 通道具有指定的标准差：正则化、强度、逆变换和色域裁剪都会影响结果。
 
 ## 图像校正
 
@@ -108,7 +108,7 @@ DecoStretch 使用两遍分块处理。第一遍计算统一的全局统计量�
 1. 打开原始照片。
 2. 从 LAB 或 RGB 开始，然后比较针对推测颜料色调的专用配置。
 3. 调整强度、目标偏差和降噪。必要时使用光照校正。
-4. 将结果与原图比较
+4. 将结果与原图比较.
 
 同步缩放可以对比相同区域。鼠标滚轮放大或缩小图像，拖动可移动图像，右键将缩放重置为适应窗口。
 
@@ -173,6 +173,8 @@ DecoStretch 2.0.0 已通过内部数学与技术验证，包括 230 项自动化
 - [科学验证协议](VALIDATION.md)
 - [自动化检查结果](validation-results/DecoStretch-2.0.0-suite.html)
 
+独立科学验证仍在进行中。内部技术检查不能代替专家对结果的评估。
+
 ## 研究可复现性
 
 DecoStretch 可将处理参数保存为 JSON，并将统计指标和分析结果导出为 JSON、CSV 与 HTML。SHA-256 哈希可在重复计算时验证原图和处理图像的解码 RGB 像素是否一致。
@@ -190,7 +192,7 @@ DecoStretch 可以按照统一的研究协议自动对一组照片执行全部 2
 在科学研究中使用 DecoStretch 时，请注明作者、软件名称、版本及处理参数。书目信息见 [CITATION.cff](../CITATION.cff)。
 
 示例：
-> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.3.5) [Computer software].
 
 ## 许可证
 
@@ -207,7 +209,7 @@ DecoStretch 在用户计算机上本地处理照片。
 - [安全政策](../SECURITY.md)
 - [隐私政策](../PRIVACY.md)
 - [安全验证报告](../SECURITY_REPORT.md)
-- [VirusTotal 扫描结果 — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+- [VirusTotal 扫描结果 — 2.3.5 · 0/65](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
 
 ## 更新历史
 
@@ -217,6 +219,15 @@ DecoStretch 在用户计算机上本地处理照片。
 | 2.1.0 | 与外部实现的比较验证（进行中） |
 | 2.1.1 | 研究批量处理 |
 | 2.1.2 | 发布版本验证与分发安全 |
+| 2.3.5 | 自动选择模式<br>自动分析区域选择、结果缩放和平移<br>对比查看、联系表与差异图<br>紧凑界面<br>简化帮助和视图菜单，修复设置滚动 |
+
+每页可同时比较最多六个结果，并同步缩放和平移。可导出联系表以及 ΔE00 或 RGB 绝对差异图。[使用说明](COMPARISON.md)。
+
+## 自动选择模式
+
+根据研究目标对预览图像的全部 24 种模式进行排名，突出显示前五名。可选掩膜支持 CNR 评分。可将所选模式应用于全分辨率图像或导出排名。启发式评分需要目视验证。
+
+- [自动选择模式](AUTO_SELECTION.md)
 
 ## 反馈
 

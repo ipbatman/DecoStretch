@@ -2,7 +2,7 @@
 
 **Dekorrelationsstreckung zur Erforschung von Felskunst · Windows 11 x64**
 
-Version 2.1.2 · Ilya Starkov (Старков Илья)
+Version 2.3.5 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ Für sehr große Bilder werden TIFF oder BigTIFF sowie eine SSD mit ausreichend 
 
 ## Installation
 
-Laden Sie die aktuelle Version unter Releases auf GitHub herunter und starten Sie das Installationsprogramm DecoStretch-Setup-2.1.2.exe.
+Laden Sie die aktuelle Version unter Releases auf GitHub herunter und starten Sie das Installationsprogramm DecoStretch-Setup-2.3.5.exe.
 
 Für das Programm ist keine separate Python-Installation erforderlich. Bei einer kompatiblen NVIDIA-Grafikkarte können CUDA-Komponenten zusätzlich installiert werden.
 
@@ -67,7 +67,7 @@ Für Modi mit festen Matrizen verwendet das Programm vordefinierte Koeffizienten
 | Kanalnormalisierung | Berücksichtigt die relative Streuung der Kanäle bei der Berechnung der Korrelationsmatrix. In ASTER obligatorisch. |
 | Volle Auflösung | Analysiert und verarbeitet das Originalbild ohne Verkleinerung für die Vorschau. |
 
-Die Zielstandardabweichung ist nicht als garantierte Varianz der endgültigen 8-Bit-RGB-Kanäle zu verstehen: Regularisierung, Intensität, Rücktransformation und Farbraumbegrenzung beeinflussen sie.
+Die Zielstandardabweichung garantiert keine entsprechende Standardabweichung der endgültigen 8-Bit-RGB-Kanäle: Regularisierung, Intensität, Rücktransformation und Farbraumbegrenzung beeinflussen das Ergebnis.
 
 ## Bildkorrektur
 
@@ -108,7 +108,7 @@ Mit einer kompatiblen NVIDIA-Grafikkarte und CuPy sind GPU-Berechnungen möglich
 1. Öffnen Sie das Originalfoto.
 2. Beginnen Sie mit LAB oder RGB und vergleichen Sie anschließend spezialisierte Profile für den vermuteten Pigmentfarbton.
 3. Stellen Sie Intensität, Zielabweichung und Rauschunterdrückung ein. Verwenden Sie bei Bedarf die Beleuchtungskorrektur.
-4. Vergleichen Sie das Ergebnis mit dem Original
+4. Vergleichen Sie das Ergebnis mit dem Original.
 
 Synchrones Zoomen ermöglicht den Vergleich derselben Bereiche. Das Mausrad vergrößert oder verkleinert, Ziehen verschiebt das Bild, und die rechte Maustaste setzt den Maßstab auf Fenstergröße zurück.
 
@@ -173,6 +173,8 @@ DecoStretch 2.0.0 hat eine interne mathematische und technische Validierung durc
 - [Protokoll der wissenschaftlichen Validierung](VALIDATION.md)
 - [Ergebnisse der automatisierten Prüfungen](validation-results/DecoStretch-2.0.0-suite.html)
 
+Die unabhängige wissenschaftliche Validierung läuft weiter. Interne technische Prüfungen ersetzen keine fachliche Bewertung der Ergebnisse.
+
 ## Reproduzierbarkeit der Forschung
 
 DecoStretch speichert Verarbeitungseinstellungen in JSON und exportiert statistische Kennzahlen und Analyseergebnisse in JSON, CSV und HTML. SHA-256-Prüfsummen ermöglichen die Überprüfung der Identität dekodierter RGB-Pixel von Original und verarbeitetem Bild bei wiederholten Berechnungen.
@@ -190,7 +192,7 @@ Dekorrelationsstreckung kann Rauschen, natürliche Beläge, mineralische Einschl
 Geben Sie bei wissenschaftlicher Nutzung von DecoStretch Autor, Programmname, Version und Verarbeitungseinstellungen an. Bibliografische Angaben stehen in [CITATION.cff](../CITATION.cff).
 
 Beispiel:
-> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.3.5) [Computer software].
 
 ## Lizenzen
 
@@ -207,7 +209,7 @@ Ab Version 2.1.2 enthält jedes Release SHA-256-Prüfsummen, eine Software-Stüc
 - [Sicherheitsrichtlinie](../SECURITY.md)
 - [Datenschutzrichtlinie](../PRIVACY.md)
 - [Sicherheitsprüfbericht](../SECURITY_REPORT.md)
-- [VirusTotal-Prüfergebnisse — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+- [VirusTotal-Prüfergebnisse — 2.3.5 · 0/65](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
 
 ## Änderungsverlauf
 
@@ -217,6 +219,15 @@ Ab Version 2.1.2 enthält jedes Release SHA-256-Prüfsummen, eine Software-Stüc
 | 2.1.0 | Vergleichende Validierung mit externen Implementierungen (laufend) |
 | 2.1.1 | Forschungs-Stapelverarbeitung |
 | 2.1.2 | Release-Überprüfbarkeit und Sicherheit der Verteilung |
+| 2.3.5 | Automatische Profilwahl<br>Bereichsauswahl für die automatische Analyse, Zoomen und Verschieben der Ergebnisse<br>Vergleichsansicht, Kontaktbögen und Differenzkarten<br>Kompakte Oberfläche<br>Vereinfachte Hilfe- und Ansichtsmenüs; korrigiertes Scrollen |
+
+Vergleichen Sie bis zu sechs Ergebnisse pro Seite mit synchronisiertem Zoom und Verschieben. Exportieren Sie Kontaktbögen und Karten für ΔE00 oder absolute RGB-Differenzen. [Anleitung](COMPARISON.md).
+
+## Automatische Profilwahl
+
+Alle 24 Profile werden anhand einer Vorschau und des Forschungsziels bewertet. Die ersten fünf werden hervorgehoben. Optionale Masken ermöglichen CNR. Gewählte Profile lassen sich in voller Auflösung anwenden; die Rangfolge ist exportierbar. Die heuristische Bewertung erfordert visuelle Prüfung.
+
+- [Automatische Profilwahl](AUTO_SELECTION.md)
 
 ## Rückmeldungen
 

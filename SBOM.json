@@ -1,15 +1,15 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:0c45f19c-5eba-4efe-a4e0-a1b44c4a338f",
+  "serialNumber": "urn:uuid:25918187-8aa5-44c1-8256-abadf5f4ffbc",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-05T10:15:39.389822+00:00",
+    "timestamp": "2026-12-06T14:47:58.218771+00:00",
     "component": {
       "type": "application",
       "name": "DecoStretch",
-      "version": "2.1.2",
-      "bom-ref": "decostretch:2.1.2"
+      "version": "2.3.5",
+      "bom-ref": "decostretch:2.3.5"
     },
     "properties": [
       {

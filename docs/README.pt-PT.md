@@ -2,7 +2,7 @@
 
 **Expansão por decorrelação para investigação de arte rupestre · Windows 11 x64**
 
-Versão 2.1.2 · Ilya Starkov (Старков Илья)
+Versão 2.3.5 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Português (Portugal)** · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ Para imagens muito grandes, recomenda-se TIFF ou BigTIFF e SSD com espaço livre
 
 ## Instalação
 
-Descarregue a versão atual em Releases no GitHub e execute o instalador DecoStretch-Setup-2.1.2.exe.
+Descarregue a versão atual em Releases no GitHub e execute o instalador DecoStretch-Setup-2.3.5.exe.
 
 O programa não requer uma instalação separada de Python. Com uma placa gráfica NVIDIA compatível, pode instalar adicionalmente os componentes CUDA.
 
@@ -67,7 +67,7 @@ Nos modos de matriz fixa, o programa utiliza coeficientes predefinidos em vez de
 | Normalização dos canais | Considera a dispersão relativa dos canais na construção da matriz de correlação. Obrigatória em ASTER. |
 | Resolução total | Analisa e processa a imagem original sem redução para pré-visualização. |
 
-O desvio-padrão alvo não deve ser interpretado como uma variância garantida dos canais RGB finais de oito bits: é influenciado pela regularização, intensidade, transformação inversa e limitação da gama cromática.
+O desvio-padrão alvo não garante o desvio-padrão especificado dos canais RGB finais de oito bits: a regularização, a intensidade, a conversão inversa e o recorte da gama de cores influenciam o resultado.
 
 ## Correção da imagem
 
@@ -108,7 +108,7 @@ Com uma placa gráfica NVIDIA compatível e CuPy, o cálculo na GPU está dispon
 1. Abra a fotografia original.
 2. Comece com LAB ou RGB e compare depois os perfis especializados para o matiz presumido do pigmento.
 3. Ajuste a intensidade, o desvio alvo e a supressão de ruído. Se necessário, utilize a correção da iluminação.
-4. Compare o resultado com o original
+4. Compare o resultado com o original.
 
 O zoom sincronizado permite comparar as mesmas áreas. A roda do rato amplia ou reduz a imagem, arrastar desloca-a e o botão direito repõe a escala para a ajustar à janela.
 
@@ -173,6 +173,8 @@ O DecoStretch 2.0.0 passou por uma validação matemática e técnica interna qu
 - [Protocolo de validação científica](VALIDATION.md)
 - [Resultados das verificações automatizadas](validation-results/DecoStretch-2.0.0-suite.html)
 
+A validação científica independente continua. As verificações técnicas internas não substituem a avaliação dos resultados por especialistas.
+
 ## Reprodutibilidade da investigação
 
 O DecoStretch permite guardar definições de processamento em JSON e exportar indicadores estatísticos e resultados de análise em JSON, CSV e HTML. Os hashes SHA-256 permitem verificar a identidade dos píxeis RGB descodificados das imagens original e processada quando se repetem os cálculos.
@@ -190,7 +192,7 @@ A expansão por decorrelação pode reforçar ruído, depósitos naturais, inclu
 Ao utilizar o DecoStretch em trabalhos científicos, indique o autor, nome do programa, versão e definições de processamento. A informação bibliográfica encontra-se em [CITATION.cff](../CITATION.cff).
 
 Exemplo:
-> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.3.5) [Computer software].
 
 ## Licenças
 
@@ -207,7 +209,7 @@ A partir da versão 2.1.2, cada versão inclui somas de verificação SHA-256, u
 - [Política de segurança](../SECURITY.md)
 - [Política de privacidade](../PRIVACY.md)
 - [Relatório de verificação de segurança](../SECURITY_REPORT.md)
-- [Resultados da análise VirusTotal — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+- [Resultados da análise VirusTotal — 2.3.5 · 0/65](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
 
 ## Histórico de alterações
 
@@ -217,6 +219,15 @@ A partir da versão 2.1.2, cada versão inclui somas de verificação SHA-256, u
 | 2.1.0 | Validação comparativa com implementações externas (em curso) |
 | 2.1.1 | Processamento científico por lotes |
 | 2.1.2 | Verificação de versões e segurança da distribuição |
+| 2.3.5 | Seleção automática de perfis<br>Seleção de região para análise automática, zoom e deslocamento dos resultados<br>Vista comparativa, folhas de contacto e mapas de diferenças<br>Interface compacta<br>Menus Ajuda e Vista simplificados; deslocamento corrigido |
+
+Compare até seis resultados por página com zoom e deslocamento sincronizados. Exporte folhas de contacto e mapas de ΔE00 ou de diferenças absolutas RGB. [Instruções](COMPARISON.md).
+
+## Seleção automática de perfis
+
+Os 24 perfis são classificados numa pré-visualização segundo o objetivo de investigação. Os cinco primeiros são destacados. Máscaras opcionais permitem avaliar CNR. O perfil escolhido pode ser aplicado em resolução total e a classificação exportada. A avaliação heurística exige verificação visual.
+
+- [Seleção automática de perfis](AUTO_SELECTION.md)
 
 ## Contacto e sugestões
 

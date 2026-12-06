@@ -2,7 +2,7 @@
 
 **암각화 연구를 위한 비상관 스트레칭 · Windows 11 x64**
 
-버전 2.1.2 · Ilya Starkov (Старков Илья)
+버전 2.3.5 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [हिन्दी](README.hi.md)
 
@@ -38,7 +38,7 @@ DecoStretch는 비상관 스트레치(Decorrelation Stretch)를 이용한 암벽
 
 ## 설치
 
-GitHub의 Releases에서 최신 버전을 다운로드하고 DecoStretch-Setup-2.1.2.exe 설치 프로그램을 실행합니다.
+GitHub의 Releases에서 최신 버전을 다운로드하고 DecoStretch-Setup-2.3.5.exe 설치 프로그램을 실행합니다.
 
 별도의 Python 설치가 필요하지 않습니다. 호환되는 NVIDIA 그래픽 카드가 있으면 CUDA 구성 요소를 선택적으로 설치할 수 있습니다.
 
@@ -67,7 +67,7 @@ GitHub의 Releases에서 최신 버전을 다운로드하고 DecoStretch-Setup-2
 | 채널 정규화 | 상관행렬을 구성할 때 채널의 상대적 분산을 고려합니다. ASTER에서는 필수입니다. |
 | 전체 해상도 | 미리보기를 위해 축소하지 않고 원본 프레임을 분석하고 처리합니다. |
 
-목표 표준편차를 최종 8비트 RGB 채널의 분산을 보장하는 값으로 해석해서는 안 됩니다. 정규화, 강도, 역변환 및 색역 제한의 영향을 받습니다.
+목표 표준편차는 최종 8비트 RGB 채널의 표준편차가 지정한 값이 됨을 보장하지 않습니다. 정규화, 강도, 역변환 및 색역 클리핑이 결과에 영향을 줍니다.
 
 ## 이미지 보정
 
@@ -108,7 +108,7 @@ DecoStretch는 두 번의 블록 처리를 사용합니다. 첫 번째 단계에
 1. 원본 사진을 엽니다.
 2. LAB 또는 RGB로 시작한 뒤 예상하는 안료 색조에 맞춘 특수 프로필을 비교합니다.
 3. 강도, 목표 편차 및 노이즈 억제를 조정합니다. 필요하면 조명 보정을 사용합니다.
-4. 결과를 원본과 비교합니다
+4. 결과를 원본과 비교합니다.
 
 동기화된 확대/축소로 동일한 영역을 비교할 수 있습니다. 마우스 휠로 확대 또는 축소하고, 드래그하여 이동하며, 오른쪽 버튼으로 창에 맞는 배율로 되돌립니다.
 
@@ -173,6 +173,8 @@ DecoStretch 2.0.0은 230개의 자동 검사, 24개 처리 모드 테스트, 200
 - [과학적 검증 프로토콜](VALIDATION.md)
 - [자동 검사 결과](validation-results/DecoStretch-2.0.0-suite.html)
 
+독립적인 과학적 검증은 진행 중입니다. 내부 기술 검사는 전문가의 결과 평가를 대신하지 않습니다.
+
 ## 연구 재현성
 
 DecoStretch는 처리 설정을 JSON으로 저장하고 통계 지표와 분석 결과를 JSON, CSV 및 HTML로 내보낼 수 있습니다. SHA-256 해시로 계산을 반복할 때 원본과 처리 이미지의 디코딩된 RGB 픽셀이 동일한지 확인할 수 있습니다.
@@ -190,7 +192,7 @@ DecoStretch는 통일된 연구 프로토콜에 따라 여러 사진을 24개 �
 과학 연구에서 DecoStretch를 사용하면 저자, 프로그램 이름, 버전 및 처리 설정을 명시하세요. 서지 정보는 [CITATION.cff](../CITATION.cff)에 있습니다.
 
 예:
-> Starkov, I. (2026). DecoStretch (Version 2.1.2) [Computer software].
+> Starkov, I. (2026). DecoStretch (Version 2.3.5) [Computer software].
 
 ## 라이선스
 
@@ -207,7 +209,7 @@ DecoStretch는 사용자의 컴퓨터에서 사진을 로컬로 처리합니다.
 - [보안 정책](../SECURITY.md)
 - [개인정보 보호 정책](../PRIVACY.md)
 - [보안 검증 보고서](../SECURITY_REPORT.md)
-- [VirusTotal 검사 결과 — 0/66](https://www.virustotal.com/gui/file/ebbce4127c24545639dbe0cb9c885003b8fb8fc110fa5400a14525e9af5b2fed/detection)
+- [VirusTotal 검사 결과 — 2.3.5 · 0/65](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
 
 ## 변경 이력
 
@@ -217,6 +219,15 @@ DecoStretch는 사용자의 컴퓨터에서 사진을 로컬로 처리합니다.
 | 2.1.0 | 외부 구현과의 비교 검증 (진행 중) |
 | 2.1.1 | 연구용 일괄 처리 |
 | 2.1.2 | 릴리스 검증 및 배포 보안 |
+| 2.3.5 | 자동 프로필 선택<br>자동 분석 영역 선택, 결과 확대 및 이동<br>비교 보기, 콘택트 시트, 차이 지도<br>간결한 인터페이스<br>도움말 및 보기 메뉴 간소화, 설정 스크롤 수정 |
+
+페이지당 최대 6개 결과를 동기화된 확대 및 이동으로 비교합니다. 콘택트 시트와 ΔE00 또는 RGB 절대 차이 지도를 내보낼 수 있습니다. [사용 안내](COMPARISON.md).
+
+## 자동 프로필 선택
+
+연구 목적에 따라 미리보기의 24개 프로필을 모두 평가하고 상위 5개를 강조합니다. 선택적 마스크로 CNR을 평가할 수 있습니다. 선택한 프로필을 전체 해상도로 적용하거나 순위를 내보낼 수 있습니다. 휴리스틱 점수에는 시각적 확인이 필요합니다.
+
+- [자동 프로필 선택](AUTO_SELECTION.md)
 
 ## 피드백
 
