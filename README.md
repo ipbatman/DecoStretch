@@ -1,32 +1,33 @@
-# DecoStretch
+# DecoStretch 2.5.2
 
-**Decorrelation stretch for rock art research · Windows 11 x64**
+**Decorrelation stretch for rock art research · Windows 10 and 11 x64**
 
-Version 2.3.5 · Ilya Starkov (Старков Илья)
+Version 2.5.2 · Ilya Starkov (Старков Илья)
 
 [Русский](docs/README.ru.md) · **English** · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Português (Brasil)](docs/README.pt-BR.md) · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [हिन्दी](docs/README.hi.md)
 
 DecoStretch is a free application for the digital study of rock art using decorrelation stretch. It is intended for archaeologists, conservators, local historians and cultural heritage researchers. It amplifies subtle color differences, revealing traces of pigments, faded images and features of stone surfaces.
 
-<img src="image/DecoStretch.webp" alt="Example of the ASTER algorithm in action" width="100%">
+The GUI, CLI and processing engine are written in Rust. CUDA requires a compatible NVIDIA driver.
+
+![DecoStretch workspace](image/decostretch_work_window.webp)
+
+*DecoStretch workspace*
 
 Open a photograph or drag it onto the “Original” panel. Choose a color space, configure processing, compare the images and save a separate copy. The resulting colors help interpret the photograph.
 
 Features:
+
 - 24 processing modes.
 - Preprocessing: illumination flattening (Gaussian background, bandpass filter, sliding paraboloid, rolling ball), auto contrast with adjustable clipping and color balance (gray world, white patch or manual temperature and tint).
 - Additional processing: RGB, LAB lightness or single-channel inversion; hue shift (±180°); Quick Fix (CLAHE local contrast and saturation boost).
 - Sidebar with settings, correction and analysis sections; ROI for calculating decorrelation from the selected area, RGB histograms, channel statistics, covariance and correlation matrices, pixel inspector.
 - Adjustable strength, target standard deviation, noise control and channel normalization.
 - Synchronized before-and-after views with mouse-wheel zoom, left-button panning and right-click fit to window.
-- Fast preview and analysis at full resolution; PNG, JPEG and TIFF export at the original frame dimensions.
-- Block processing of large images on CPU and CUDA: a single global matrix, bounded intermediate arrays, automatic reduction of block size when video memory is insufficient.
 - Batch processing.
-- Memory Mapping for processing large images.
 - Export research reports in HTML, CSV and JSON. Save and restore processing settings from JSON.
 - CPU optimization and accelerated sRGB conversion (LUT).
 - Nine processing presets for investigating different pigments.
-- TIFF and BigTIFF support.
 - Multilingual interface.
 - Automated mathematical and technical validation.
 - Comparison of CPU and CUDA processing results.
@@ -34,15 +35,23 @@ Features:
 - Quantitative image quality metrics.
 - Assessment of pigment annotation accuracy.
 
-For very large images, TIFF or BigTIFF and an SSD with sufficient free space are recommended. Decoding some formats and exporting JPEG may require additional RAM.
+![Automatic profile selection in DecoStretch](image/decostretch_automatic.webp)
+
+*Automatic profile selection in DecoStretch*
+
+![Synchronized zoom in both panels](image/decostretch_zoom.webp)
+
+*Synchronized zoom in both panels*
+
+![Compare up to six processing modes with synchronized zoom](image/decostretch_compare.webp)
+
+*Compare up to six processing modes with synchronized zoom*
 
 ## Installation
 
-Download the latest version from Releases on GitHub and run the DecoStretch-Setup-2.3.5.exe installer.
+Download the installer from GitHub Releases. For the portable ZIP, extract it and run `decostretch-gui.exe`. [GitHub Releases](https://github.com/ipbatman/DecoStretch/releases)
 
-The application does not require a separate Python installation. With a compatible NVIDIA graphics card, CUDA components can be installed optionally.
-
-[Download DecoStretch](https://github.com/ipbatman/DecoStretch/releases/latest)
+Settings are saved automatically. The status bar shows the active preset or Custom. File → Reset preferences restores defaults.
 
 ## Principle of operation
 
@@ -65,55 +74,12 @@ For fixed-matrix modes, the application uses predefined coefficients instead of 
 | Target standard deviation | Determines the desired spread of principal-component values in the working space. Increasing it generally increases color contrast and the risk of saturation. |
 | Noise suppression | Limits amplification of directions with very low variance, where camera or compression noise may dominate. |
 | Channel normalization | Accounts for relative channel spread when constructing the correlation matrix. Mandatory in ASTER. |
-| Full resolution | Analyzes and processes the original frame without reducing it for preview. |
 
-The target standard deviation does not guarantee the specified standard deviation of the final eight-bit RGB channels: regularization, strength, inverse conversion and gamut clipping affect the result.
-
-## Image correction
-
-Correction parameters are applied automatically when valid values change.
-
-| Tool | Purpose |
-|---|---|
-| Gaussian background | Compensates for gradual illumination variations. |
-| Bandpass filter | Reduces large-scale background and fine noise variations. |
-| Sliding paraboloid / rolling ball | Approximates uneven background using morphological opening. |
-| Gray world | Balances channels based on their means. |
-| White point | Balances using the upper percentiles of channel distributions. |
-| Manual balance | Adjusts temperature, tint and correction strength. |
-| Auto contrast | Expands the brightness range with adjustable clipping of extreme values. |
-| Inversion | RGB negative, LAB lightness inversion or individual channel inversion. |
-| Hue Shift | Cyclic hue rotation from -180° to +180°. |
-| Quick Fix | Local CLAHE contrast enhancement on LAB lightness followed by saturation enhancement. |
-
-Sequence: illumination leveling → color balance → auto contrast → inversion → decorrelation stretch → Quick Fix → hue shift. If corrections are disabled, the application performs only the selected stretch mode.
-
-## Analysis tools
-
-- **ROI (Region of Interest).** Select a rectangle on the original to calculate transformation statistics for the area of interest. The application applies the calculated transformation to the entire frame. This is useful when surrounding rock or uneven areas affect global statistics.
-- **RGB histograms.** Show the distribution of red, green and blue channel levels in the original and result.
-- **Channel statistics.** Allow comparison of means, standard deviations, covariance and correlation.
-- **Pixel inspector.** Displays coordinates and RGB values under the pointer in the original and processed images.
-
-Statistical tools analyze the displayed RGB image. Enable full resolution for accurate analysis of all original pixels.
-
-## Performance and CUDA
-
-DecoStretch uses two-pass block processing. In the first pass, the program calculates a single set of global statistics; in the second, it applies the resulting matrix in blocks of 262,144 pixels. The single matrix prevents seams at block boundaries.
-
-With a compatible NVIDIA graphics card and CuPy, GPU computation is available. If video memory is insufficient, the application reduces the block size; if CUDA computation cannot continue, it switches to CPU. For images of 40 megapixels or more, DecoStretch automatically uses Memory Mapping. It stores source data, intermediate arrays and the result in temporary disk files, reducing RAM consumption.
-
-## Practical workflow
-
-1. Open the original photograph.
-2. Start with LAB or RGB, then compare specialized profiles for the suspected pigment hue.
-3. Adjust strength, target deviation and noise suppression. Use illumination correction if necessary.
-4. Compare the result with the original.
-
-Synchronized zoom makes it possible to compare the same areas. The mouse wheel zooms in or out, dragging pans the image, and the right mouse button resets the scale to fit the window.
+Select an ROI to calculate the statistics for the transformation. The result still covers the full frame. In the CLI, a fitting mask can narrow the sample further.
 
 ### DecoStretch processing modes
 
+CRGB, RGB0 and LABI use fixed matrices; their scale replaces target deviation. Hue labels help choose profiles for visual comparison. Identifying pigments requires independent methods.
 The application supports 24 modes, including dynamic decorrelation stretch and fixed matrices.
 
 | Mode | Characteristics and applications |
@@ -145,26 +111,85 @@ The application supports 24 modes, including dynamic decorrelation stretch and f
 
 CRGB, RGB0 and LABI use fixed-matrix scale (15 by default) instead of target deviation; normalization and noise suppression do not apply.
 
+## Local adaptive stretch and 16-bit processing
+
+Enable local adaptive stretch (L-DCS) to blend interpolated local transformations with the global result. The window spans 16–2048 source pixels (default 256), with a default local blend of 0.65. L-DCS supports 21 adaptive profiles.
+
+For 16-bit PNG/TIFF, View → Preview bit depth switches between 8 and 16 bits and recalculates the preview with a progress indicator. The 8-bit path rounds the inputs before processing. Export and research reports preserve the source depth. Save RGB16 as PNG or TIFF.
+
+The application holds decoded images in RAM. Global processing uses one adjustment matrix. CUDA local statistics require the full input frame in video memory.
+
+## Image correction
+
+Correction parameters are applied automatically when valid values change.
+
+| Tool | Purpose |
+|---|---|
+| Gaussian background | Compensates for gradual illumination variations. |
+| Bandpass filter | Reduces large-scale background and fine noise variations. |
+| Sliding paraboloid / rolling ball | Approximates uneven background using morphological opening. |
+| Gray world | Balances channels based on their means. |
+| White point | Balances using the upper percentiles of channel distributions. |
+| Manual balance | Adjusts temperature, tint and correction strength. |
+| Auto contrast | Expands the brightness range with adjustable clipping of extreme values. |
+| Inversion | RGB negative, LAB lightness inversion or individual channel inversion. |
+| Hue Shift | Cyclic hue rotation from -180° to +180°. |
+| Quick Fix | Local CLAHE contrast enhancement on LAB lightness followed by saturation enhancement. |
+
+Sequence: illumination leveling → color balance → auto contrast → inversion → decorrelation stretch → Quick Fix → hue shift. If corrections are disabled, the application performs only the selected stretch mode.
+
+## Analysis tools
+
+- **ROI (Region of Interest).** Select a rectangle on the original to calculate transformation statistics for the area of interest. The application applies the calculated transformation to the entire frame. This is useful when surrounding rock or uneven areas affect global statistics.
+- **RGB histograms.** Show the distribution of red, green and blue channel levels in the original and result.
+- **Channel statistics.** Allow comparison of means, standard deviations, covariance and correlation.
+- **Pixel inspector.** Displays coordinates and RGB values under the pointer in the original and processed images.
+
+### CUDA benchmark on Windows
+
+On a 5472 × 3648 TIFF with an RTX 5070, median end-to-end times were 1.410 s (CPU) and 1.125 s (CUDA) for LAB, and 1.636 s and 1.163 s for LAB + L-DCS. The RGB8/RGB16 self-test recorded 24 successful CPU checks and 90 CPU/CUDA comparisons with a maximum channel difference of zero. [TIFF · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cerro_Pach%C3%B3n_Petrogplyphs_(2025_05_05_Pachon_Petroglyphs_1-CC).tiff)
+
+| Mode | CPU | CUDA | Speedup |
+|---|---:|---:|---:|
+| LAB | 1.410 s | 1.125 s | 1.25× |
+| LAB + L-DCS | 1.636 s | 1.163 s | 1.41× |
+
+## Research tools
+
+Paint pigment and background masks with a brush or eraser, clear both with undo, and export PNG masks. Save named rectangular regions as JSON and include their statistics in reports.
+
+Automatic selection evaluates 24 global or 21 local profiles for five research goals. Browse with ↑/↓ and apply a profile at full resolution. In comparison view, choose 2, 4 or 6 panels with synchronized zoom and export a PNG contact sheet. RGB Δ and ΔE00 show color differences.
+
+[AUTO_SELECTION.md](docs/AUTO_SELECTION.md) · [COMPARISON.md](docs/COMPARISON.md)
+
+## Release notes
+
+| Version | Main changes |
+|---|---|
+| 2.5.2 | Automatic settings persistence, active preset and reset command. |
+| 2.5.1 | CUDA support for RGB16 and L-DCS, plus 8/16-bit preview recalculation. |
+| 2.5.0 | L-DCS and end-to-end RGB16 processing. |
+| 2.4.1–2.4.7 | Interface and usability improvements |
+| 2.4.0 | Mask editor, multiple regions of interest and local statistics. |
+| 2.3.5 | Automatic profile selection<br>Region selection in automatic analysis; zoom and pan of results<br>Comparative view, contact sheets and difference maps<br>Compact interface<br>Simplified Help and View menus; bounded settings scrolling |
+| 2.1.2 | Release verification and distribution security |
+| 2.1.1 | Research batch processing |
+| 2.1.0 | Comparative validation against external implementations (in progress) |
+| 2.0.0 | Scientific validation and comprehensive testing (in progress) |
+
 ## Technical requirements
 
 | Component | Minimum recommended configuration | Recommended configuration |
 |---|---|---|
-| Operating system | Windows 11 x64 | Windows 11 x64 |
+| Operating system | Windows 10 and 11 x64 | Windows 10 and 11 x64 |
 | Processor | Intel / AMD, 2 cores | 4–8 cores or more |
 | RAM | 8 GB | 16–32 GB or more |
 | Free space | 1 GB | 5 GB or more, SSD |
 | Display | 1280 × 900 | 1920 × 1080 or higher |
-| Graphics card | Optional | NVIDIA with a CUDA 12-compatible driver, at least 4 GB VRAM recommended. |
-| Internet | For initial CUDA installation | For update checks and CUDA installation |
 
-## Logging in case of errors
+## Limitations of the method
 
-| Log | Location |
-|---|---|
-| Installation | `%ProgramData%\DecoStretch\logs\setup-*` |
-| Uninstallation | `%ProgramData%\DecoStretch\logs\uninstall-*` |
-| CUDA installation | `%ProgramData%\DecoStretch\logs\cuda-install-*.log` |
-| Application | `%LOCALAPPDATA%\DecoStretch\logs\application.log` |
+Decorrelation stretch can amplify noise, natural deposits, mineral inclusions and compression artifacts. Processing results alone do not establish the chemical composition, origin or age of a pigment.
 
 ## Validation of results
 
@@ -181,55 +206,28 @@ DecoStretch saves processing settings in JSON and exports statistical indicators
 
 ## Research batch processing
 
-DecoStretch automatically processes a set of photographs in all 24 modes according to a common research protocol. It saves full-resolution PNG results, calculates quantitative metrics and generates comparative HTML, CSV and JSON reports. When masks of the regions of interest and background are supplied, it also calculates CNR and SNR.
+Research batches generate full-resolution PNGs using 24 global profiles, plus JSON and HTML reports. Paired masks enable CNR and SNR. Separate reports can also use CSV.
 
-## Limitations of the method
+## Installer verification
 
-Decorrelation stretch can amplify noise, natural deposits, mineral inclusions and compression artifacts. Processing results alone do not establish the chemical composition, origin or age of a pigment.
+`DecoStretch-Setup-2.5.2.exe` · No detections for this installer in the scan dated 2026-12-12.
 
-## Citation
-
-When using DecoStretch in scientific work, specify the author, application name, version and processing settings. Bibliographic information is provided in [CITATION.cff](CITATION.cff).
-
-Example:
-> Starkov, I. (2026). DecoStretch (Version 2.3.5) [Computer software].
-
-## Licenses
-
-Information on third-party libraries, sources of mathematical transformations and applicable licenses is provided in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-[License](LICENSE.md)
-
-## Security and privacy
-
-DecoStretch processes photographs locally on the user's computer.
-
-Starting with version 2.1.2, each release includes SHA-256 checksums, a CycloneDX software bill of materials (SBOM) and a build contents report.
+[VirusTotal · 0/69](https://www.virustotal.com/gui/file/df48edf7209ae9e8b6f3694c7f387833f03b624e47d89d3dcdf46483805df62f/detection) · [SHA-256](SHA256SUMS.txt) · [SECURITY_REPORT.md](SECURITY_REPORT.md)
 
 - [Security policy](SECURITY.md)
 - [Privacy policy](PRIVACY.md)
 - [Security verification report](SECURITY_REPORT.md)
-- [VirusTotal scan results — 2.3.5 · 0/65](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
 
-## Changelog
+## Citation, Licenses, Feedback
 
-| Version | Main changes |
-|---|---|
-| 2.0.0 | Scientific validation and comprehensive testing (in progress) |
-| 2.1.0 | Comparative validation against external implementations (in progress) |
-| 2.1.1 | Research batch processing |
-| 2.1.2 | Release verification and distribution security |
-| 2.3.5 | Automatic profile selection<br>Region selection in automatic analysis; zoom and pan of results<br>Comparative view, contact sheets and difference maps<br>Compact interface<br>Simplified Help and View menus; bounded settings scrolling |
+When using DecoStretch in scientific work, specify the author, application name, version and processing settings. Bibliographic information is provided in [CITATION.cff](CITATION.cff).
 
-Compare up to six results per page with synchronized zoom and pan. Export contact sheets and maps of CIEDE2000 or absolute RGB differences. See [comparative view](docs/COMPARISON.md).
+Example:
+> Starkov, I. (2026). DecoStretch (Version 2.5.2) [Computer software].
 
-## Automatic profile selection
+Information on third-party libraries, sources of mathematical transformations and applicable licenses is provided in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-All 24 profiles are ranked on a preview for a selected research goal; the top five are highlighted. Optional masks enable CNR scoring. Apply a selected profile at full resolution or export the ranking. Scores are heuristic and require visual verification.
-
-- [Automatic profile selection](docs/AUTO_SELECTION.md)
-
-## Feedback
+[License](LICENSE.md)
 
 You can report a bug, suggest a new feature or share research results in the Issues section on GitHub.
 

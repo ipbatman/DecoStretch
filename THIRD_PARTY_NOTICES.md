@@ -1,37 +1,28 @@
-# DecoStretch — Third-party notices
+# DecoStretch 2.5.2 — Third-party notices
 
-Copyright in original DecoStretch contributions: Ilya Starkov (Старков Илья), 2026. This notice is not a grant of a license for the original contributions.
+Copyright in original DecoStretch contributions: Ilya Starkov (Старков Илья), 2026. See [LICENSE.md](LICENSE.md) for the terms governing the original contributions.
 
 ## Decorrelation stretch profiles
 
-The profile parameters and fixed matrices in `dstretch.py` are adapted from Víctor Méndez, [PyDecorrelation Stretch](https://github.com/arqueomendez/pydecorrelation-stretch/tree/8d30b47330b2205076ce25e99b84191a85eb943b). The implementation was adapted to the DecoStretch NumPy/CuPy processing pipeline, including blocked processing and ROI.
+DecoStretch's Rust implementation uses adapted profile parameters and fixed matrices from Víctor Méndez's [PyDecorrelation Stretch](https://github.com/arqueomendez/pydecorrelation-stretch/tree/8d30b47330b2205076ce25e99b84191a85eb943b), revision `8d30b47330b2205076ce25e99b84191a85eb943b`. DecoStretch integrates these parameters into its own Rust processing engine. Please retain this attribution when redistributing the adapted material.
 
-The upstream [LICENSE](https://github.com/arqueomendez/pydecorrelation-stretch/blob/8d30b47330b2205076ce25e99b84191a85eb943b/LICENSE) and README identify **Creative Commons Attribution-NonCommercial 4.0 International** ([license text](https://creativecommons.org/licenses/by-nc/4.0/legalcode)). The upstream package metadata instead says MIT; obtain written clarification before relying on MIT or commercially distributing the derived material. Preserve attribution and the applicable noncommercial restriction where copyright applies. No endorsement by the upstream author is implied.
+The notice included with the DecoStretch Rust source identifies the applicable terms for this material as [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/legalcode). Consult the [upstream license at the referenced revision](https://github.com/arqueomendez/pydecorrelation-stretch/blob/8d30b47330b2205076ce25e99b84191a85eb943b/LICENSE). The Rust source distribution includes an attribution notice at `licenses/PyDecorrelation-Stretch-LICENSE.txt`.
 
-The upstream notice is reproduced in `licenses/PyDecorrelation-Stretch-LICENSE.txt`.
+Scientific references include Ronald E. Alley, NASA/JPL, *Algorithm Theoretical Basis Document for Decorrelation Stretch* (1996), and Jon Harman, [DStretch algorithm description](https://dstretch.com/AlgorithmDescription.html).
 
-The scientific methodology is referenced in Ronald E. Alley, NASA/JPL, *Algorithm Theoretical Basis Document for Decorrelation Stretch* (1996), and Jon Harman, [DStretch algorithm description](https://dstretch.com/AlgorithmDescription.html). References to research methods do not imply that proprietary DStretch code is distributed.
+## Rust dependencies and bundled assets
 
-## Runtime components
-
-| Component | License / reference |
+| Component | License or attribution reference |
 |---|---|
-| CPython 3.12 | [PSF license and accompanying notices](https://docs.python.org/3.12/license.html); installed in `runtime/LICENSE.txt` |
-| NumPy 2.3.5 | [BSD-3-Clause and bundled component notices](https://github.com/numpy/numpy/blob/main/LICENSE.txt) |
-| SciPy 1.17.0 | [BSD-3-Clause and bundled component notices](https://github.com/scipy/scipy/blob/main/LICENSE.txt) |
-| Pillow 12.0.0 | [HPND and accompanying notices](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
-| tifffile 2025.5.10 | [BSD-3-Clause](https://pypi.org/project/tifffile/2025.5.10/) |
-| threadpoolctl 3.6.0 | [BSD-3-Clause](https://pypi.org/project/threadpoolctl/3.6.0/) |
-| TkinterDnD2 0.6.4 | [MIT and bundled TkDND notices](https://github.com/pmgagne/tkinterdnd2); check exact wheel metadata |
-| Tcl/Tk and TkDND | [Tcl/Tk license](https://www.tcl-lang.org/software/tcltk/license.html) and [TkDND project](https://github.com/petasis/tkdnd) |
-| pip | [MIT](https://github.com/pypa/pip/blob/main/LICENSE.txt), with bundled dependencies and notices |
-| CuPy 14.x (optional) | [MIT and other notices](https://github.com/cupy/cupy/blob/main/LICENSE) |
-| Optional NVIDIA CUDA component wheels | [NVIDIA CUDA EULA](https://docs.nvidia.com/cuda/eula/index.html) and each downloaded component's license |
+| Rust crates, including egui and eframe | The source build resolves crate versions in `Cargo.lock`. [egui/eframe](https://github.com/emilk/egui) offers MIT or Apache-2.0 licensing. Other crates and their bundled assets carry their own terms. |
+| Noto Sans CJK Regular | [SIL Open Font License 1.1](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE). The Rust source carries the font attribution in `licenses/Noto-Sans-CJK.txt`. |
+| Rust standard library and LLVM-MinGW runtime | The Rust Windows cross-build materials provide notices at `licenses/Rust-COPYRIGHT-library.html` and `licenses/LLVM-MinGW-LICENSE.txt`. Apply the notices for the toolchain used to build the distributed binaries. |
+| Simplified Chinese installer translation | Zhenghan Yang, [Inno Setup Simplified Chinese translation](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Languages/Unofficial/ChineseSimplified.isl). The Rust source materials carry its notice at `licenses/Inno-Setup-Translations-LICENSE.txt`. |
 
-The CPU installer packages wheel metadata and the Python runtime intact, including `.dist-info` license files. The optional GPU packages remain in the shared CUDA package directory with their metadata. The precise license texts supplied with the actual installed versions prevail; inspect bundled DLLs and transitive dependencies as well. Do not remove those notices when repackaging the runtime.
+For redistribution, use the license files and component inventory supplied with the exact binaries. This notice records attribution and points to license texts. A release SBOM requires the resolved dependencies and the contents of the final package.
 
-## Build tools
+## Build and runtime environment
 
-Nuitka ([license](https://github.com/Nuitka/Nuitka/blob/develop/LICENSE.txt)), PyInstaller ([license and exception](https://pyinstaller.org/en/stable/license.html)), Microsoft Visual Studio Build Tools and [Inno Setup](https://jrsoftware.org/inno-setup) are subject to their own terms. Check actual compiler versions, applicable redistribution permissions for generated binaries and runtimes, and Inno Setup's commercial licensing request where relevant.
+The Windows installer uses [Inno Setup](https://jrsoftware.org/isinfo.php), which has its own terms. The Rust compiler, linker and installer compiler are build tools. CUDA acceleration uses a compatible NVIDIA driver supplied separately. The Rust release does not require the Python runtime or the optional CuPy installation used by earlier releases.
 
 Third-party components retain their respective rights and licenses.

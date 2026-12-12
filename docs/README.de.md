@@ -1,32 +1,33 @@
-# DecoStretch
+# DecoStretch 2.5.2
 
-**Dekorrelationsstreckung zur Erforschung von Felskunst · Windows 11 x64**
+**Dekorrelationsstreckung zur Erforschung von Felskunst · Windows 10 und 11 x64**
 
-Version 2.3.5 · Ilya Starkov (Старков Илья)
+Version 2.5.2 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · [Português (Brasil)](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
 DecoStretch ist ein kostenloses Programm zur digitalen Untersuchung von Felskunst mittels Dekorrelationsstreckung (Decorrelation Stretch). Es richtet sich an Archäologen, Restauratoren, Heimatforscher und Forschende des Kulturerbes. Es verstärkt schwache Farbunterschiede und macht Pigmentspuren, verblasste Bilder und Merkmale von Gesteinsoberflächen sichtbar.
 
-<img src="../image/DecoStretch.webp" alt="Beispiel für die Anwendung des ASTER-Algorithmus" width="100%">
+Oberfläche, Kommandozeile und Verarbeitung sind in Rust implementiert. CUDA benötigt einen kompatiblen NVIDIA-Treiber.
+
+![Arbeitsfenster von DecoStretch](../image/decostretch_work_window.webp)
+
+*Arbeitsfenster von DecoStretch*
 
 Öffnen Sie ein Foto oder ziehen Sie es in die Ansicht „Original“. Wählen Sie den Farbraum, stellen Sie die Verarbeitung ein, vergleichen Sie die Bilder und speichern Sie eine separate Kopie. Die Ergebnisfarben helfen bei der Interpretation des Fotos.
 
 Funktionen:
+
 - 24 Verarbeitungsmodi.
 - Vorverarbeitung: Beleuchtungsausgleich (Gauß-Hintergrund, Bandpassfilter, gleitendes Paraboloid, rollende Kugel), Autokontrast mit einstellbarer Beschneidung und Farbabgleich (graue Welt, Weißpunkt oder manuelle Temperatur und Farbton).
 - Zusatzverarbeitung: RGB-, LAB-Helligkeits- oder Einzelkanalinversion; Farbtonverschiebung (±180°); Quick Fix (lokaler CLAHE-Kontrast und erhöhte Sättigung).
 - Seitenleiste mit Bereichen für Einstellungen, Korrektur und Analyse; ROI zur Berechnung der Dekorrelation anhand eines ausgewählten Bereichs, RGB-Histogramme, Kanalstatistik, Kovarianz- und Korrelationsmatrizen, Pixelinspektor.
 - Einstellbare Intensität, Zielstandardabweichung, Rauschunterdrückung und Kanalnormalisierung.
 - Synchroner Vergleich, Mausrad-Zoom, Verschieben mit der linken Maustaste und Einpassen mit der rechten.
-- Schnelle Vorschau und Analyse in voller Auflösung, Export als PNG, JPEG und TIFF in Originalgröße.
-- Blockweise Verarbeitung großer Bilder auf CPU und CUDA: eine einheitliche globale Matrix, begrenzte Zwischenarrays und automatische Verkleinerung der Blöcke bei knappem Grafikspeicher.
 - Stapelverarbeitung.
-- Memory Mapping zur Verarbeitung großer Bilder.
 - Export wissenschaftlicher Berichte als HTML, CSV und JSON. Speichern und Wiederherstellen von Verarbeitungseinstellungen aus JSON.
 - Optimierung der CPU-Berechnungen und Beschleunigung der sRGB-Umwandlung (LUT).
 - Neun Verarbeitungsvorgaben zur Untersuchung verschiedener Pigmente.
-- Unterstützung von TIFF und BigTIFF.
 - Mehrsprachige Benutzeroberfläche.
 - Automatisierte mathematische und technische Validierung.
 - Vergleich der Verarbeitungsergebnisse von CPU und CUDA.
@@ -34,15 +35,23 @@ Funktionen:
 - Quantitative Bildqualitätsmetriken.
 - Prüfung der Genauigkeit von Pigmentannotationen.
 
-Für sehr große Bilder werden TIFF oder BigTIFF sowie eine SSD mit ausreichend freiem Speicherplatz empfohlen. Das Dekodieren einiger Formate und der JPEG-Export können zusätzlichen RAM erfordern.
+![Automatische Profilwahl in DecoStretch](../image/decostretch_automatic.webp)
+
+*Automatische Profilwahl in DecoStretch*
+
+![Synchroner Zoom in beiden Ansichten](../image/decostretch_zoom.webp)
+
+*Synchroner Zoom in beiden Ansichten*
+
+![Bis zu sechs Verarbeitungsmodi mit synchronem Zoom vergleichen](../image/decostretch_compare.webp)
+
+*Bis zu sechs Verarbeitungsmodi mit synchronem Zoom vergleichen*
 
 ## Installation
 
-Laden Sie die aktuelle Version unter Releases auf GitHub herunter und starten Sie das Installationsprogramm DecoStretch-Setup-2.3.5.exe.
+Laden Sie das Installationsprogramm aus den GitHub-Releases herunter. Entpacken Sie für die portable Version das ZIP und starten Sie `decostretch-gui.exe`. [GitHub Releases](https://github.com/ipbatman/DecoStretch/releases)
 
-Für das Programm ist keine separate Python-Installation erforderlich. Bei einer kompatiblen NVIDIA-Grafikkarte können CUDA-Komponenten zusätzlich installiert werden.
-
-[DecoStretch herunterladen](https://github.com/ipbatman/DecoStretch/releases/latest)
+Einstellungen werden automatisch gespeichert. Die Statusleiste zeigt die aktive Voreinstellung oder Benutzerdefiniert. Datei → Einstellungen zurücksetzen stellt die Standardwerte wieder her.
 
 ## Funktionsprinzip
 
@@ -65,55 +74,12 @@ Für Modi mit festen Matrizen verwendet das Programm vordefinierte Koeffizienten
 | Zielstandardabweichung | Bestimmt die gewünschte Streuung der Hauptkomponentenwerte im Arbeitsfarbraum. Eine Erhöhung verstärkt meist den Farbkontrast und erhöht das Sättigungsrisiko. |
 | Rauschunterdrückung | Begrenzt die Verstärkung von Richtungen mit sehr geringer Varianz, in denen Kamera- oder Kompressionsrauschen dominieren kann. |
 | Kanalnormalisierung | Berücksichtigt die relative Streuung der Kanäle bei der Berechnung der Korrelationsmatrix. In ASTER obligatorisch. |
-| Volle Auflösung | Analysiert und verarbeitet das Originalbild ohne Verkleinerung für die Vorschau. |
 
-Die Zielstandardabweichung garantiert keine entsprechende Standardabweichung der endgültigen 8-Bit-RGB-Kanäle: Regularisierung, Intensität, Rücktransformation und Farbraumbegrenzung beeinflussen das Ergebnis.
-
-## Bildkorrektur
-
-Korrekturparameter werden automatisch angewendet, sobald gültige Werte geändert werden.
-
-| Werkzeug | Zweck |
-|---|---|
-| Gauß-Hintergrund | Ausgleich sanfter Beleuchtungsunterschiede. |
-| Bandpassfilter | Abschwächung großflächiger Hintergrundstrukturen und feiner Rauschschwankungen. |
-| Gleitendes Paraboloid / rollende Kugel | Näherungsweise Schätzung eines ungleichmäßigen Hintergrunds mittels morphologischer Öffnung. |
-| Graue Welt | Kanalausgleich anhand ihrer Mittelwerte. |
-| Weißpunkt | Ausgleich anhand der oberen Perzentile der Kanalverteilungen. |
-| Manueller Abgleich | Einstellung von Temperatur, Farbton und Korrekturstärke. |
-| Autokontrast | Erweiterung des Helligkeitsbereichs mit einstellbarer Beschneidung von Extremwerten. |
-| Inversion | RGB-Negativ, Inversion der LAB-Helligkeit oder einzelner Kanäle. |
-| Hue Shift | Zyklische Farbtonverschiebung von -180° bis +180°. |
-| Quick Fix | Lokale CLAHE-Kontrastverstärkung der LAB-Helligkeit mit anschließender Sättigungsverstärkung. |
-
-Reihenfolge: Beleuchtungsausgleich → Farbabgleich → Autokontrast → Inversion → Dekorrelationsstreckung → Quick Fix → Farbtonverschiebung. Sind Korrekturen deaktiviert, führt das Programm nur den gewählten Streckungsmodus aus.
-
-## Analysewerkzeuge
-
-- **ROI (Region of Interest).** Markieren Sie ein Rechteck im Original, um die Transformationsstatistik für den interessierenden Bereich zu berechnen. Das Programm wendet die berechnete Transformation auf das gesamte Bild an. Das ist nützlich, wenn umgebendes Gestein oder ungleichmäßige Bereiche die globale Statistik beeinflussen.
-- **RGB-Histogramme.** Zeigen die Verteilung der Rot-, Grün- und Blaukanalwerte im Original und Ergebnis.
-- **Kanalstatistik.** Ermöglicht den Vergleich von Mittelwerten, Standardabweichungen, Kovarianz und Korrelation.
-- **Pixelinspektor.** Zeigt Koordinaten und RGB-Werte unter dem Zeiger im Original und im verarbeiteten Bild.
-
-Die Statistikwerkzeuge analysieren das angezeigte RGB-Bild. Aktivieren Sie die volle Auflösung zur genauen Analyse aller ursprünglichen Pixel.
-
-## Leistung und CUDA
-
-DecoStretch verarbeitet Bilder blockweise in zwei Durchläufen. Im ersten berechnet es eine einheitliche globale Statistik, im zweiten wendet es die resultierende Matrix in Blöcken von 262 144 Pixeln an. Die einheitliche Matrix verhindert sichtbare Übergänge an Blockgrenzen.
-
-Mit einer kompatiblen NVIDIA-Grafikkarte und CuPy sind GPU-Berechnungen möglich. Bei unzureichendem Grafikspeicher verkleinert das Programm die Blöcke; können CUDA-Berechnungen nicht fortgesetzt werden, wechselt es zur CPU. Ab 40 Megapixeln verwendet DecoStretch automatisch Memory Mapping. Originaldaten, Zwischenarrays und Ergebnis liegen in temporären Dateien auf dem Datenträger, wodurch der RAM-Bedarf sinkt.
-
-## Praktische Anwendung
-
-1. Öffnen Sie das Originalfoto.
-2. Beginnen Sie mit LAB oder RGB und vergleichen Sie anschließend spezialisierte Profile für den vermuteten Pigmentfarbton.
-3. Stellen Sie Intensität, Zielabweichung und Rauschunterdrückung ein. Verwenden Sie bei Bedarf die Beleuchtungskorrektur.
-4. Vergleichen Sie das Ergebnis mit dem Original.
-
-Synchrones Zoomen ermöglicht den Vergleich derselben Bereiche. Das Mausrad vergrößert oder verkleinert, Ziehen verschiebt das Bild, und die rechte Maustaste setzt den Maßstab auf Fenstergröße zurück.
+Ein ROI begrenzt die Stichprobe für die Statistik. Die Transformation wirkt auf das gesamte Bild. Auf der Kommandozeile kann eine Maske die Stichprobe weiter eingrenzen.
 
 ### Verarbeitungsmodi von DecoStretch
 
+CRGB, RGB0 und LABI verwenden feste Matrizen mit einer einstellbaren Skalierung anstelle der Zielabweichung. Farbnamen helfen bei der Profilwahl. Pigmente müssen mit unabhängigen Verfahren bestimmt werden.
 Das Programm unterstützt 24 Modi, darunter dynamische Dekorrelationsstreckung und feste Matrizen.
 
 | Modus | Eigenschaften und Anwendungen |
@@ -145,26 +111,85 @@ Das Programm unterstützt 24 Modi, darunter dynamische Dekorrelationsstreckung u
 
 CRGB, RGB0 und LABI verwenden statt der Zielabweichung die Skalierung der festen Matrix (standardmäßig 15); Normalisierung und Rauschunterdrückung entfallen.
 
+## Lokale adaptive Streckung und 16-Bit-Verarbeitung
+
+L-DCS kombiniert interpolierte lokale Transformationen mit dem globalen Ergebnis. Die Fenstergröße beträgt 16–2048 Quellpixel (Standard 256), der lokale Anteil standardmäßig 0,65. L-DCS unterstützt 21 adaptive Profile.
+
+Für 16-Bit-PNG/TIFF schaltet Ansicht → Vorschau-Bittiefe zwischen 8 und 16 Bit um und berechnet die Vorschau mit Fortschrittsanzeige neu. Im 8-Bit-Modus werden die Eingangswerte vor der Berechnung gerundet. Export und Forschungsberichte verwenden die ursprüngliche Bittiefe. Speichern Sie RGB16 als PNG oder TIFF.
+
+Dekodierte Bilder liegen im RAM. Die globale Verarbeitung verwendet eine Matrix. CUDA benötigt für die lokale Statistik den gesamten Eingabeframe im Grafikspeicher.
+
+## Bildkorrektur
+
+Korrekturparameter werden automatisch angewendet, sobald gültige Werte geändert werden.
+
+| Werkzeug | Zweck |
+|---|---|
+| Gauß-Hintergrund | Ausgleich sanfter Beleuchtungsunterschiede. |
+| Bandpassfilter | Abschwächung großflächiger Hintergrundstrukturen und feiner Rauschschwankungen. |
+| Gleitendes Paraboloid / rollende Kugel | Näherungsweise Schätzung eines ungleichmäßigen Hintergrunds mittels morphologischer Öffnung. |
+| Graue Welt | Kanalausgleich anhand ihrer Mittelwerte. |
+| Weißpunkt | Ausgleich anhand der oberen Perzentile der Kanalverteilungen. |
+| Manueller Abgleich | Einstellung von Temperatur, Farbton und Korrekturstärke. |
+| Autokontrast | Erweiterung des Helligkeitsbereichs mit einstellbarer Beschneidung von Extremwerten. |
+| Inversion | RGB-Negativ, Inversion der LAB-Helligkeit oder einzelner Kanäle. |
+| Hue Shift | Zyklische Farbtonverschiebung von -180° bis +180°. |
+| Quick Fix | Lokale CLAHE-Kontrastverstärkung der LAB-Helligkeit mit anschließender Sättigungsverstärkung. |
+
+Reihenfolge: Beleuchtungsausgleich → Farbabgleich → Autokontrast → Inversion → Dekorrelationsstreckung → Quick Fix → Farbtonverschiebung. Sind Korrekturen deaktiviert, führt das Programm nur den gewählten Streckungsmodus aus.
+
+## Analysewerkzeuge
+
+- **ROI (Region of Interest).** Markieren Sie ein Rechteck im Original, um die Transformationsstatistik für den interessierenden Bereich zu berechnen. Das Programm wendet die berechnete Transformation auf das gesamte Bild an. Das ist nützlich, wenn umgebendes Gestein oder ungleichmäßige Bereiche die globale Statistik beeinflussen.
+- **RGB-Histogramme.** Zeigen die Verteilung der Rot-, Grün- und Blaukanalwerte im Original und Ergebnis.
+- **Kanalstatistik.** Ermöglicht den Vergleich von Mittelwerten, Standardabweichungen, Kovarianz und Korrelation.
+- **Pixelinspektor.** Zeigt Koordinaten und RGB-Werte unter dem Zeiger im Original und im verarbeiteten Bild.
+
+### CUDA-Benchmark unter Windows
+
+Bei einem TIFF mit 5472 × 3648 Pixeln und einer RTX 5070 betrugen die Medianzeiten für LAB 1,410 s (CPU) und 1,125 s (CUDA), für LAB + L-DCS 1,636 s und 1,163 s. Der RGB8/RGB16-Selbsttest ergab 24 erfolgreiche CPU-Prüfungen und 90 CPU/CUDA-Vergleiche ohne Kanalabweichung. [TIFF · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cerro_Pach%C3%B3n_Petrogplyphs_(2025_05_05_Pachon_Petroglyphs_1-CC).tiff)
+
+| Modus | CPU | CUDA | Beschleunigung |
+|---|---:|---:|---:|
+| LAB | 1,410 s | 1,125 s | 1,25× |
+| LAB + L-DCS | 1,636 s | 1,163 s | 1,41× |
+
+## Forschungswerkzeuge
+
+Markieren Sie Pigment und Hintergrund mit Pinsel oder Radierer. Beide Masken lassen sich löschen, wiederherstellen und als PNG exportieren. Speichern Sie benannte Rechtecke als JSON und übernehmen Sie ihre Statistik in Berichte.
+
+Die Automatik bewertet 24 globale oder 21 lokale Profile für fünf Forschungsziele. Wählen Sie mit ↑/↓ und wenden Sie das Profil in voller Auflösung an. Die Vergleichsansicht bietet 2, 4 oder 6 synchron skalierbare Felder und PNG-Kontaktbögen. RGB Δ und ΔE00 zeigen Farbunterschiede.
+
+[AUTO_SELECTION.md](AUTO_SELECTION.md) · [COMPARISON.md](COMPARISON.md)
+
+## Versionshinweise
+
+| Version | Wichtigste Änderungen |
+|---|---|
+| 2.5.2 | Automatische Speicherung, aktive Voreinstellung und Zurücksetzen. |
+| 2.5.1 | CUDA für RGB16 und L-DCS sowie Neuberechnung der 8-/16-Bit-Vorschau. |
+| 2.5.0 | L-DCS und durchgängige RGB16-Verarbeitung. |
+| 2.4.1–2.4.7 | Verbesserungen an Oberfläche und Bedienung |
+| 2.4.0 | Maskeneditor, mehrere Interessensbereiche und lokale Statistik. |
+| 2.3.5 | Automatische Profilwahl<br>Bereichsauswahl für die automatische Analyse, Zoomen und Verschieben der Ergebnisse<br>Vergleichsansicht, Kontaktbögen und Differenzkarten<br>Kompakte Oberfläche<br>Vereinfachte Hilfe- und Ansichtsmenüs; korrigiertes Scrollen |
+| 2.1.2 | Release-Überprüfbarkeit und Sicherheit der Verteilung |
+| 2.1.1 | Forschungs-Stapelverarbeitung |
+| 2.1.0 | Vergleichende Validierung mit externen Implementierungen (laufend) |
+| 2.0.0 | Wissenschaftliche Validierung und umfassende Tests (laufend) |
+
 ## Systemanforderungen
 
 | Komponente | Empfohlene Mindestkonfiguration | Empfohlene Konfiguration |
 |---|---|---|
-| Betriebssystem | Windows 11 x64 | Windows 11 x64 |
+| Betriebssystem | Windows 10 und 11 x64 | Windows 10 und 11 x64 |
 | Prozessor | Intel / AMD, 2 Kerne | 4–8 Kerne oder mehr |
 | Arbeitsspeicher | 8 GB | 16–32 GB oder mehr |
 | Freier Speicherplatz | 1 GB | 5 GB oder mehr, SSD |
 | Bildschirm | 1280 × 900 | 1920 × 1080 oder höher |
-| Grafikkarte | Optional | NVIDIA mit CUDA-12-kompatiblem Treiber, mindestens 4 GB VRAM empfohlen. |
-| Internet | Für die erste CUDA-Installation | Für Updateprüfungen und CUDA-Installation |
 
-## Protokollierung bei Fehlern
+## Grenzen der Methode
 
-| Protokoll | Speicherort |
-|---|---|
-| Installation | `%ProgramData%\DecoStretch\logs\setup-*` |
-| Deinstallation | `%ProgramData%\DecoStretch\logs\uninstall-*` |
-| CUDA-Installation | `%ProgramData%\DecoStretch\logs\cuda-install-*.log` |
-| Anwendung | `%LOCALAPPDATA%\DecoStretch\logs\application.log` |
+Dekorrelationsstreckung kann Rauschen, natürliche Beläge, mineralische Einschlüsse und Kompressionsartefakte verstärken. Verarbeitungsergebnisse allein belegen weder die chemische Zusammensetzung noch Herkunft oder Alter eines Pigments.
 
 ## Validierung der Ergebnisse
 
@@ -181,55 +206,28 @@ DecoStretch speichert Verarbeitungseinstellungen in JSON und exportiert statisti
 
 ## Forschungs-Stapelverarbeitung
 
-DecoStretch verarbeitet eine Reihe von Fotografien automatisch in allen 24 Modi nach einem einheitlichen Forschungsprotokoll. Das Programm speichert die Ergebnisse als PNG in voller Auflösung, berechnet quantitative Metriken und erstellt vergleichende Berichte in HTML, CSV und JSON. Wenn Masken für die Untersuchungsbereiche und den Hintergrund vorliegen, werden zusätzlich CNR und SNR berechnet.
+Forschungsstapel erzeugen PNG in voller Auflösung mit 24 globalen Profilen und Berichte in JSON und HTML. Maskenpaare liefern CNR und SNR. Einzelberichte sind auch als CSV verfügbar.
 
-## Grenzen der Methode
+## Prüfung des Installationsprogramms
 
-Dekorrelationsstreckung kann Rauschen, natürliche Beläge, mineralische Einschlüsse und Kompressionsartefakte verstärken. Verarbeitungsergebnisse allein belegen weder die chemische Zusammensetzung noch Herkunft oder Alter eines Pigments.
+`DecoStretch-Setup-2.5.2.exe` · Bei der Prüfung vom 12.12.2026 meldeten die Scanner keinen Fund für dieses Installationsprogramm.
 
-## Zitieren
-
-Geben Sie bei wissenschaftlicher Nutzung von DecoStretch Autor, Programmname, Version und Verarbeitungseinstellungen an. Bibliografische Angaben stehen in [CITATION.cff](../CITATION.cff).
-
-Beispiel:
-> Starkov, I. (2026). DecoStretch (Version 2.3.5) [Computer software].
-
-## Lizenzen
-
-Informationen zu Bibliotheken Dritter, Quellen der mathematischen Transformationen und den entsprechenden Lizenzen finden sich in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
-
-[Lizenz](../LICENSE.md)
-
-## Sicherheit und Datenschutz
-
-DecoStretch verarbeitet Fotografien lokal auf dem Computer des Benutzers.
-
-Ab Version 2.1.2 enthält jedes Release SHA-256-Prüfsummen, eine Software-Stückliste im CycloneDX-Format (SBOM) und einen Bericht über den Inhalt des Builds.
+[VirusTotal · 0/69](https://www.virustotal.com/gui/file/df48edf7209ae9e8b6f3694c7f387833f03b624e47d89d3dcdf46483805df62f/detection) · [SHA-256](../SHA256SUMS.txt) · [SECURITY_REPORT.md](../SECURITY_REPORT.md)
 
 - [Sicherheitsrichtlinie](../SECURITY.md)
 - [Datenschutzrichtlinie](../PRIVACY.md)
 - [Sicherheitsprüfbericht](../SECURITY_REPORT.md)
-- [VirusTotal-Prüfergebnisse — 2.3.5 · 0/65](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
 
-## Änderungsverlauf
+## Zitieren, Lizenzen, Rückmeldungen
 
-| Version | Wichtigste Änderungen |
-|---|---|
-| 2.0.0 | Wissenschaftliche Validierung und umfassende Tests (laufend) |
-| 2.1.0 | Vergleichende Validierung mit externen Implementierungen (laufend) |
-| 2.1.1 | Forschungs-Stapelverarbeitung |
-| 2.1.2 | Release-Überprüfbarkeit und Sicherheit der Verteilung |
-| 2.3.5 | Automatische Profilwahl<br>Bereichsauswahl für die automatische Analyse, Zoomen und Verschieben der Ergebnisse<br>Vergleichsansicht, Kontaktbögen und Differenzkarten<br>Kompakte Oberfläche<br>Vereinfachte Hilfe- und Ansichtsmenüs; korrigiertes Scrollen |
+Geben Sie bei wissenschaftlicher Nutzung von DecoStretch Autor, Programmname, Version und Verarbeitungseinstellungen an. Bibliografische Angaben stehen in [CITATION.cff](../CITATION.cff).
 
-Vergleichen Sie bis zu sechs Ergebnisse pro Seite mit synchronisiertem Zoom und Verschieben. Exportieren Sie Kontaktbögen und Karten für ΔE00 oder absolute RGB-Differenzen. [Anleitung](COMPARISON.md).
+Beispiel:
+> Starkov, I. (2026). DecoStretch (Version 2.5.2) [Computer software].
 
-## Automatische Profilwahl
+Informationen zu Bibliotheken Dritter, Quellen der mathematischen Transformationen und den entsprechenden Lizenzen finden sich in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
-Alle 24 Profile werden anhand einer Vorschau und des Forschungsziels bewertet. Die ersten fünf werden hervorgehoben. Optionale Masken ermöglichen CNR. Gewählte Profile lassen sich in voller Auflösung anwenden; die Rangfolge ist exportierbar. Die heuristische Bewertung erfordert visuelle Prüfung.
-
-- [Automatische Profilwahl](AUTO_SELECTION.md)
-
-## Rückmeldungen
+[Lizenz](../LICENSE.md)
 
 Im Bereich Issues auf GitHub können Sie Fehler melden, neue Funktionen vorschlagen oder Forschungsergebnisse teilen.
 

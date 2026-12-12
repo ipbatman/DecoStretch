@@ -1,20 +1,13 @@
-# DecoStretch 2.3.5 — release verification
+# DecoStretch 2.5.2 · Release verification / Проверка выпуска
 
-- Installer: `DecoStretch-Setup-2.3.5.exe`
-- Size: 62783001 bytes
-- SHA-256: `2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e`
-- Authenticode status: NotSigned
-- Release payload self-test: passed
-- Runtime dependency check: passed
-- Antivirus scan: completed (0/65)
-- External audit: pending
+| Item / Показатель | Result / Результат |
+|---|---|
+| Installer / Установщик | `DecoStretch-Setup-2.5.2.exe` |
+| SHA-256 | `df48edf7209ae9e8b6f3694c7f387833f03b624e47d89d3dcdf46483805df62f` |
+| VirusTotal, 2026-12-12 | [0/69](https://www.virustotal.com/gui/file/df48edf7209ae9e8b6f3694c7f387833f03b624e47d89d3dcdf46483805df62f/detection) |
 
-## Antivirus verification
+On 2026-12-12 VirusTotal showed zero detections for the installer identified by the SHA-256 above. The submitted documentation archive contains no installer binary for a separate local hash comparison.
 
-- Service: VirusTotal
-- Scan date: 2026-12-06
-- Detection ratio: 0/65
-- [Full VirusTotal report](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
+12 декабря 2026 года VirusTotal показал ноль срабатываний для установщика с указанным SHA-256. Архив документации не содержит исполняемого файла для отдельной локальной сверки хеша.
 
-The payload inventory records staged files; it is not
-independent security certification.
+[SHA256SUMS.txt](SHA256SUMS.txt)

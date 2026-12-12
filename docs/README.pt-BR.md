@@ -1,32 +1,33 @@
-# DecoStretch
+# DecoStretch 2.5.2
 
-**Realce por decorrelação para pesquisa de arte rupestre · Windows 11 x64**
+**Realce por decorrelação para pesquisa de arte rupestre · Windows 10 e 11 x64**
 
-Versão 2.3.5 · Ilya Starkov (Старков Илья)
+Versão 2.5.2 · Ilya Starkov (Старков Илья)
 
 [Русский](README.ru.md) · [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Portugal)](README.pt-PT.md) · **Português (Brasil)** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [हिन्दी](README.hi.md)
 
 O DecoStretch é um programa gratuito para pesquisa digital de arte rupestre por meio da expansão por decorrelação (Decorrelation Stretch). Destina-se a arqueólogos, restauradores, historiadores locais e pesquisadores do patrimônio cultural. Permite realçar diferenças sutis de cor e revelar vestígios de pigmentos, imagens desbotadas e características de superfícies rochosas.
 
-<img src="../image/DecoStretch.webp" alt="Exemplo de funcionamento do algoritmo ASTER" width="100%">
+A interface, a linha de comando e o motor de processamento foram escritos em Rust. CUDA requer um driver NVIDIA compatível.
+
+![Janela de trabalho do DecoStretch](../image/decostretch_work_window.webp)
+
+*Janela de trabalho do DecoStretch*
 
 Abra uma foto ou arraste-a para o painel «Original». Escolha o espaço de cor, ajuste o processamento, compare as imagens e salve uma cópia separada. As cores do resultado ajudam a interpretar a foto.
 
 Funcionalidades:
+
 - 24 modos de processamento.
 - Pré-processamento: correção da iluminação (fundo gaussiano, filtro passa-banda, paraboloide deslizante, bola rolante), contraste automático com corte ajustável e equilíbrio de cor (mundo cinza, ponto branco ou temperatura e matiz manuais).
 - Processamento adicional: inversão RGB, da luminosidade LAB ou de um canal; deslocamento de matiz (±180°); Quick Fix (contraste local CLAHE e aumento de saturação).
 - Painel lateral com seções de configurações, correção e análise; ROI para calcular a decorrelação a partir da área selecionada, histogramas RGB, estatísticas dos canais, matrizes de covariância e correlação, inspetor de pixels.
 - Ajustes de intensidade, desvio-padrão alvo, controle de ruído e normalização de canais.
 - Comparação sincronizada, zoom pela roda do mouse, deslocamento com o botão esquerdo e ajuste à janela com o direito.
-- Prévia rápida e análise em resolução completa, exportação PNG, JPEG e TIFF nas dimensões originais.
-- Processamento em blocos de imagens grandes em CPU e CUDA: matriz global única, matrizes intermediárias limitadas e redução automática dos blocos quando falta memória de vídeo.
 - Processamento em lote.
-- Memory Mapping para o processamento de imagens grandes.
 - Exportação de relatórios científicos em HTML, CSV e JSON. Salvamento e restauração de configurações de processamento a partir de JSON.
 - Otimização dos cálculos em CPU e aceleração da conversão sRGB (LUT).
 - Nove predefinições de processamento para investigar diferentes pigmentos.
-- Suporte a TIFF e BigTIFF.
 - Interface multilíngue.
 - Validação matemática e técnica automatizada.
 - Comparação de resultados de processamento em CPU e CUDA.
@@ -34,15 +35,23 @@ Funcionalidades:
 - Métricas quantitativas de qualidade de imagem.
 - Avaliação da precisão da anotação de pigmentos.
 
-Para imagens muito grandes, recomenda-se TIFF ou BigTIFF e SSD com espaço livre suficiente. A decodificação de alguns formatos e a exportação JPEG podem exigir memória RAM adicional.
+![Seleção automática de perfis no DecoStretch](../image/decostretch_automatic.webp)
+
+*Seleção automática de perfis no DecoStretch*
+
+![Zoom sincronizado nos dois painéis](../image/decostretch_zoom.webp)
+
+*Zoom sincronizado nos dois painéis*
+
+![Comparação de até seis modos de processamento com zoom sincronizado](../image/decostretch_compare.webp)
+
+*Comparação de até seis modos de processamento com zoom sincronizado*
 
 ## Instalação
 
-Baixe a versão atual em Releases no GitHub e execute o instalador DecoStretch-Setup-2.3.5.exe.
+Baixe o instalador na seção Releases do GitHub. Para a versão portátil, extraia o ZIP e execute `decostretch-gui.exe`. [GitHub Releases](https://github.com/ipbatman/DecoStretch/releases)
 
-O programa não requer uma instalação separada de Python. Com uma placa de vídeo NVIDIA compatível, é possível instalar adicionalmente os componentes CUDA.
-
-[Baixar DecoStretch](https://github.com/ipbatman/DecoStretch/releases/latest)
+As configurações são salvas automaticamente. A barra de status mostra a predefinição ativa ou Personalizado. Arquivo → Redefinir configurações restaura os valores padrão.
 
 ## Princípio de funcionamento
 
@@ -65,55 +74,12 @@ Nos modos de matriz fixa, o programa utiliza coeficientes predefinidos em vez de
 | Desvio-padrão alvo | Define a dispersão desejada dos valores das componentes principais no espaço de trabalho. O aumento do valor geralmente aumenta o contraste cromático e o risco de saturação. |
 | Supressão de ruído | Limita a amplificação de direções com variância muito pequena, nas quais pode predominar o ruído da câmera ou da compressão. |
 | Normalização dos canais | Considera a dispersão relativa dos canais na construção da matriz de correlação. Obrigatória em ASTER. |
-| Resolução completa | Analisa e processa a imagem original sem redução para prévia. |
 
-O desvio-padrão alvo não garante o desvio-padrão especificado dos canais RGB finais de oito bits: a regularização, a intensidade, a conversão inversa e o recorte da gama de cores influenciam o resultado.
-
-## Correção da imagem
-
-Os parâmetros de correção são aplicados automaticamente quando os valores válidos são alterados.
-
-| Ferramenta | Finalidade |
-|---|---|
-| Fundo gaussiano | Compensação de variações graduais de iluminação. |
-| Filtro passa-banda | Atenuação do fundo de grande escala e de pequenas variações de ruído. |
-| Paraboloide deslizante / bola rolante | Estimativa aproximada do fundo irregular através da abertura morfológica. |
-| Mundo cinza | Equilíbrio dos canais com base nas suas médias. |
-| Ponto branco | Equilíbrio pelos percentis superiores das distribuições dos canais. |
-| Equilíbrio manual | Ajuste de temperatura, matiz e intensidade da correção. |
-| Contraste automático | Expansão da faixa de luminosidade com corte ajustável dos valores extremos. |
-| Inversão | Negativo RGB, inversão da luminosidade LAB ou de canais individuais. |
-| Hue Shift | Deslocamento cíclico do matiz de -180° a +180°. |
-| Quick Fix | Reforço local do contraste CLAHE na luminosidade LAB seguido de reforço da saturação. |
-
-Sequência: uniformização da iluminação → equilíbrio de cor → contraste automático → inversão → expansão por decorrelação → Quick Fix → deslocamento de matiz. Se as correções estiverem desativadas, o programa executa apenas o modo de expansão escolhido.
-
-## Ferramentas de análise
-
-- **ROI (Region of Interest).** Selecione um retângulo no original para calcular as estatísticas da transformação na área de interesse. O programa aplica a transformação calculada a toda a imagem. Isso é útil quando as rochas circundantes ou áreas heterogêneas influenciam as estatísticas globais.
-- **Histogramas RGB.** Mostram a distribuição dos níveis dos canais vermelho, verde e azul no original e no resultado.
-- **Estatísticas dos canais.** Permitem comparar médias, desvios-padrão, covariância e correlação.
-- **Inspetor de pixels.** Apresenta as coordenadas e os valores RGB na posição do ponteiro nas imagens original e processada.
-
-As ferramentas estatísticas analisam a imagem RGB apresentada. Ative a resolução completa para analisar com precisão todos os pixels originais.
-
-## Desempenho e CUDA
-
-O DecoStretch utiliza processamento por blocos em duas passagens. Na primeira, calcula estatísticas globais únicas; na segunda, aplica a matriz resultante em blocos de 262 144 pixels. A matriz única evita descontinuidades nas fronteiras dos blocos.
-
-Com uma placa de vídeo NVIDIA compatível e CuPy, o cálculo na GPU está disponível. Se a memória de vídeo for insuficiente, o programa reduz o tamanho do bloco e, se não puder continuar a calcular com CUDA, passa para CPU. A partir de 40 megapixels, o DecoStretch usa automaticamente Memory Mapping. Armazena dados originais, matrizes intermediárias e resultado em arquivos temporários no disco, reduzindo o consumo de RAM.
-
-## Uso prático
-
-1. Abra a foto original.
-2. Comece com LAB ou RGB e compare depois os perfis especializados para o matiz presumido do pigmento.
-3. Ajuste a intensidade, o desvio alvo e a supressão de ruído. Se necessário, utilize a correção da iluminação.
-4. Compare o resultado com o original.
-
-O zoom sincronizado permite comparar as mesmas áreas. A roda do mouse amplia ou reduz a imagem, arrastar desloca-a e o botão direito repõe a escala para a ajustar à janela.
+A região de interesse limita a amostra estatística. A transformação vale para toda a imagem. Na linha de comando, uma máscara pode restringir ainda mais a amostra.
 
 ### Modos de processamento do DecoStretch
 
+CRGB, RGB0 e LABI usam matrizes fixas com escala ajustável. Os nomes das cores ajudam na escolha dos perfis. A identificação de pigmentos exige métodos independentes.
 O programa suporta 24 modos, incluindo a expansão dinâmica por decorrelação e matrizes fixas.
 
 | Modo | Características e aplicação |
@@ -145,26 +111,85 @@ O programa suporta 24 modos, incluindo a expansão dinâmica por decorrelação 
 
 Nos modos CRGB, RGB0 e LABI, utiliza-se a escala da matriz fixa (15 por padrão) em vez do desvio alvo; a normalização e a supressão de ruído não se aplicam.
 
+## Realce adaptativo local e processamento de 16 bits
+
+O L-DCS combina transformações locais interpoladas com o resultado global. A janela ocupa de 16 a 2048 pixels da origem (256 por padrão). O peso local inicial é 0,65. O L-DCS aceita 21 perfis adaptativos.
+
+Para PNG/TIFF de 16 bits, Exibir → Profundidade da prévia alterna entre 8 e 16 bits e recalcula a prévia com um indicador de progresso. No modo de 8 bits, os valores são arredondados antes do processamento. Exportações e relatórios preservam a profundidade original. Salve RGB16 como PNG ou TIFF.
+
+As imagens decodificadas ficam na RAM. O processamento global usa uma matriz. As estatísticas locais em CUDA precisam do quadro inteiro na memória de vídeo.
+
+## Correção da imagem
+
+Os parâmetros de correção são aplicados automaticamente quando os valores válidos são alterados.
+
+| Ferramenta | Finalidade |
+|---|---|
+| Fundo gaussiano | Compensação de variações graduais de iluminação. |
+| Filtro passa-banda | Atenuação do fundo de grande escala e de pequenas variações de ruído. |
+| Paraboloide deslizante / bola rolante | Estimativa aproximada do fundo irregular através da abertura morfológica. |
+| Mundo cinza | Equilíbrio dos canais com base nas suas médias. |
+| Ponto branco | Equilíbrio pelos percentis superiores das distribuições dos canais. |
+| Equilíbrio manual | Ajuste de temperatura, matiz e intensidade da correção. |
+| Contraste automático | Expansão da faixa de luminosidade com corte ajustável dos valores extremos. |
+| Inversão | Negativo RGB, inversão da luminosidade LAB ou de canais individuais. |
+| Hue Shift | Deslocamento cíclico do matiz de -180° a +180°. |
+| Quick Fix | Reforço local do contraste CLAHE na luminosidade LAB seguido de reforço da saturação. |
+
+Sequência: uniformização da iluminação → equilíbrio de cor → contraste automático → inversão → expansão por decorrelação → Quick Fix → deslocamento de matiz. Se as correções estiverem desativadas, o programa executa apenas o modo de expansão escolhido.
+
+## Ferramentas de análise
+
+- **ROI (Region of Interest).** Selecione um retângulo no original para calcular as estatísticas da transformação na área de interesse. O programa aplica a transformação calculada a toda a imagem. Isso é útil quando as rochas circundantes ou áreas heterogêneas influenciam as estatísticas globais.
+- **Histogramas RGB.** Mostram a distribuição dos níveis dos canais vermelho, verde e azul no original e no resultado.
+- **Estatísticas dos canais.** Permitem comparar médias, desvios-padrão, covariância e correlação.
+- **Inspetor de pixels.** Apresenta as coordenadas e os valores RGB na posição do ponteiro nas imagens original e processada.
+
+### Desempenho CUDA no Windows
+
+Em um TIFF de 5472 × 3648, com uma RTX 5070, as medianas do ciclo completo foram 1,410 s (CPU) e 1,125 s (CUDA) para LAB, e 1,636 s e 1,163 s para LAB + L-DCS. O autoteste RGB8/RGB16 concluiu 24 verificações de CPU e 90 comparações CPU/CUDA com diferença máxima zero. [TIFF · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cerro_Pach%C3%B3n_Petrogplyphs_(2025_05_05_Pachon_Petroglyphs_1-CC).tiff)
+
+| Modo | CPU | CUDA | Aceleração |
+|---|---:|---:|---:|
+| LAB | 1,410 s | 1,125 s | 1,25× |
+| LAB + L-DCS | 1,636 s | 1,163 s | 1,41× |
+
+## Ferramentas de pesquisa
+
+Marque pigmento e fundo com pincel ou borracha. É possível limpar as duas máscaras, desfazer a limpeza e exportá-las em PNG. Salve regiões retangulares nomeadas em JSON e inclua as estatísticas nos relatórios.
+
+A seleção automática avalia 24 perfis globais ou 21 locais para cinco objetivos. Use ↑/↓ e aplique um perfil em resolução total. Compare em 2, 4 ou 6 painéis com zoom sincronizado e exporte uma folha de contatos PNG. RGB Δ e ΔE00 mostram diferenças de cor.
+
+[AUTO_SELECTION.md](AUTO_SELECTION.md) · [COMPARISON.md](COMPARISON.md)
+
+## Histórico de versões
+
+| Versão | Principais alterações |
+|---|---|
+| 2.5.2 | Salvamento automático, indicação da predefinição ativa e redefinição. |
+| 2.5.1 | CUDA para RGB16 e L-DCS e recálculo da prévia em 8/16 bits. |
+| 2.5.0 | L-DCS e processamento RGB16 de ponta a ponta. |
+| 2.4.1–2.4.7 | Melhorias de interface e usabilidade |
+| 2.4.0 | Editor de máscaras, várias regiões de interesse e estatísticas locais. |
+| 2.3.5 | Seleção automática de perfis<br>Seleção de região para análise automática, zoom e deslocamento dos resultados<br>Visualização comparativa, folhas de contato e mapas de diferenças<br>Interface compacta<br>Menus Ajuda e Exibir simplificados; rolagem corrigida |
+| 2.1.2 | Verificação de versões e segurança da distribuição |
+| 2.1.1 | Processamento científico em lote |
+| 2.1.0 | Validação comparativa com implementações externas (em andamento) |
+| 2.0.0 | Validação científica e testes abrangentes (em andamento) |
+
 ## Requisitos técnicos
 
 | Componente | Configuração mínima recomendada | Configuração recomendada |
 |---|---|---|
-| Sistema operacional | Windows 11 x64 | Windows 11 x64 |
+| Sistema operacional | Windows 10 e 11 x64 | Windows 10 e 11 x64 |
 | Processador | Intel / AMD, 2 núcleos | 4–8 núcleos ou mais |
 | Memória RAM | 8 GB | 16–32 GB ou mais |
 | Espaço livre | 1 GB | 5 GB ou mais, SSD |
 | Tela | 1280 × 900 | 1920 × 1080 ou superior |
-| Placa de vídeo | Opcional | NVIDIA com driver compatível com CUDA 12, recomenda-se pelo menos 4 GB de VRAM. |
-| Internet | Para a primeira instalação do CUDA | Para verificar atualizações e instalar CUDA |
 
-## Logs em caso de falhas
+## Limitações do método
 
-| Log | Localização |
-|---|---|
-| Instalação | `%ProgramData%\DecoStretch\logs\setup-*` |
-| Desinstalação | `%ProgramData%\DecoStretch\logs\uninstall-*` |
-| Instalação do CUDA | `%ProgramData%\DecoStretch\logs\cuda-install-*.log` |
-| Aplicativo | `%LOCALAPPDATA%\DecoStretch\logs\application.log` |
+A expansão por decorrelação pode amplificar ruído, depósitos naturais, inclusões minerais e artefatos de compressão. Os resultados do processamento, por si sós, não confirmam a composição química, a origem ou a idade do pigmento.
 
 ## Validação dos resultados
 
@@ -181,55 +206,28 @@ O DecoStretch permite salvar configurações de processamento em JSON e exportar
 
 ## Processamento científico em lote
 
-O DecoStretch permite processar automaticamente um conjunto de fotografias nos 24 modos segundo um protocolo de pesquisa comum. O programa salva os resultados em PNG na resolução completa, calcula métricas quantitativas e gera relatórios comparativos em HTML, CSV e JSON. Quando são fornecidas máscaras das áreas de estudo e do fundo, também calcula CNR e SNR.
+O lote de pesquisa gera PNG em resolução total com 24 perfis globais e relatórios JSON e HTML. Um par de máscaras permite calcular CNR e SNR. Relatórios individuais também podem usar CSV.
 
-## Limitações do método
+## Verificação do instalador
 
-A expansão por decorrelação pode amplificar ruído, depósitos naturais, inclusões minerais e artefatos de compressão. Os resultados do processamento, por si sós, não confirmam a composição química, a origem ou a idade do pigmento.
+`DecoStretch-Setup-2.5.2.exe` · A análise de 12 de dezembro de 2026 registrou zero detecções para este instalador.
 
-## Citação
-
-Ao utilizar o DecoStretch em trabalhos científicos, indique o autor, nome do programa, versão e configurações de processamento. As informações bibliográficas estão em [CITATION.cff](../CITATION.cff).
-
-Exemplo:
-> Starkov, I. (2026). DecoStretch (Version 2.3.5) [Computer software].
-
-## Licenças
-
-As informações sobre bibliotecas de terceiros, fontes das transformações matemáticas e licenças aplicáveis estão em [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
-
-[Licença](../LICENSE.md)
-
-## Segurança e privacidade
-
-O DecoStretch processa as fotografias localmente no computador do usuário.
-
-A partir da versão 2.1.2, cada versão inclui somas de verificação SHA-256, uma lista de componentes de software CycloneDX (SBOM) e um relatório do conteúdo da compilação.
+[VirusTotal · 0/69](https://www.virustotal.com/gui/file/df48edf7209ae9e8b6f3694c7f387833f03b624e47d89d3dcdf46483805df62f/detection) · [SHA-256](../SHA256SUMS.txt) · [SECURITY_REPORT.md](../SECURITY_REPORT.md)
 
 - [Política de segurança](../SECURITY.md)
 - [Política de privacidade](../PRIVACY.md)
 - [Relatório de verificação de segurança](../SECURITY_REPORT.md)
-- [Resultados da análise VirusTotal — 2.3.5 · 0/65](https://www.virustotal.com/gui/file/2b0dbb382f83aa38e3f71fc1d120fd5aecf7e9854420b91c2cfce0fc4ee3756e/detection)
 
-## Histórico de alterações
+## Citação, Licenças, Contato e sugestões
 
-| Versão | Principais alterações |
-|---|---|
-| 2.0.0 | Validação científica e testes abrangentes (em andamento) |
-| 2.1.0 | Validação comparativa com implementações externas (em andamento) |
-| 2.1.1 | Processamento científico em lote |
-| 2.1.2 | Verificação de versões e segurança da distribuição |
-| 2.3.5 | Seleção automática de perfis<br>Seleção de região para análise automática, zoom e deslocamento dos resultados<br>Visualização comparativa, folhas de contato e mapas de diferenças<br>Interface compacta<br>Menus Ajuda e Exibir simplificados; rolagem corrigida |
+Ao utilizar o DecoStretch em trabalhos científicos, indique o autor, nome do programa, versão e configurações de processamento. As informações bibliográficas estão em [CITATION.cff](../CITATION.cff).
 
-Compare até seis resultados por página com zoom e deslocamento sincronizados. Exporte folhas de contato e mapas de ΔE00 ou de diferenças absolutas RGB. [Instruções](COMPARISON.md).
+Exemplo:
+> Starkov, I. (2026). DecoStretch (Version 2.5.2) [Computer software].
 
-## Seleção automática de perfis
+As informações sobre bibliotecas de terceiros, fontes das transformações matemáticas e licenças aplicáveis estão em [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
-Os 24 perfis são classificados em uma prévia conforme o objetivo de pesquisa. Os cinco primeiros são destacados. Máscaras opcionais permitem avaliar CNR. O perfil escolhido pode ser aplicado em resolução completa e a classificação exportada. A avaliação heurística exige verificação visual.
-
-- [Seleção automática de perfis](AUTO_SELECTION.md)
-
-## Contato e sugestões
+[Licença](../LICENSE.md)
 
 Você pode relatar erros, sugerir novas funcionalidades ou compartilhar resultados de pesquisa na seção Issues do GitHub.
 

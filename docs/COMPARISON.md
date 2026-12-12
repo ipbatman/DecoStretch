@@ -1,23 +1,35 @@
-# DecoStretch 2.3.5 — сравнительный просмотр / Comparative view
+# DecoStretch 2.5.2 — сравнительный просмотр / Comparative view
 
 ## Порядок работы
 
-1. Откройте снимок, при необходимости выделите ROI и запустите «Исследования → Автоподбор режима…». После ранжирования нажмите «Сравнительный просмотр…». Программа использует оригинал и уже рассчитанные результаты, без повторного запуска 24 режимов.
-2. Сравнительный просмотр доступен только из окна автоподбора. При выбранном ROI сравниваются предпросмотры одного и того же фрагмента (до 1100 пикселей по длинной стороне без увеличения).
-3. Выберите нужные изображения в списке (Ctrl/Shift для множественного выбора). Выберите 2, 4 или 6 панелей на странице; стрелки переключают страницы. Колесо мыши масштабирует, левая кнопка перемещает, правая вписывает изображение в панель. По умолчанию вид синхронный, флажок позволяет отключить синхронизацию.
-4. «Контактный лист (PNG)» показывает лист из всех выделенных изображений, даже если они находятся на разных страницах. Просмотрите и сохраните лист. Каждый кадр имеет подпись; лист использует до четырёх столбцов. Подписи длинных имён сокращаются.
-5. На вкладке «Карта различий» выберите A и B, метрику и нажмите «Рассчитать». Можно сохранить визуальную карту PNG с цветовой шкалой и идентификаторами изображений.
+1. Откройте снимок, при необходимости выделите ROI и запустите **«Исследования → Автоподбор режима…»**. После ранжирования нажмите **«Сравнительный просмотр…»**. Окно использует уже рассчитанные предпросмотры. Если задан ROI, они показывают один и тот же фрагмент.
+2. Выберите раскладку на **2, 4 или 6 панелей** и отметьте нужные профили. Первая панель показывает оригинал или исходный фрагмент ROI. Размер окна можно менять, потянув за край или угол.
+3. Колесо мыши и ползунок **«Масштаб»** синхронно меняют увеличение всех панелей. Перетаскивание левой кнопкой сдвигает кадры вместе. Правая кнопка мыши и **«Вписать»** сбрасывают масштаб и смещение.
+4. Нажмите **«Контактный лист PNG…»**, чтобы сохранить оригинал и выбранные предпросмотры одним изображением.
 
 ## Метрики
 
-* **ΔE00** — CIEDE2000 для каждого пикселя после преобразования RGB в CIELAB D65. Фиксированная визуальная шкала 0–50; значения выше 50 показываются самым ярким цветом.
-* **RGB** — среднее абсолютное изменение трёх цветовых каналов в единицах RGB8: (|ΔR|+|ΔG|+|ΔB|)/3. Шкала 0–255.
-* Чёрный цвет означает нулевую разницу. Светлые цвета отмечают большую разницу. В интерфейсе указаны среднее, максимум и доля значений выше верхней границы шкалы.
+В основном окне кнопки **RGB Δ** и **ΔE00** сравнивают оригинал с текущим результатом или выбранным предпросмотром автоподбора. Кнопка **«Результат обработки»** возвращает обычный вид результата.
 
-Карты относятся к предпросмотру и показывают изменения цвета. Они не подтверждают существование пигмента, не выполняют автоматическое геометрическое совмещение и не заменяют экспертную оценку. Контактные листы и карты предназначены для сравнительной визуализации; для полноразмерных численных метрик используйте существующий инструмент научной валидации.
+- **ΔE00** — цветовое различие по CIEDE2000 для каждого пикселя. Верхняя граница цветовой шкалы — 50. Значения выше 50 отображаются тем же цветом, что и 50.
+- **RGB Δ** — средняя абсолютная разница трёх каналов в каждом пикселе по шкале 0–255.
+- Чёрный цвет соответствует нулевой разнице. Шкала идёт через красный и жёлтый к белому по мере роста разницы.
+
+Для полноразмерных численных метрик используйте **«Исследования → Сравнение изображений…»** или подкоманду `compare` для двух готовых снимков. Перед сравнением двух файлов выровняйте изображения и проверьте, что их размеры совпадают. Карты показывают величину цветовых изменений. Для выводов о пигменте нужна независимая проверка.
 
 ## English
 
-After automatic ranking, open Comparative view to inspect the original and cached results. This feature is available exclusively in the automatic profile selection dialog. Up to 24 results and the original are available; the same ROI is cropped before generating previews (up to 1100 pixels on the longest edge). Select multiple images and view 2, 4 or 6 per page with optional synchronized zoom, pan and right-click fit. Preview and export a labelled PNG contact sheet for all selected images, including those on other pages.
+1. Open an image, select an ROI if needed, and choose **Research → Automatic profile selection…**. Once ranking finishes, click **Compare previews…**. The window uses the previews already calculated for the same region.
+2. Choose a **2-, 4- or 6-panel** layout and select the profiles to compare. The first panel shows the original image or the source ROI. Drag an edge or corner to resize the window.
+3. Use the mouse wheel or the **Zoom** slider to change magnification across all panels. Drag with the left mouse button to pan the panels together. Right-click or click **Fit** to reset zoom and pan.
+4. Click **PNG contact sheet…** to save the original and the selected previews in one image.
 
-The Difference map tab compares any pair using per-pixel CIEDE2000 (fixed display scale 0–50, values above 50 saturated) or mean absolute RGB8 channel difference (0–255). Inspect mean, maximum and percentage above the scale, and export a PNG with a labelled color scale. These maps visualize color differences on previews, require aligned images and do not establish pigment identity. Full-resolution numerical comparison remains available in scientific validation.
+### Difference maps
+
+The **RGB Δ** and **ΔE00** buttons in the main window compare the original with the current result or the selected ranked preview. Click **Processed result** to return to the regular result view.
+
+- **ΔE00** shows per-pixel CIEDE2000 colour difference. The colour scale ends at 50. Values above 50 use the same colour as 50.
+- **RGB Δ** shows the mean absolute difference across the three RGB channels at each pixel on a 0–255 scale.
+- Black represents zero difference. The scale progresses through red and yellow to white as differences increase.
+
+For full-resolution numerical metrics, use the image comparison command in the **Research** menu or the `compare` CLI subcommand for two existing images. Align the images and check that their dimensions match before comparing two files. The maps show the magnitude of colour changes. Pigment identification requires independent evidence.
